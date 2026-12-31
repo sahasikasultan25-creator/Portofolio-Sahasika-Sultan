@@ -597,10 +597,12 @@
         object-fit: cover;
         object-position: 56% 22%;
         filter: grayscale(100%) contrast(1.06);
-        transition: transform 700ms var(--ease);
+        transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--parallax-s, 1.04));
+        will-change: transform;
+        transition: filter 420ms var(--ease);
       }
 
-      .hero-media:hover img { transform: scale(1.028); }
+      .hero-media:hover img { filter: grayscale(70%) contrast(1.08); }
 
       .hero-media::after {
         content: "";
@@ -1283,13 +1285,33 @@
         border: 1px solid var(--line);
         border-radius: var(--radius-md);
         overflow: hidden;
-        transition: border-color 220ms var(--ease), transform 260ms var(--ease);
-        animation: cardIn 300ms var(--ease) both;
+        transition: border-color 260ms var(--ease), transform 320ms var(--ease), box-shadow 320ms var(--ease);
+        animation: cardIn 460ms var(--ease) both;
+      }
+
+      /* Efek spotlight radial lembut mengikuti kursor (hanya perangkat desktop) */
+      @media (hover: hover) and (pointer: fine) {
+        .work-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 3;
+          pointer-events: none;
+          opacity: 0;
+          background: radial-gradient(
+            420px circle at var(--mx, 50%) var(--my, 50%),
+            rgba(255, 255, 255, 0.085),
+            transparent 48%
+          );
+          transition: opacity 280ms var(--ease);
+        }
+
+        .work-card:hover::before { opacity: 1; }
       }
 
       @keyframes cardIn {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
+        from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
       }
 
       @media (min-width: 768px) {
@@ -1301,7 +1323,8 @@
 
       .work-card:hover {
         border-color: var(--line-strong);
-        transform: translateY(-2px);
+        transform: translate3d(0, -4px, 0);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
       }
 
       .work-media {
@@ -1866,11 +1889,73 @@
         justify-content: center;
       }
 
-      .modal-media img {
+      .modal-media img,
+      .modal-media video,
+      .modal-media iframe {
         width: 100%;
         height: 100%;
         object-fit: contain;
         background-color: #050505;
+        display: block;
+        border: 0;
+        animation: mediaCrossIn 340ms var(--ease) both;
+      }
+
+      @keyframes mediaCrossIn {
+        from { opacity: 0; transform: scale(0.988); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .gallery-thumb { position: relative; }
+
+      .gallery-thumb-play {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(5, 5, 5, 0.44);
+        color: #f5f5f5;
+        font-size: 15px;
+        pointer-events: none;
+      }
+
+      .modal-media--ig {
+        aspect-ratio: auto;
+        height: min(68vh, 620px);
+        min-height: 460px;
+        padding: 14px 56px;
+        background:
+          radial-gradient(circle at 50% 45%, rgba(184, 29, 44, 0.12), transparent 62%),
+          #060606;
+      }
+
+      @media (max-width: 639px) {
+        .modal-media--ig {
+          height: min(72vh, 560px);
+          min-height: 420px;
+          padding: 10px 44px;
+        }
+      }
+
+      .ig-embed-wrap {
+        width: 100%;
+        max-width: 390px;
+        height: 100%;
+        border-radius: 6px;
+        overflow: hidden;
+        background-color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+        animation: mediaCrossIn 340ms var(--ease) both;
+      }
+
+      .ig-embed-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background-color: #ffffff;
+        animation: none;
       }
 
       .gallery-nav {
@@ -1901,14 +1986,44 @@
 
       .gallery-caption-bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 10px 16px;
         padding: 12px 24px;
         border-bottom: 1px solid var(--line);
         font-family: var(--font-mono);
         font-size: 12px;
         color: var(--text-muted);
+      }
+
+      .gallery-caption-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+
+      .gallery-ext-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        background-color: #0e0e0e;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        white-space: nowrap;
+        transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .gallery-ext-link:hover {
+        border-color: var(--accent-red);
+        color: #ffffff;
+        background-color: rgba(184, 29, 44, 0.22);
       }
 
       .gallery-group-tag {
@@ -1920,7 +2035,7 @@
       .gallery-groups {
         display: flex;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 8px 18px;
         padding: 0 24px;
         border-bottom: 1px solid var(--line);
         background-color: #070707;
@@ -1953,6 +2068,23 @@
         background-color: var(--accent-red);
       }
 
+      .gallery-group-note {
+        padding: 10px 24px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(90deg, rgba(184, 29, 44, 0.12), rgba(10, 10, 10, 0.96) 58%);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.03em;
+        color: var(--text-muted);
+      }
+
+      .gallery-group-note strong {
+        color: var(--accent-red);
+        font-weight: 700;
+        margin-right: 8px;
+        letter-spacing: 0.06em;
+      }
+
       .gallery-thumb--portrait img {
         object-fit: contain;
         background-color: #050505;
@@ -1960,6 +2092,7 @@
 
       .gallery-strip {
         display: flex;
+        align-items: center;
         gap: 8px;
         padding: 12px 24px;
         overflow-x: auto;
@@ -1974,8 +2107,8 @@
         border-radius: 4px;
         overflow: hidden;
         border: 1px solid var(--line);
-        opacity: 0.6;
-        transition: opacity 180ms var(--ease), border-color 180ms var(--ease);
+        opacity: 0.62;
+        transition: opacity 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
       }
 
       .gallery-thumb img {
@@ -1985,10 +2118,71 @@
         object-position: center 22%;
       }
 
+      .gallery-thumb--reel {
+        width: 54px;
+        height: 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 4px;
+        background: linear-gradient(165deg, #181818 0%, #0d0d0d 55%, #060606 100%);
+        color: var(--text);
+        opacity: 0.78;
+      }
+
+      .reel-poster-tag {
+        font-family: var(--font-mono);
+        font-size: 7.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+        line-height: 1;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .reel-poster-play {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        padding-left: 2px;
+        color: #f5f5f5;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+      }
+
+      .reel-poster-num {
+        font-family: var(--font-mono);
+        font-size: 9px;
+        font-weight: 600;
+        color: var(--text-muted);
+        line-height: 1;
+      }
+
       .gallery-thumb:hover,
       .gallery-thumb[aria-current="true"] {
         opacity: 1;
         border-color: var(--accent-red);
+      }
+
+      .gallery-thumb--reel:hover .reel-poster-play,
+      .gallery-thumb--reel[aria-current="true"] .reel-poster-play {
+        background-color: var(--accent-red-btn);
+        border-color: var(--accent-red);
+        transform: scale(1.06);
+      }
+
+      .gallery-thumb--reel[aria-current="true"] .reel-poster-tag,
+      .gallery-thumb--reel[aria-current="true"] .reel-poster-num {
+        color: var(--text);
       }
 
       .modal-body { padding: 28px 24px 32px; }
@@ -2501,9 +2695,13 @@
         <div class="modal-media" id="modalMedia"></div>
         <div class="gallery-caption-bar" id="galleryCaptionBar" hidden>
           <span id="galleryCaption"></span>
-          <span id="galleryCounter" class="mono"></span>
+          <div class="gallery-caption-right">
+            <span id="galleryExtLinkWrap"></span>
+            <span id="galleryCounter" class="mono"></span>
+          </div>
         </div>
         <div class="gallery-groups" id="galleryGroups" role="tablist" aria-label="Filter sub-proyek galeri" hidden></div>
+        <div class="gallery-group-note" id="galleryGroupNote" hidden></div>
         <div class="gallery-strip" id="galleryStrip" hidden></div>
         <div class="modal-body">
           <div class="kicker" id="modalMeta"></div>
@@ -2609,7 +2807,7 @@
           studyTag: "Film & Televisi · ISI Surakarta '23",
           tagline: "Videographer, Photographer & Filmmaker",
           summary:
-            "Mahasiswa Semester 7 Film dan Televisi ISI Surakarta (21 tahun) dengan ~6 tahun belajar visual creative dan creative development. Terbiasa mengoperasikan sistem kamera Sony FX6, Sony FX30, Sony a6400, hingga produksi iklan, film fiksi, dan fotografi pertunjukan.",
+            "Mahasiswa Semester 7 Film dan Televisi ISI Surakarta (22 tahun) dengan ~6 tahun belajar visual creative dan creative development. Terbiasa mengoperasikan sistem kamera Sony FX6, Sony FX30, Sony a6400, hingga produksi iklan, film fiksi, dan fotografi pertunjukan.",
           ctaPrimary: "Lihat Bab Pekerjaan",
           ctaSecondary: "Hubungi Saya",
           heroImage: "./assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp",
@@ -2651,14 +2849,14 @@
         about: {
           title: "Profil, Keahlian & Perangkat",
           paragraphs: [
-            "Saya <strong>Sahasika Naya Sultan (21 tahun)</strong>, mahasiswa Semester 7 Program Studi <strong>Film dan Televisi di Institut Seni Indonesia (ISI) Surakarta</strong> angkatan 2023, sekaligus alumni <strong>SMK Negeri 8 Surakarta (Broadcasting)</strong>.",
-            "Selama kurang lebih <strong>6 tahun</strong> mendalami <em>visual creative</em> dan <em>creative development</em>, saya berpengalaman magang di <strong>Edukarya (Videographer, Editor &amp; Motion Graphics, 2025)</strong> serta bekerja di <strong>Camera &amp; Lighting Department</strong> (termasuk sistem <strong>Sony FX6</strong> &amp; <strong>ARRI Mini LF</strong>), <strong>Directing</strong>, dan <strong>Fotografi</strong> pertunjukan.",
+            "Saya <strong>Sahasika Naya Sultan (22 tahun)</strong>, mahasiswa Semester 7 Program Studi <strong>Film dan Televisi di Institut Seni Indonesia (ISI) Surakarta</strong> angkatan 2023, sekaligus alumni <strong>SMK Negeri 8 Surakarta (Broadcasting)</strong>.",
+            "Selama kurang lebih <strong>6 tahun</strong> mendalami <em>visual creative</em> dan <em>creative development</em>, saya berpengalaman magang sebagai <strong>Student Staff di Edukarya (Videographer, Editor &amp; Motion Graphics, Oktober 2026 – Januari 2027)</strong> serta bekerja di <strong>Camera &amp; Lighting Department</strong> (termasuk sistem <strong>Sony FX6</strong> &amp; <strong>ARRI Mini LF</strong>), <strong>Directing</strong>, dan <strong>Fotografi</strong> pertunjukan.",
           ],
           facts: [
             { label: "Nama", value: "Sahasika Naya Sultan" },
-            { label: "Usia / Basis", value: "21 Tahun · Surakarta, Indonesia" },
+            { label: "Usia / Basis", value: "22 Tahun · Surakarta, Indonesia" },
             { label: "Pendidikan", value: "ISI Surakarta (FTV '23) · SMKN 8 Surakarta" },
-            { label: "Magang Terbaru", value: "Edukarya · Videographer, Editor & Motion (2025)" },
+            { label: "Magang Terbaru", value: "Edukarya · Magang Student Staff (Okt 2026 – Jan 2027)" },
           ],
           skills: [
             {
@@ -2684,7 +2882,7 @@
             {
               title: "Photography & Visual Archive",
               description:
-                "Dokumentasi pertunjukan tari tradisi, teater, gamelan, wisuda kampus di Surakarta, serta fotografi jalanan monokrom @shutterbastard.",
+                "Dokumentasi pertunjukan tari tradisi, teater, gamelan, wisuda kampus di Surakarta, serta galeri fotografi bebas & eksploratif @shutterbastard.",
             },
           ],
           gear: [
@@ -2920,7 +3118,7 @@
                 note: "Film pendek",
               },
               {
-                year: "2023",
+                year: "2022",
                 title: "Gatotkaca Film — Bank of Central Java",
                 role: "Script Continuity",
                 note: "Iklan komersial Bank Jateng",
@@ -2948,21 +3146,13 @@
             ],
             items: [
               {
-                year: "2025",
-                title: "Edukarya — Internship (10 Frame Asli)",
+                year: "Okt 2026 – Jan 2027",
+                title: "Edukarya — Magang Student Staff (6 Sub-Bab · 28 Arsip)",
                 role: "Videographer, Editor & Motion Graphics",
-                note: "Video Profile Talenta Karta, Podcast After Talk Sapanesia & Reel Ruang Temu Guru",
-                highlight: "Magang 2025",
+                note: "Video Profile, Podcast After Talk, Clipper, Video Promosi & Talking Head, Video Hiburan & Video Recap",
+                highlight: "Magang 2026–2027",
                 thumb: "./assets/edukarya/talentakarta_01.jpg",
                 workId: "edukarya-internship",
-              },
-              {
-                year: "2025",
-                title: "Video Hiburan — Edukarya",
-                role: "Videographer & Editor",
-                note: "Slot terpisah — segera dilengkapi foto & tautan video",
-                highlight: "Segera",
-                workId: "edukarya-hiburan",
               },
               {
                 year: "2026",
@@ -2995,7 +3185,7 @@
                 note: "Tata cahaya iklan komersial",
               },
               {
-                year: "2023",
+                year: "2022",
                 title: "Gatotkaca Film — Bank of Central Java",
                 role: "Script Continuity",
                 note: "Iklan Bank Jateng",
@@ -3076,9 +3266,8 @@
               {
                 year: "2023–2026",
                 title: "@shutterbastard",
-                role: "Street Photographer",
-                note: "Arsip fotografi jalanan monokrom",
-                thumb: "./assets/images/shutterbastard.jpg",
+                role: "Photographer",
+                note: "Galeri fotografi bebas & eksploratif",
                 workId: "shutterbastard",
               },
             ],
@@ -3184,8 +3373,7 @@
         ],
 
         // --- 5. KARYA PILIHAN DENGAN GALERI FOTO ASLI DARI PDF ---
-        worksSubtitle:
-          "Seluruh thumbnail dan galeri foto di bawah diekstrak langsung dari file PDF Portofolio 2026 Anda. Klik kartu untuk membuka galeri foto lengkap (navigasi ← / →).",
+        worksSubtitle: "Karya dan Foto Pilihan Sahasika Sultan",
         works: [
           {
             id: "jejak-dalam-surat",
@@ -3489,17 +3677,25 @@
           },
           {
             id: "edukarya-internship",
-            title: "Edukarya — Magang Kreatif",
+            title: "Edukarya — Magang Student Staff",
             category: "commercial",
-            categoryLabel: "Internship · 2025",
-            year: "2025",
+            categoryLabel: "Magang Student Staff · Okt 2026 – Jan 2027",
+            year: "Okt 2026 – Jan 2027",
             role: "Videographer, Editor & Motion Graphics",
-            award: "Magang 2025",
-            client: "Edukarya Ecosystem · Talenta Karta · Sapanesia · Ruang Temu Guru",
+            award: "Magang 2026–2027",
+            client: "Edukarya Ecosystem · Talenta Karta · Sapanesia · Clipper · Promosi · Hiburan · Recap",
             layout: "wide",
             thumbnail: "./assets/edukarya/talentakarta_01.jpg",
-            // 10 still image asli Edukarya (2 reel vertikal sudah dipotong rapi)
+            // Catatan tambahan khusus sub-bab saat tab dipilih di dalam modal galeri
+            groupNotes: {
+              "Video Promosi & Talking Head":
+                "DAN MASIH BANYAK LAGI — Pilihan konten promosi & talking head selama magang di Edukarya.",
+              "Video Hiburan":
+                "DAN MASIH BANYAK LAGI — Pilihan konten hiburan selama magang di Edukarya.",
+            },
+            // 6 sub-bab Edukarya (28 arsip: 8 still + 4 YouTube + 2 MP4 + 14 Instagram Reel)
             gallery: [
+              // 1. Video Profile (4 still)
               {
                 src: "./assets/edukarya/talentakarta_01.jpg",
                 group: "Video Profile",
@@ -3520,86 +3716,208 @@
                 group: "Video Profile",
                 caption: "Video Profile Talenta Karta — Motion sequence alur evaluasi & sharing session",
               },
+              // 2. Podcast After Talk (4 Episode Streaming YouTube + 4 Still — ganti caption dengan judul spesifik kapan saja)
+              {
+                src: "https://i.ytimg.com/vi/mt9jUCmbANA/hqdefault.jpg",
+                fallbackSrc: "./assets/edukarya/aftertalk_01.jpg",
+                youtubeId: "mt9jUCmbANA",
+                group: "Podcast After Talk",
+                caption: "Podcast After Talk Sapanesia — Episode 1 (Streaming YouTube)",
+              },
+              {
+                src: "https://i.ytimg.com/vi/SBNfCV5cGqM/hqdefault.jpg",
+                fallbackSrc: "./assets/edukarya/aftertalk_02.jpg",
+                youtubeId: "SBNfCV5cGqM",
+                group: "Podcast After Talk",
+                caption: "Podcast After Talk Sapanesia — Episode 2 (Streaming YouTube)",
+              },
+              {
+                src: "https://i.ytimg.com/vi/gj4UPK3-sKg/hqdefault.jpg",
+                fallbackSrc: "./assets/edukarya/aftertalk_03.jpg",
+                youtubeId: "gj4UPK3-sKg",
+                group: "Podcast After Talk",
+                caption: "Podcast After Talk Sapanesia — Episode 3 (Streaming YouTube)",
+              },
+              {
+                src: "https://i.ytimg.com/vi/fc_pwM8eKPA/hqdefault.jpg",
+                fallbackSrc: "./assets/edukarya/aftertalk_04.jpg",
+                youtubeId: "fc_pwM8eKPA",
+                group: "Podcast After Talk",
+                caption: "Podcast After Talk Sapanesia — Episode 4 (Streaming YouTube)",
+              },
               {
                 src: "./assets/edukarya/aftertalk_01.jpg",
-                group: "After Talk",
+                group: "Podcast After Talk",
                 caption: "Podcast After Talk Sapanesia — Jovita Ridhani (00:16:16:16)",
               },
               {
                 src: "./assets/edukarya/aftertalk_02.jpg",
-                group: "After Talk",
+                group: "Podcast After Talk",
                 caption: "Podcast After Talk Sapanesia — 'Di Zaman Serba AI, Proses Sangat Penting Sekali'",
               },
               {
                 src: "./assets/edukarya/aftertalk_03.jpg",
-                group: "After Talk",
+                group: "Podcast After Talk",
                 caption: "Podcast After Talk Sapanesia — 'Apakah Berpikir Kritis Sama Dengan Metakognisi?'",
               },
               {
                 src: "./assets/edukarya/aftertalk_04.jpg",
-                group: "After Talk",
+                group: "Podcast After Talk",
                 caption: "Podcast After Talk Sapanesia — 'Yang Viral Kita Ikuti' (Diskusi dua narasumber)",
               },
+              // 3. Clipper (2 Video MP4 lokal + 3 Instagram Reel)
               {
                 src: "./assets/edukarya/ruangtemuguru_01.jpg",
-                group: "Ruang Temu Guru",
+                videoSrc: "./assets/aistudio/comp_anti_bully_58a2e54c.mp4",
+                group: "Clipper",
                 portrait: true,
-                caption: "Video Clip Ruang Temu Guru — Sigit Purnomo (Pasha Ungu), Anggota Komisi VIII DPR RI",
+                caption: "Clipper — Stop Bullying & Perundungan (Sigit Purnomo / Pasha Ungu)",
               },
               {
                 src: "./assets/edukarya/ruangtemuguru_02.jpg",
-                group: "Ruang Temu Guru",
+                videoSrc: "./assets/aistudio/compress_rtg_kuliah_gratis_8b026711.mp4",
+                group: "Clipper",
                 portrait: true,
-                caption: "Video Clip Ruang Temu Guru — 'Kuliah Gratis Pakai Uang Hasil Sitaan Korupsi?'",
+                caption: "Clipper — 'Kuliah Gratis Pakai Uang Hasil Sitaan Korupsi?' (Hafid Febri)",
+              },
+              {
+                instagramId: "DfPBfCpy8qR",
+                instagramUrl: "https://www.instagram.com/reel/DfPBfCpy8qR/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "CLIPPER",
+                posterNum: "03",
+                group: "Clipper",
+                caption: "Clipper — Reel Pilihan 03 (Instagram Reel)",
+              },
+              {
+                instagramId: "DfzTj6ihRLO",
+                instagramUrl: "https://www.instagram.com/reel/DfzTj6ihRLO/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "CLIPPER",
+                posterNum: "04",
+                group: "Clipper",
+                caption: "Clipper — Reel Pilihan 04 (Instagram Reel)",
+              },
+              {
+                instagramId: "Df4dMt-huqa",
+                instagramUrl: "https://www.instagram.com/reel/Df4dMt-huqa/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "CLIPPER",
+                posterNum: "05",
+                group: "Clipper",
+                caption: "Clipper — Reel Pilihan 05 (Instagram Reel)",
+              },
+              // 4. Video Promosi & Talking Head (4 Instagram Reel — dan masih banyak lagi)
+              {
+                instagramId: "DfJr3Qcxjw0",
+                instagramUrl: "https://www.instagram.com/reel/DfJr3Qcxjw0/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "PROMO",
+                posterNum: "01",
+                group: "Video Promosi & Talking Head",
+                caption: "Video Promosi & Talking Head — Reel Pilihan 01 (Dan masih banyak lagi)",
+              },
+              {
+                instagramId: "DfBjXecRdkm",
+                instagramUrl: "https://www.instagram.com/reel/DfBjXecRdkm/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "PROMO",
+                posterNum: "02",
+                group: "Video Promosi & Talking Head",
+                caption: "Video Promosi & Talking Head — Reel Pilihan 02 (Dan masih banyak lagi)",
+              },
+              {
+                instagramId: "DhPHMk_N_f-",
+                instagramUrl: "https://www.instagram.com/reel/DhPHMk_N_f-/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "PROMO",
+                posterNum: "03",
+                group: "Video Promosi & Talking Head",
+                caption: "Video Promosi & Talking Head — Reel Pilihan 03 (Dan masih banyak lagi)",
+              },
+              {
+                instagramId: "Dg9cRcSiz7J",
+                instagramUrl: "https://www.instagram.com/reel/Dg9cRcSiz7J/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "PROMO",
+                posterNum: "04",
+                group: "Video Promosi & Talking Head",
+                caption: "Video Promosi & Talking Head — Reel Pilihan 04 (Dan masih banyak lagi)",
+              },
+              // 5. Video Hiburan (4 Instagram Reel — digabung dari kartu terpisah, dan masih banyak lagi)
+              {
+                instagramId: "DhQL9_6SBSx",
+                instagramUrl: "https://www.instagram.com/reel/DhQL9_6SBSx/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "HIBURAN",
+                posterNum: "01",
+                group: "Video Hiburan",
+                caption: "Video Hiburan — Reel Pilihan 01 (Dan masih banyak lagi)",
+              },
+              {
+                instagramId: "DhkxYutP9N5",
+                instagramUrl: "https://www.instagram.com/reel/DhkxYutP9N5/?utm_source=ig_web_button_share_sheet&jplx=MzRlODBiNWFlZA==",
+                posterTag: "HIBURAN",
+                posterNum: "02",
+                group: "Video Hiburan",
+                caption: "Video Hiburan — Reel Pilihan 02 (Dan masih banyak lagi)",
+              },
+              {
+                instagramId: "DgxR3_kygFb",
+                instagramUrl: "https://www.instagram.com/reel/DgxR3_kygFb/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "HIBURAN",
+                posterNum: "03",
+                group: "Video Hiburan",
+                caption: "Video Hiburan — Reel Pilihan 03 (Dan masih banyak lagi)",
+              },
+              {
+                instagramId: "DgfRSFby__j",
+                instagramUrl: "https://www.instagram.com/reel/DgfRSFby__j/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "HIBURAN",
+                posterNum: "04",
+                group: "Video Hiburan",
+                caption: "Video Hiburan — Reel Pilihan 04 (Dan masih banyak lagi)",
+              },
+              // 6. Video Recap (3 Instagram Reel)
+              {
+                instagramId: "DgMozc_S5aJ",
+                instagramUrl: "https://www.instagram.com/reel/DgMozc_S5aJ/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "RECAP",
+                posterNum: "01",
+                group: "Video Recap",
+                caption: "Video Recap — Reel Pilihan 01 (Instagram Reel)",
+              },
+              {
+                instagramId: "DgpE5G7SeKA",
+                instagramUrl: "https://www.instagram.com/reel/DgpE5G7SeKA/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "RECAP",
+                posterNum: "02",
+                group: "Video Recap",
+                caption: "Video Recap — Reel Pilihan 02 (Instagram Reel)",
+              },
+              {
+                instagramId: "DewJVtMJ0dj",
+                instagramUrl: "https://www.instagram.com/reel/DewJVtMJ0dj/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+                posterTag: "RECAP",
+                posterNum: "03",
+                group: "Video Recap",
+                caption: "Video Recap — Reel Pilihan 03 (Instagram Reel)",
               },
             ],
             synopsis:
-              "Pengalaman magang di Edukarya sebagai Videographer, Editor & Motion Graphics (2025). Mencakup produksi Video Profile Talenta Karta (hubungi langsung untuk melihat hasil lengkap), seri podcast After Talk di kanal YouTube @sapanesiaid, serta pemotongan & motion Video Clip vertikal untuk Instagram @ruangtemuguru.",
+              "Pengalaman magang Student Staff di Edukarya sebagai Videographer, Editor & Motion Graphics (Oktober 2026 – Januari 2027). Mencakup 6 sub-bab karya: Video Profile Talenta Karta, Podcast After Talk di kanal YouTube @sapanesiaid (4 episode dapat di-stream langsung), Clipper (2 video MP4 lokal + 3 Instagram Reel), Video Promosi & Talking Head (4 Reel pilihan — dan masih banyak lagi), Video Hiburan (4 Reel pilihan — dan masih banyak lagi), serta Video Recap (3 Reel). Seluruh Reel Instagram dapat langsung diputar di galeri atau dibuka di Instagram.",
             techSpecs: [
-              { label: "Peran", value: "Videographer, Editor & Motion Graphics" },
-              { label: "Sub-Proyek", value: "Video Profile · After Talk · Ruang Temu Guru" },
-              { label: "Arsip Galeri", value: "10 Still Image Asli (2 Reel Vertikal)" },
-              { label: "Periode", value: "2025 · CapCut Desktop · Sony FX30 / a6400" },
+              { label: "Peran", value: "Magang Student Staff · Videographer, Editor & Motion Graphics" },
+              { label: "Sub-Proyek", value: "Video Profile · Podcast After Talk · Clipper · Promosi & Talking Head · Hiburan · Recap" },
+              { label: "Arsip Galeri", value: "8 Still + 4 YouTube + 2 Video MP4 + 14 Instagram Reel (28 Item)" },
+              { label: "Periode", value: "Oktober 2026 – Januari 2027 · CapCut Desktop · Sony FX30 / a6400" },
             ],
             // Daftar banyak tombol aksi langsung di dalam modal Edukarya
             links: [
               { label: "Hubungi untuk Video Profile", url: "#contact", variant: "primary" },
               {
-                label: "After Talk di YouTube (@sapanesiaid)",
+                label: "Podcast After Talk di YouTube (@sapanesiaid)",
                 url: "https://youtube.com/@sapanesiaid?si=bh4aRI_B_fdMwlvz",
                 variant: "accent",
               },
               {
-                label: "Reel Ruang Temu Guru",
+                label: "Reel Clipper Lainnya",
                 url: "https://www.instagram.com/reel/Dge81ADJY4B/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA&avpt=MzRlODBiNWFlZA",
                 variant: "ghost",
               },
             ],
-          },
-          {
-            id: "edukarya-hiburan",
-            title: "Video Hiburan — Edukarya",
-            category: "commercial",
-            categoryLabel: "Segera Dilengkapi · 2025",
-            year: "2025",
-            role: "Videographer & Editor",
-            award: "Segera Dilengkapi",
-            client: "Edukarya Ecosystem",
-            layout: "std",
-            // Ganti thumbnail & isi gallery di sini begitu foto Video Hiburan siap
-            thumbnail: "",
-            gallery: [],
-            synopsis:
-              "Slot proyek terpisah untuk rangkaian konten Video Hiburan selama masa magang di Edukarya (2025). Dokumentasi visual dan tautan video akan segera dilengkapi—silakan hubungi saya langsung bila ingin meminta cuplikan karya.",
-            techSpecs: [
-              { label: "Status", value: "Slot Disiapkan · Segera Dilengkapi" },
-              { label: "Peran", value: "Videographer & Editor" },
-              { label: "Klien / Program", value: "Edukarya Ecosystem (2025)" },
-              { label: "Cara Lengkapi", value: "Isi thumbnail, gallery & linkUrl di PORTFOLIO_DATA" },
-            ],
-            // Ganti linkUrl dengan tautan video saat sudah siap dipublikasikan
-            linkLabel: "Minta Cuplikan via Kontak",
-            linkUrl: "#contact",
           },
           {
             id: "shutterbastard",
@@ -3607,19 +3925,18 @@
             category: "photography",
             categoryLabel: "Fotografi",
             year: "2023–2026",
-            role: "Street Photographer",
+            role: "Photographer",
             client: "Proyek Pribadi · @shutterbastard",
             layout: "narrow",
-            thumbnail: "./assets/images/shutterbastard.jpg",
-            gallery: [
-              { src: "./assets/images/shutterbastard.jpg", caption: "Arsip street photography monokrom @shutterbastard" },
-            ],
+            // Ganti thumbnail & isi gallery dengan foto profil Instagram @shutterbastard saat file sudah dikirim
+            thumbnail: "",
+            gallery: [],
             synopsis:
-              "Arsip fotografi jalanan monokrom yang merekam suasana malam, bayangan lampu kota, dan kehidupan candid di ruang urban Surakarta. Dikelola di akun Instagram @shutterbastard.",
+              "Galeri fotografi bebas & eksploratif yang merekam beragam momen, suasana ruang urban, cahaya, dan kehidupan sehari-hari tanpa terpaku pada satu gaya warna tertentu. Dikelola di akun Instagram @shutterbastard.",
             techSpecs: [
-              { label: "Peran", value: "Street Photographer" },
+              { label: "Peran", value: "Photographer" },
               { label: "Kamera", value: "Sony a6400" },
-              { label: "Gaya", value: "High-Contrast B&W" },
+              { label: "Gaya", value: "Galeri fotografi bebas & eksploratif" },
               { label: "Kanal", value: "Instagram @shutterbastard" },
             ],
             linkLabel: "Buka @shutterbastard",
@@ -3627,18 +3944,18 @@
           },
         ],
 
-        // --- 6. PENDIDIKAN & PENGALAMAN (Termasuk Magang Edukarya 2025) ---
+        // --- 6. PENDIDIKAN & PENGALAMAN (Termasuk Magang Student Staff Edukarya Okt 2026 – Jan 2027) ---
         experienceSubtitle:
           "Riwayat pendidikan formal, pengalaman magang industri di Edukarya, serta praktek kerja lapangan.",
         experience: [
           {
-            period: "2025",
+            period: "Oktober 2026 – Januari 2027",
             location: "Indonesia",
-            role: "Magang — Videographer, Editor & Motion Graphics",
+            role: "Magang Student Staff — Videographer, Editor & Motion Graphics",
             organization: "Edukarya",
             description:
               "Menangani pengambilan gambar, penyuntingan video, serta pembuatan motion graphics untuk kebutuhan company profile dan dokumentasi program ekosistem Edukarya.",
-            highlights: "Videography · Video Editing · Motion Graphics · Brand Content",
+            highlights: "Student Staff · Videography · Video Editing · Motion Graphics",
           },
           {
             period: "2023 — Sekarang",
@@ -3694,7 +4011,7 @@
           {
             title: "Photography & Documentation",
             description:
-              "Dokumentasi pertunjukan tari, teater, gamelan, acara kampus, wisuda, serta editorial fotografi monokrom di Surakarta dan luar kota.",
+              "Dokumentasi pertunjukan tari, teater, gamelan, acara kampus, wisuda, serta galeri fotografi bebas & eksploratif di Surakarta dan luar kota.",
             cta: "Diskusikan",
           },
         ],
@@ -3727,7 +4044,7 @@
             {
               name: "Photography",
               handle: "@shutterbastard",
-              note: "Galeri fotografi jalanan monokrom",
+              note: "Galeri fotografi bebas & eksploratif",
               url: "https://instagram.com/shutterbastard",
             },
             {
@@ -3763,6 +4080,7 @@
           gallery: [],
           allGallery: [],
           activeGalleryGroup: "all",
+          galleryGroupNotes: {},
           galleryIndex: 0,
           activeDocKey: "portfolio",
           docObjectUrls: { portfolio: null, cv: null },
@@ -4355,7 +4673,7 @@
                 '" data-work-id="' +
                 escapeHtml(work.id) +
                 '" style="animation-delay:' +
-                Math.min(idx * 40, 240) +
+                Math.min(idx * 55, 385) +
                 'ms"><div class="work-media">' +
                 mediaHtml +
                 '</div><div class="work-body"><div class="work-meta"><span>' +
@@ -4520,18 +4838,65 @@
           const allItems = state.allGallery;
           const groups = [...new Set(allItems.map((it) => it.group).filter(Boolean))];
           const groupsEl = byId("galleryGroups");
+          const groupNoteEl = byId("galleryGroupNote");
+          const extLinkWrap = byId("galleryExtLinkWrap");
+
+          // Hentikan video atau embed YouTube/Instagram yang mungkin sedang diputar sebelum berpindah slide
+          const prevVideo = mediaEl.querySelector("video");
+          if (prevVideo) {
+            prevVideo.pause();
+            prevVideo.removeAttribute("src");
+            prevVideo.load();
+          }
+          const prevFrame = mediaEl.querySelector("iframe");
+          if (prevFrame) {
+            prevFrame.removeAttribute("src");
+          }
+
+          const rawYtId = String(active.youtubeId || "").trim();
+          const validYtId = /^[a-zA-Z0-9_-]{6,20}$/.test(rawYtId) ? rawYtId : "";
+          const rawIgId = String(active.instagramId || "").trim();
+          const validIgId = /^[a-zA-Z0-9_-]{6,20}$/.test(rawIgId) ? rawIgId : "";
+          const videoHref = active.videoSrc ? safeUrl(active.videoSrc) : "";
+          const igDirectUrl = validIgId
+            ? safeUrl(active.instagramUrl || "https://www.instagram.com/reel/" + validIgId + "/")
+            : "";
+
+          mediaEl.classList.toggle("modal-media--ig", Boolean(validIgId));
+
+          const mainMediaHtml = validIgId
+            ? '<div class="ig-embed-wrap"><iframe src="https://www.instagram.com/reel/' +
+              escapeHtml(validIgId) +
+              '/embed/" title="' +
+              escapeHtml(active.caption || "Instagram Reel") +
+              '" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>'
+            : validYtId
+              ? '<iframe src="https://www.youtube-nocookie.com/embed/' +
+                escapeHtml(validYtId) +
+                '?rel=0&modestbranding=1" title="' +
+                escapeHtml(active.caption || "Video YouTube") +
+                '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+              : videoHref
+                ? '<video src="' +
+                  escapeHtml(videoHref) +
+                  '" poster="' +
+                  escapeHtml(active.src || "") +
+                  '" controls playsinline preload="metadata" aria-label="' +
+                  escapeHtml(active.caption || "Video Reel") +
+                  '"></video>'
+                : '<img src="' +
+                  escapeHtml(active.src) +
+                  '" alt="' +
+                  escapeHtml(active.caption || "") +
+                  '" referrerpolicy="no-referrer" data-fallback-title="' +
+                  escapeHtml(active.caption || "Foto Proyek") +
+                  '" data-fallback-sub="Arsip Portofolio" />';
 
           mediaEl.innerHTML =
-            '<img src="' +
-            escapeHtml(active.src) +
-            '" alt="' +
-            escapeHtml(active.caption || "") +
-            '" referrerpolicy="no-referrer" data-fallback-title="' +
-            escapeHtml(active.caption || "Foto Proyek") +
-            '" data-fallback-sub="Arsip Portofolio" />' +
+            mainMediaHtml +
             (hasMulti
-              ? '<button type="button" class="gallery-nav gallery-nav--prev" id="galPrev" aria-label="Foto sebelumnya">‹</button>' +
-                '<button type="button" class="gallery-nav gallery-nav--next" id="galNext" aria-label="Foto berikutnya">›</button>'
+              ? '<button type="button" class="gallery-nav gallery-nav--prev" id="galPrev" aria-label="Slide sebelumnya">‹</button>' +
+                '<button type="button" class="gallery-nav gallery-nav--next" id="galNext" aria-label="Slide berikutnya">›</button>'
               : "");
           bindImageFallbacks(mediaEl);
 
@@ -4540,6 +4905,11 @@
             (active.group
               ? '<span class="gallery-group-tag">' + escapeHtml(active.group) + "</span>"
               : "") + escapeHtml(active.caption || "");
+          extLinkWrap.innerHTML = igDirectUrl
+            ? '<a class="gallery-ext-link" href="' +
+              escapeHtml(igDirectUrl) +
+              '" target="_blank" rel="noopener noreferrer">Buka di Instagram ↗</a>'
+            : "";
           byId("galleryCounter").textContent = (state.galleryIndex + 1) + " / " + items.length;
 
           if (groups.length > 1) {
@@ -4577,24 +4947,74 @@
             groupsEl.innerHTML = "";
           }
 
+          const activeNote =
+            state.galleryGroupNotes &&
+            (state.galleryGroupNotes[state.activeGalleryGroup] ||
+              (state.activeGalleryGroup === "all" && active.group ? state.galleryGroupNotes[active.group] : ""));
+          if (activeNote) {
+            groupNoteEl.hidden = false;
+            const parts = String(activeNote).split(" — ");
+            groupNoteEl.innerHTML =
+              parts.length > 1
+                ? "<strong>" + escapeHtml(parts[0]) + "</strong>" + escapeHtml(parts.slice(1).join(" — "))
+                : escapeHtml(activeNote);
+          } else {
+            groupNoteEl.hidden = true;
+            groupNoteEl.innerHTML = "";
+          }
+
           if (hasMulti) {
             strip.hidden = false;
             strip.innerHTML = items
-              .map(
-                (it, idx) =>
+              .map((it, idx) => {
+                if (it.instagramId) {
+                  const tag = it.posterTag || "REEL";
+                  const num = it.posterNum || String(idx + 1).padStart(2, "0");
+                  return (
+                    '<button type="button" class="gallery-thumb gallery-thumb--reel" data-gal-idx="' +
+                    idx +
+                    '" aria-current="' +
+                    String(idx === state.galleryIndex) +
+                    '" aria-label="Putar Reel ' +
+                    escapeHtml(it.caption || tag + " " + num) +
+                    '"><span class="reel-poster-tag">' +
+                    escapeHtml(tag) +
+                    '</span><span class="reel-poster-play" aria-hidden="true">▶</span><span class="reel-poster-num">' +
+                    escapeHtml(num) +
+                    "</span></button>"
+                  );
+                }
+                return (
                   '<button type="button" class="gallery-thumb' +
                   (it.portrait ? " gallery-thumb--portrait" : "") +
                   '" data-gal-idx="' +
                   idx +
                   '" aria-current="' +
                   String(idx === state.galleryIndex) +
-                  '" aria-label="Tampilkan foto ' +
+                  '" aria-label="Tampilkan ' +
+                  (it.youtubeId || it.videoSrc ? "video " : "foto ") +
                   (idx + 1) +
                   '"><img src="' +
                   escapeHtml(it.src) +
-                  '" alt="" loading="lazy" decoding="async" /></button>'
-              )
+                  '"' +
+                  (it.fallbackSrc ? ' data-fallback-src="' + escapeHtml(it.fallbackSrc) + '"' : "") +
+                  ' alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />' +
+                  (it.youtubeId || it.videoSrc
+                    ? '<span class="gallery-thumb-play" aria-hidden="true">▶</span>'
+                    : "") +
+                  "</button>"
+                );
+              })
               .join("");
+
+            strip.querySelectorAll("img[data-fallback-src]").forEach((img) => {
+              img.addEventListener("error", () => {
+                const fb = img.getAttribute("data-fallback-src");
+                if (fb && img.getAttribute("src") !== fb) {
+                  img.setAttribute("src", fb);
+                }
+              }, { once: true });
+            });
 
             byId("galPrev")?.addEventListener("click", () => {
               state.galleryIndex = (state.galleryIndex - 1 + items.length) % items.length;
@@ -4626,16 +5046,21 @@
                 : [];
           state.allGallery = items.slice();
           state.activeGalleryGroup = "all";
+          state.galleryGroupNotes = work.groupNotes && typeof work.groupNotes === "object" ? work.groupNotes : {};
           state.gallery = items.slice();
           state.galleryIndex = Math.min(Math.max(Number(work.startIndex || 0), 0), Math.max(items.length - 1, 0));
 
           if (items.length) {
             renderGalleryView();
           } else {
+            byId("modalMedia").classList.remove("modal-media--ig");
             byId("modalMedia").innerHTML = renderSlatePoster(work);
             byId("galleryCaptionBar").hidden = true;
+            byId("galleryExtLinkWrap").innerHTML = "";
             byId("galleryGroups").hidden = true;
             byId("galleryGroups").innerHTML = "";
+            byId("galleryGroupNote").hidden = true;
+            byId("galleryGroupNote").innerHTML = "";
             byId("galleryStrip").hidden = true;
           }
 
@@ -4711,6 +5136,16 @@
 
         function closeWorkModal() {
           if (!workModal.classList.contains("is-open")) return;
+          const modalMediaEl = byId("modalMedia");
+          const activeVideo = modalMediaEl?.querySelector("video");
+          if (activeVideo) {
+            activeVideo.pause();
+          }
+          const activeFrame = modalMediaEl?.querySelector("iframe");
+          if (activeFrame) {
+            activeFrame.removeAttribute("src");
+          }
+          modalMediaEl?.classList.remove("modal-media--ig");
           workModal.classList.remove("is-open");
           workModal.setAttribute("aria-hidden", "true");
           document.body.classList.remove("modal-open");
@@ -5157,6 +5592,51 @@
           sections.forEach((sec) => observer.observe(sec));
         }
 
+        // Variasi Motion Sinematik Elegan: Parallax Hero Halus (rAF)
+        function initHeroParallax() {
+          const heroMedia = byId("heroMedia");
+          if (!heroMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          let ticking = false;
+          function update() {
+            const rect = heroMedia.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            if (rect.bottom > -120 && rect.top < vh + 120) {
+              const progress = Math.min(Math.max((window.scrollY || 0) / Math.max(vh, 1), 0), 1.4);
+              const shiftY = (progress * 34).toFixed(1);
+              const scaleVal = (1.04 + progress * 0.03).toFixed(4);
+              heroMedia.style.setProperty("--parallax-y", shiftY + "px");
+              heroMedia.style.setProperty("--parallax-s", scaleVal);
+            }
+            ticking = false;
+          }
+          window.addEventListener("scroll", () => {
+            if (!ticking) {
+              window.requestAnimationFrame(update);
+              ticking = true;
+            }
+          }, { passive: true });
+          update();
+        }
+
+        // Variasi Motion Sinematik Elegan: Spotlight Radial Kartu Works (Desktop Pointer)
+        function initCardSpotlight() {
+          const grid = byId("worksGrid");
+          if (
+            !grid ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+          ) {
+            return;
+          }
+          grid.addEventListener("pointermove", (e) => {
+            const card = e.target.closest(".work-card");
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(1) + "px");
+            card.style.setProperty("--my", (e.clientY - rect.top).toFixed(1) + "px");
+          }, { passive: true });
+        }
+
         // Inisialisasi
         renderHero();
         renderAbout();
@@ -5169,6 +5649,8 @@
         initScrollProgress();
         initScrollReveals();
         initScrollSpy();
+        initHeroParallax();
+        initCardSpotlight();
         hydrateCustomDocs();
       })();
     </script>
