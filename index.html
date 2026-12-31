@@ -6,16 +6,54 @@
     <title>SULTAN — Portofolio Film &amp; Visual</title>
     <meta
       name="description"
-      content="Portofolio resmi Sahasika Naya Sultan — Videographer, Photographer, dan Filmmaker berbasis di Surakarta, Indonesia. Sony FX6, Sony FX30, Film & Televisi ISI Surakarta."
+      content="Portofolio resmi Sahasika Naya Sultan (@sahasikasultan) — Videographer, Photographer, dan Filmmaker di Surakarta. Sony FX6, Sony FX30, Film & Televisi ISI Surakarta."
     />
+    <!-- Ganti domain pada og:url / canonical / og:image dengan URL final setelah deploy -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23f5f5f5'%3ES%3Ctspan fill='%23e84353'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="./assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp" />
+    <meta property="og:site_name" content="SULTAN — Portofolio Film &amp; Visual" />
     <meta property="og:title" content="SULTAN — Portofolio Film &amp; Visual" />
     <meta
       property="og:description"
       content="Karya Camera Department, Lighting, Directing, Commercial, Edukarya, Fotografi, serta sertifikat & festival Sahasika Naya Sultan."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp" />
+    <meta property="og:image:alt" content="Sahasika Naya Sultan mengoperasikan kamera sinema di lokasi syuting" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SULTAN — Portofolio Film &amp; Visual" />
+    <meta
+      name="twitter:description"
+      content="Karya Camera Department, Lighting, Directing, Commercial, Edukarya, Fotografi, serta sertifikat & festival Sahasika Naya Sultan."
+    />
+    <meta name="twitter:image" content="./assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp" />
     <meta name="theme-color" content="#050505" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sahasika Naya Sultan",
+        "alternateName": "@sahasikasultan",
+        "email": "mailto:sahasika.sultan25@gmail.com",
+        "telephone": "+6281227748746",
+        "jobTitle": "Videographer, Photographer & Filmmaker",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Institut Seni Indonesia Surakarta"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Surakarta",
+          "addressCountry": "ID"
+        },
+        "sameAs": [
+          "https://www.instagram.com/sahasikasultan",
+          "https://instagram.com/shutterbastard",
+          "https://www.imdb.com/find/?q=Sahasika+Naya+Sultan"
+        ]
+      }
+    </script>
 
     <!-- Google Fonts: Plus Jakarta Sans (utama) & JetBrains Mono (khusus angka/spesifikasi) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,9 +78,10 @@
         --text-subtle: #7c7c7c;
         --accent: #f5f5f5;
         --accent-ink: #050505;
-        --accent-red: #d62839;
-        --accent-red-soft: rgba(214, 40, 57, 0.14);
-        --accent-red-line: rgba(214, 40, 57, 0.52);
+        --accent-red: #e84353;
+        --accent-red-btn: #b81d2c;
+        --accent-red-soft: rgba(232, 67, 83, 0.14);
+        --accent-red-line: rgba(232, 67, 83, 0.56);
 
         --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -109,8 +148,26 @@
       }
 
       ::selection {
-        background: var(--accent-red);
+        background: var(--accent-red-btn);
         color: #f5f5f5;
+      }
+
+      .sr-skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 10px 16px;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: var(--radius-sm);
+        transition: top 160ms var(--ease);
+      }
+
+      .sr-skip:focus {
+        top: 12px;
       }
 
       /* =====================================================================
@@ -441,8 +498,8 @@
       }
 
       .btn--accent:hover {
-        background-color: var(--accent-red);
-        border-color: var(--accent-red);
+        background-color: var(--accent-red-btn);
+        border-color: var(--accent-red-btn);
         color: #f5f5f5;
       }
 
@@ -1835,8 +1892,8 @@
       }
 
       .gallery-nav:hover {
-        background-color: var(--accent-red);
-        border-color: var(--accent-red);
+        background-color: var(--accent-red-btn);
+        border-color: var(--accent-red-btn);
       }
 
       .gallery-nav--prev { left: 14px; }
@@ -2124,6 +2181,7 @@
     </style>
   </head>
   <body>
+    <a href="#top" class="sr-skip">Loncat ke konten utama</a>
     <!-- NAVIGASI UTAMA -->
     <header class="site-header">
       <div class="container header-inner">
@@ -2554,19 +2612,19 @@
             "Mahasiswa Semester 7 Film dan Televisi ISI Surakarta (21 tahun) dengan ~6 tahun belajar visual creative dan creative development. Terbiasa mengoperasikan sistem kamera Sony FX6, Sony FX30, Sony a6400, hingga produksi iklan, film fiksi, dan fotografi pertunjukan.",
           ctaPrimary: "Lihat Bab Pekerjaan",
           ctaSecondary: "Hubungi Saya",
-          heroImage: "/assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp",
+          heroImage: "./assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp",
           heroImageAlt: "Sahasika Naya Sultan mengoperasikan rig kamera sinema di lokasi syuting",
           motto: "BELAJAR ITU ABADI",
           // Ganti link file PDF bawaan di sini bila ingin memperbarui permanen untuk semua pengunjung
           documents: {
             portfolio: {
               label: "Portofolio PDF (2026)",
-              defaultUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+              defaultUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
               defaultName: "Portofolio_Sahasika_N_Sultan_26.pdf",
             },
             cv: {
               label: "CV PDF (2026)",
-              defaultUrl: "/assets/aistudio/Sahasika_Sultan_CV__26__963932b4.pdf",
+              defaultUrl: "./assets/aistudio/Sahasika_Sultan_CV__26__963932b4.pdf",
               defaultName: "Sahasika_Sultan_CV_26.pdf",
             },
             driveUrl: "https://drive.google.com/drive/folders/10rEBdEcIqsSMwROLY6qIX6CDavPOMA2X", // Tautan folder Google Drive resmi dari PDF portofolio 2026
@@ -2666,10 +2724,10 @@
             summary:
               "Rekam jejak kerja sebagai Intern Assistant Camera, Camera Assistant, dan Camera Person di film layar lebar, film pendek, iklan komersial, dan trailer pameran seni.",
             thumbs: [
-              "/assets/portfolio/jejak_01.jpg",
-              "/assets/portfolio/kupeluk_01.jpg",
-              "/assets/portfolio/gukguk_01.jpg",
-              "/assets/portfolio/kousik_01.jpg",
+              "./assets/portfolio/jejak_01.jpg",
+              "./assets/portfolio/kupeluk_01.jpg",
+              "./assets/portfolio/gukguk_01.jpg",
+              "./assets/portfolio/kousik_01.jpg",
             ],
             items: [
               {
@@ -2678,7 +2736,7 @@
                 role: "Intern Assistant Camera (IMDb Credited)",
                 note: "ARRI Mini LF & Ronin · Rating IMDb 8.8",
                 highlight: "IMDb Credited",
-                thumb: "/assets/portfolio/kupeluk_01.jpg",
+                thumb: "./assets/portfolio/kupeluk_01.jpg",
                 workId: "kupeluk-kamu-selamanya",
               },
               {
@@ -2686,7 +2744,7 @@
                 title: "Trailer Pameran Seni",
                 role: "Camera Assistant",
                 note: "Gimbal & produksi outdoor pesisir",
-                thumb: "/assets/portfolio/pameran_01.jpg",
+                thumb: "./assets/portfolio/pameran_01.jpg",
                 workId: "commercial-showcase",
               },
               {
@@ -2694,7 +2752,7 @@
                 title: "AQUA Commercial Advert",
                 role: "Camera Assistant",
                 note: "Kampanye iklan 100% Murni",
-                thumb: "/assets/portfolio/aqua_01.jpg",
+                thumb: "./assets/portfolio/aqua_01.jpg",
                 workId: "commercial-showcase",
               },
               {
@@ -2702,7 +2760,7 @@
                 title: "MIND RENT",
                 role: "Camera Department",
                 note: "Shoulder rig & produksi komersial",
-                thumb: "/assets/portfolio/mindrent_02.jpg",
+                thumb: "./assets/portfolio/mindrent_02.jpg",
                 workId: "commercial-showcase",
               },
               {
@@ -2710,7 +2768,7 @@
                 title: "Jejak Dalam Surat",
                 role: "Camera Assistant",
                 note: "Sony FX6 rig · Film pendek naratif",
-                thumb: "/assets/portfolio/jejak_01.jpg",
+                thumb: "./assets/portfolio/jejak_01.jpg",
                 workId: "jejak-dalam-surat",
               },
               {
@@ -2718,7 +2776,7 @@
                 title: "Guk-Guk",
                 role: "Camera Assistant",
                 note: "Low-light interior setup",
-                thumb: "/assets/portfolio/gukguk_01.jpg",
+                thumb: "./assets/portfolio/gukguk_01.jpg",
                 workId: "short-films-archive",
               },
               {
@@ -2726,7 +2784,7 @@
                 title: "Kousik Yang Risak",
                 role: "Camera Assistant",
                 note: "Handheld rig produksi outdoor",
-                thumb: "/assets/portfolio/kousik_01.jpg",
+                thumb: "./assets/portfolio/kousik_01.jpg",
                 workId: "short-films-archive",
               },
               {
@@ -2735,7 +2793,7 @@
                 role: "Camera Assistant",
                 note: "Digital Content Competition · Juara 2 Short Movie",
                 highlight: "Juara 2 Nasional",
-                thumb: "/assets/portfolio/artokilat_01.jpg",
+                thumb: "./assets/portfolio/artokilat_01.jpg",
                 workId: "arto-kilat",
               },
               {
@@ -2743,7 +2801,7 @@
                 title: "Joko Songo",
                 role: "Camera Assistant",
                 note: "Menuju Joko Songo | Balada Kampung Riwil",
-                thumb: "/assets/portfolio/jokosongo_01.jpg",
+                thumb: "./assets/portfolio/jokosongo_01.jpg",
                 workId: "short-films-archive",
               },
               {
@@ -2751,7 +2809,7 @@
                 title: "Bakar Production (PKL)",
                 role: "Camera Assistant, Camera Person & Support",
                 note: "4 Jul – 30 Sep 2022 · Predikat Sangat Baik",
-                thumb: "/assets/portfolio/cert_06.jpg",
+                thumb: "./assets/portfolio/cert_06.jpg",
               },
             ],
           },
@@ -2763,10 +2821,10 @@
             summary:
               "Penanganan tata cahaya set fiksi dan iklan komersial — rigging overhead, diffusion softbox, tube exterior malam, dan kontrol kontras visual.",
             thumbs: [
-              "/assets/portfolio/akarmimpi_01.jpg",
-              "/assets/portfolio/akarmimpi_02.jpg",
-              "/assets/portfolio/sekutu_01.jpg",
-              "/assets/portfolio/sekutu_02.jpg",
+              "./assets/portfolio/akarmimpi_01.jpg",
+              "./assets/portfolio/akarmimpi_02.jpg",
+              "./assets/portfolio/sekutu_01.jpg",
+              "./assets/portfolio/sekutu_02.jpg",
             ],
             items: [
               {
@@ -2774,7 +2832,7 @@
                 title: "Akar Mimpi",
                 role: "Lighting Department",
                 note: "Overhead rigging & softbox diffusion",
-                thumb: "/assets/portfolio/akarmimpi_02.jpg",
+                thumb: "./assets/portfolio/akarmimpi_02.jpg",
                 workId: "akar-mimpi",
               },
               {
@@ -2794,7 +2852,7 @@
                 title: "Sekutu",
                 role: "Bestboy / Lighting Department",
                 note: "Night exterior LED tube & tungsten setup",
-                thumb: "/assets/portfolio/sekutu_01.jpg",
+                thumb: "./assets/portfolio/sekutu_01.jpg",
                 workId: "short-films-archive",
               },
               {
@@ -2819,10 +2877,10 @@
             summary:
               "Pengarahan kreatif, penyusunan blocking pemain, koordinasi kru, hingga pengawalan kesinambungan naskah untuk film pendek dan iklan.",
             thumbs: [
-              "/assets/portfolio/tutwuri_01.jpg",
-              "/assets/portfolio/tutwuri_02.jpg",
-              "/assets/portfolio/gemati_01.jpg",
-              "/assets/portfolio/gemati_02.jpg",
+              "./assets/portfolio/tutwuri_01.jpg",
+              "./assets/portfolio/tutwuri_02.jpg",
+              "./assets/portfolio/gemati_01.jpg",
+              "./assets/portfolio/gemati_02.jpg",
             ],
             items: [
               {
@@ -2831,7 +2889,7 @@
                 role: "Director Assistant / Directing Dept",
                 note: "Film Terbaik PoliMedia 2025 · Nominator BFF & Lawang Sewu",
                 highlight: "Film Terbaik 2025",
-                thumb: "/assets/portfolio/tutwuri_01.jpg",
+                thumb: "./assets/portfolio/tutwuri_01.jpg",
                 workId: "tut-wuri-handayani",
               },
               {
@@ -2840,7 +2898,7 @@
                 role: "Director (Sutradara)",
                 note: "Sekita Vol. 2 Lembang · Recce Playlist #2 · Sinema Akhir Tahun #10",
                 highlight: "3x Official Screening",
-                thumb: "/assets/portfolio/gemati_01.jpg",
+                thumb: "./assets/portfolio/gemati_01.jpg",
                 workId: "gemati",
               },
               {
@@ -2883,10 +2941,10 @@
             summary:
               "Pengalaman magang dan produksi komersial untuk brand nasional, lembaga edukasi, trailer pameran, serta kompetisi film pendek berprestasi.",
             thumbs: [
-              "/assets/edukarya/talentakarta_01.jpg",
-              "/assets/edukarya/aftertalk_03.jpg",
-              "/assets/edukarya/ruangtemuguru_02.jpg",
-              "/assets/portfolio/aqua_01.jpg",
+              "./assets/edukarya/talentakarta_01.jpg",
+              "./assets/edukarya/aftertalk_03.jpg",
+              "./assets/edukarya/ruangtemuguru_02.jpg",
+              "./assets/portfolio/aqua_01.jpg",
             ],
             items: [
               {
@@ -2895,7 +2953,7 @@
                 role: "Videographer, Editor & Motion Graphics",
                 note: "Video Profile Talenta Karta, Podcast After Talk Sapanesia & Reel Ruang Temu Guru",
                 highlight: "Magang 2025",
-                thumb: "/assets/edukarya/talentakarta_01.jpg",
+                thumb: "./assets/edukarya/talentakarta_01.jpg",
                 workId: "edukarya-internship",
               },
               {
@@ -2911,7 +2969,7 @@
                 title: "AQUA Commercial Advert",
                 role: "Camera Assistant",
                 note: "Kampanye iklan 100% Murni",
-                thumb: "/assets/portfolio/aqua_01.jpg",
+                thumb: "./assets/portfolio/aqua_01.jpg",
                 workId: "commercial-showcase",
               },
               {
@@ -2919,7 +2977,7 @@
                 title: "MIND RENT",
                 role: "Camera Department",
                 note: "Produksi visual & aktivasi brand",
-                thumb: "/assets/portfolio/mindrent_02.jpg",
+                thumb: "./assets/portfolio/mindrent_02.jpg",
                 workId: "commercial-showcase",
               },
               {
@@ -2927,7 +2985,7 @@
                 title: "Trailer Pameran Seni",
                 role: "Camera Assistant",
                 note: "Teaser visual lokasi pesisir",
-                thumb: "/assets/portfolio/pameran_01.jpg",
+                thumb: "./assets/portfolio/pameran_01.jpg",
                 workId: "commercial-showcase",
               },
               {
@@ -2948,7 +3006,7 @@
                 role: "Camera Assistant",
                 note: "Juara 2 Digital Content Competition",
                 highlight: "Juara 2 Nasional",
-                thumb: "/assets/portfolio/artokilat_01.jpg",
+                thumb: "./assets/portfolio/artokilat_01.jpg",
                 workId: "arto-kilat",
               },
             ],
@@ -2961,10 +3019,10 @@
             summary:
               "Arsip foto asli dari PDF portofolio 2026 mencakup dokumentasi panggung seni tradisi, teater, gamelan, wisuda ISI Surakarta & UNS, serta @shutterbastard.",
             thumbs: [
-              "/assets/portfolio/foto_teater_01.jpg",
-              "/assets/portfolio/foto_gamelan_01.jpg",
-              "/assets/portfolio/foto_tari_01.jpg",
-              "/assets/portfolio/foto_wisuda_isi_01.jpg",
+              "./assets/portfolio/foto_teater_01.jpg",
+              "./assets/portfolio/foto_gamelan_01.jpg",
+              "./assets/portfolio/foto_tari_01.jpg",
+              "./assets/portfolio/foto_wisuda_isi_01.jpg",
             ],
             items: [
               {
@@ -2972,7 +3030,7 @@
                 title: "01. Pertunjukan Seni Tari",
                 role: "Photographer",
                 note: "Dokumentasi panggung tari tradisi Jawa",
-                thumb: "/assets/portfolio/foto_tari_01.jpg",
+                thumb: "./assets/portfolio/foto_tari_01.jpg",
                 workId: "fotografi-pertunjukan",
               },
               {
@@ -2980,7 +3038,7 @@
                 title: "02. Wisuda Mahasiswa — ISI Surakarta",
                 role: "Photographer",
                 note: "Potret candid & keluarga wisuda",
-                thumb: "/assets/portfolio/foto_wisuda_isi_01.jpg",
+                thumb: "./assets/portfolio/foto_wisuda_isi_01.jpg",
                 workId: "fotografi-wisuda",
               },
               {
@@ -2988,7 +3046,7 @@
                 title: "03. Wisuda Mahasiswi — UNS (FIB)",
                 role: "Photographer",
                 note: "Fakultas Ilmu Budaya, Universitas Sebelas Maret",
-                thumb: "/assets/portfolio/foto_wisuda_uns_01.jpg",
+                thumb: "./assets/portfolio/foto_wisuda_uns_01.jpg",
                 workId: "fotografi-wisuda",
               },
               {
@@ -2996,7 +3054,7 @@
                 title: "04. Pertunjukan Teater",
                 role: "Photographer",
                 note: "Dramatic stage lighting & slow-shutter motion",
-                thumb: "/assets/portfolio/foto_teater_01.jpg",
+                thumb: "./assets/portfolio/foto_teater_01.jpg",
                 workId: "fotografi-pertunjukan",
               },
               {
@@ -3004,7 +3062,7 @@
                 title: "05. Pertunjukan Gamelan",
                 role: "Photographer",
                 note: "Seri hitam-putih musisi karawitan",
-                thumb: "/assets/portfolio/foto_gamelan_01.jpg",
+                thumb: "./assets/portfolio/foto_gamelan_01.jpg",
                 workId: "fotografi-pertunjukan",
               },
               {
@@ -3012,7 +3070,7 @@
                 title: "06. Ujian Semarak Pertunjukan Tari",
                 role: "Photographer",
                 note: "6 foto dokumentasi penari & panggung",
-                thumb: "/assets/portfolio/foto_semarak_01.jpg",
+                thumb: "./assets/portfolio/foto_semarak_01.jpg",
                 workId: "fotografi-pertunjukan",
               },
               {
@@ -3020,7 +3078,7 @@
                 title: "@shutterbastard",
                 role: "Street Photographer",
                 note: "Arsip fotografi jalanan monokrom",
-                thumb: "/src/assets/images/work_shutterbastard_1798619797144.jpg",
+                thumb: "./assets/images/shutterbastard.jpg",
                 workId: "shutterbastard",
               },
             ],
@@ -3033,10 +3091,10 @@
             summary:
               "Penghargaan festival film nasional, apresiasi pemutaran komunitas, sertifikat PKL Industri, dan sertifikasi kompetensi penyiaran.",
             thumbs: [
-              "/assets/portfolio/cert_01.jpg",
-              "/assets/portfolio/cert_02.jpg",
-              "/assets/portfolio/cert_04.jpg",
-              "/assets/portfolio/cert_05.jpg",
+              "./assets/portfolio/cert_01.jpg",
+              "./assets/portfolio/cert_02.jpg",
+              "./assets/portfolio/cert_04.jpg",
+              "./assets/portfolio/cert_05.jpg",
             ],
             items: [
               {
@@ -3045,7 +3103,7 @@
                 role: "Tut Wuri Handayani · Nominator Mahasiswa",
                 note: "Quarterway x Mon Studio (ISI Surakarta)",
                 highlight: "Nominator",
-                thumb: "/assets/portfolio/cert_04.jpg",
+                thumb: "./assets/portfolio/cert_04.jpg",
                 workId: "tut-wuri-handayani",
               },
               {
@@ -3054,7 +3112,7 @@
                 role: "Tut Wuri Handayani · Sertifikat Penghargaan",
                 note: "Dewan Juri: Gina S. Noer",
                 highlight: "Official Selection",
-                thumb: "/assets/portfolio/cert_02.jpg",
+                thumb: "./assets/portfolio/cert_02.jpg",
                 workId: "tut-wuri-handayani",
               },
               {
@@ -3062,7 +3120,7 @@
                 title: "Sinema Akhir Tahun #10 — ISI Surakarta",
                 role: "Gemati (Sutradara)",
                 note: "Program 'Layar'e Cah ISI Solo' · Teater Besar",
-                thumb: "/assets/portfolio/cert_07.jpg",
+                thumb: "./assets/portfolio/cert_07.jpg",
                 workId: "gemati",
               },
               {
@@ -3071,7 +3129,7 @@
                 role: "Tut Wuri Handayani · Film Terbaik",
                 note: "Kategori Film Fiksi Umum & Mahasiswa",
                 highlight: "Film Terbaik",
-                thumb: "/assets/portfolio/cert_01.jpg",
+                thumb: "./assets/portfolio/cert_01.jpg",
                 workId: "tut-wuri-handayani",
               },
               {
@@ -3079,7 +3137,7 @@
                 title: "Certificate of Sekita Vol. 2 (Lembang)",
                 role: "Gemati (Sutradara)",
                 note: "Taman Santai Cafeteria, Lembang",
-                thumb: "/assets/portfolio/cert_08.jpg",
+                thumb: "./assets/portfolio/cert_08.jpg",
                 workId: "gemati",
               },
               {
@@ -3087,7 +3145,7 @@
                 title: "Recce Playlist #2: Tales of The Heart",
                 role: "Gemati (Sutradara)",
                 note: "Program I 'Love or Lust? Or What?' · ISI Surakarta",
-                thumb: "/assets/portfolio/cert_03.jpg",
+                thumb: "./assets/portfolio/cert_03.jpg",
                 workId: "gemati",
               },
               {
@@ -3096,7 +3154,7 @@
                 role: "Arto Kilat · Juara 2 Short Movie",
                 note: "Kepala Departemen Komunikasi Bank Indonesia",
                 highlight: "Juara 2",
-                thumb: "/assets/portfolio/cert_05.jpg",
+                thumb: "./assets/portfolio/cert_05.jpg",
                 workId: "arto-kilat",
               },
               {
@@ -3104,7 +3162,7 @@
                 title: "Sertifikat PKL — Bakar Production",
                 role: "Departemen Kamera",
                 note: "4 Juli – 30 September 2022 · Hasil: Sangat Baik",
-                thumb: "/assets/portfolio/cert_06.jpg",
+                thumb: "./assets/portfolio/cert_06.jpg",
               },
               {
                 year: "SMKN 8",
@@ -3139,12 +3197,12 @@
             award: "Sony FX6",
             client: "Film Pendek Naratif",
             layout: "wide",
-            thumbnail: "/assets/portfolio/jejak_01.jpg",
+            thumbnail: "./assets/portfolio/jejak_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/jejak_01.jpg", caption: "Pengoperasian Sony FX6 di atas slider & matte box" },
-              { src: "/assets/portfolio/jejak_02.jpg", caption: "Set up kamera modular dengan wireless video transmitter" },
-              { src: "/assets/portfolio/jejak_03.jpg", caption: "Still frame BTS monokrom — Camera Dept" },
-              { src: "/assets/portfolio/jejak_04.jpg", caption: "Persiapan rig handheld di lokasi syuting" },
+              { src: "./assets/portfolio/jejak_01.jpg", caption: "Pengoperasian Sony FX6 di atas slider & matte box" },
+              { src: "./assets/portfolio/jejak_02.jpg", caption: "Set up kamera modular dengan wireless video transmitter" },
+              { src: "./assets/portfolio/jejak_03.jpg", caption: "Still frame BTS monokrom — Camera Dept" },
+              { src: "./assets/portfolio/jejak_04.jpg", caption: "Persiapan rig handheld di lokasi syuting" },
             ],
             synopsis:
               "Produksi film pendek 'Jejak Dalam Surat' di mana saya bertugas pada Camera Department mengoperasikan dan membantu konfigurasi rig kamera sinema Sony FX6, slider, serta wireless monitoring di lapangan.",
@@ -3155,7 +3213,7 @@
               { label: "Tahun", value: "2025" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "kupeluk-kamu-selamanya",
@@ -3167,12 +3225,12 @@
             award: "IMDb 8.8",
             client: "Camera & Electrical Dept",
             layout: "narrow",
-            thumbnail: "/assets/portfolio/kupeluk_01.jpg",
+            thumbnail: "./assets/portfolio/kupeluk_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/kupeluk_01.jpg", caption: "Rig ARRI Mini LF + Ronin gimbal di produksi" },
-              { src: "/assets/portfolio/kupeluk_02.jpg", caption: "Monitor SmallHD & wireless follow focus pada car rig" },
-              { src: "/assets/portfolio/kupeluk_03.jpg", caption: "Unit kamera ARRI Mini LF di OConnor tripod head" },
-              { src: "/assets/portfolio/kupeluk_imdb.jpg", caption: "Bukti kredit resmi IMDb — Sahasika Naya Sultan" },
+              { src: "./assets/portfolio/kupeluk_01.jpg", caption: "Rig ARRI Mini LF + Ronin gimbal di produksi" },
+              { src: "./assets/portfolio/kupeluk_02.jpg", caption: "Monitor SmallHD & wireless follow focus pada car rig" },
+              { src: "./assets/portfolio/kupeluk_03.jpg", caption: "Unit kamera ARRI Mini LF di OConnor tripod head" },
+              { src: "./assets/portfolio/kupeluk_imdb.jpg", caption: "Bukti kredit resmi IMDb — Sahasika Naya Sultan" },
             ],
             synopsis:
               "Terlibat dalam produksi film fiksi 'Kupeluk Kamu Selamanya' sebagai Intern Assistant Camera di Camera and Electrical Department dengan sistem kamera ARRI Mini LF. Kredit resmi tercatat di IMDb.",
@@ -3195,17 +3253,17 @@
             award: "Film Terbaik 2025",
             client: "Quarterway x Mon Studio (ISI Surakarta)",
             layout: "third",
-            thumbnail: "/assets/portfolio/tutwuri_01.jpg",
+            thumbnail: "./assets/portfolio/tutwuri_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/tutwuri_01.jpg", caption: "Blocking & arahan lapangan bersama pemain" },
-              { src: "/assets/portfolio/tutwuri_02.jpg", caption: "Koordinasi adegan bersama tim kamera & kru" },
-              { src: "/assets/portfolio/tutwuri_03.jpg", caption: "Diskusi naskah & briefing pemain di lokasi" },
-              { src: "/assets/portfolio/tutwuri_04.jpg", caption: "Pendampingan rehearsal dialog pemeran" },
-              { src: "/assets/portfolio/tutwuri_05.jpg", caption: "Pengawasan adegan di sekitar monitor kamera" },
-              { src: "/assets/portfolio/tutwuri_06.jpg", caption: "Sesi pembacaan naskah bersama aktor" },
-              { src: "/assets/portfolio/cert_01.jpg", caption: "Sertifikat Film Terbaik — PoliMedia Film Festival 2025" },
-              { src: "/assets/portfolio/cert_02.jpg", caption: "Sertifikat Penghargaan — Balikpapan Film Festival 2025" },
-              { src: "/assets/portfolio/cert_04.jpg", caption: "Nominator — Lawang Sewu Short Film Festival 2025" },
+              { src: "./assets/portfolio/tutwuri_01.jpg", caption: "Blocking & arahan lapangan bersama pemain" },
+              { src: "./assets/portfolio/tutwuri_02.jpg", caption: "Koordinasi adegan bersama tim kamera & kru" },
+              { src: "./assets/portfolio/tutwuri_03.jpg", caption: "Diskusi naskah & briefing pemain di lokasi" },
+              { src: "./assets/portfolio/tutwuri_04.jpg", caption: "Pendampingan rehearsal dialog pemeran" },
+              { src: "./assets/portfolio/tutwuri_05.jpg", caption: "Pengawasan adegan di sekitar monitor kamera" },
+              { src: "./assets/portfolio/tutwuri_06.jpg", caption: "Sesi pembacaan naskah bersama aktor" },
+              { src: "./assets/portfolio/cert_01.jpg", caption: "Sertifikat Film Terbaik — PoliMedia Film Festival 2025" },
+              { src: "./assets/portfolio/cert_02.jpg", caption: "Sertifikat Penghargaan — Balikpapan Film Festival 2025" },
+              { src: "./assets/portfolio/cert_04.jpg", caption: "Nominator — Lawang Sewu Short Film Festival 2025" },
             ],
             synopsis:
               "Film fiksi pendek yang meraih Film Terbaik Kategori Film Fiksi Umum & Mahasiswa di PoliMedia Film Festival 2025, menjadi Nominator di Balikpapan Film Festival 2025, serta Lawang Sewu Short Film Festival 2025.",
@@ -3216,7 +3274,7 @@
               { label: "Produksi", value: "Quarterway x Mon Studio (ISI Surakarta)" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "gemati",
@@ -3228,15 +3286,15 @@
             award: "3x Screening",
             client: "Produksi Film Pendek · ISI Surakarta",
             layout: "third",
-            thumbnail: "/assets/portfolio/gemati_01.jpg",
+            thumbnail: "./assets/portfolio/gemati_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/gemati_01.jpg", caption: "Monitoring & diskusi tim di lokasi syuting 'Gemati'" },
-              { src: "/assets/portfolio/gemati_02.jpg", caption: "Directing melalui video village / monitor" },
-              { src: "/assets/portfolio/gemati_03.jpg", caption: "Koordinasi blocking kru & pemain" },
-              { src: "/assets/portfolio/gemati_04.jpg", caption: "Diskusi kru & aktor di monitor kamera saat produksi 'Gemati'" },
-              { src: "/assets/portfolio/cert_07.jpg", caption: "Sinema Akhir Tahun #10 — Teater Besar ISI Surakarta (12 Nov 2025)" },
-              { src: "/assets/portfolio/cert_08.jpg", caption: "Certificate of Sekita Vol. 2 — Lembang (3 Agu 2025)" },
-              { src: "/assets/portfolio/cert_03.jpg", caption: "Recce Playlist #2: Tales of The Heart (27 Feb 2025)" },
+              { src: "./assets/portfolio/gemati_01.jpg", caption: "Monitoring & diskusi tim di lokasi syuting 'Gemati'" },
+              { src: "./assets/portfolio/gemati_02.jpg", caption: "Directing melalui video village / monitor" },
+              { src: "./assets/portfolio/gemati_03.jpg", caption: "Koordinasi blocking kru & pemain" },
+              { src: "./assets/portfolio/gemati_04.jpg", caption: "Diskusi kru & aktor di monitor kamera saat produksi 'Gemati'" },
+              { src: "./assets/portfolio/cert_07.jpg", caption: "Sinema Akhir Tahun #10 — Teater Besar ISI Surakarta (12 Nov 2025)" },
+              { src: "./assets/portfolio/cert_08.jpg", caption: "Certificate of Sekita Vol. 2 — Lembang (3 Agu 2025)" },
+              { src: "./assets/portfolio/cert_03.jpg", caption: "Recce Playlist #2: Tales of The Heart (27 Feb 2025)" },
             ],
             synopsis:
               "Film pendek karya penyutradaraan Sahasika Naya Sultan yang ditayangkan di tiga program resmi: Recce Playlist #2 ISI Surakarta, Sekita Vol. 2 Lembang, dan Sinema Akhir Tahun #10 di Teater Besar ISI Surakarta.",
@@ -3247,7 +3305,7 @@
               { label: "Screening 3", value: "Sinema Akhir Tahun #10 (12 Nov 2025)" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "akar-mimpi",
@@ -3258,11 +3316,11 @@
             role: "Lighting Department",
             client: "Produksi Film Pendek",
             layout: "third",
-            thumbnail: "/assets/portfolio/akarmimpi_02.jpg",
+            thumbnail: "./assets/portfolio/akarmimpi_02.jpg",
             gallery: [
-              { src: "/assets/portfolio/akarmimpi_02.jpg", caption: "Pemasangan lampu overhead & grid softbox di plafon" },
-              { src: "/assets/portfolio/akarmimpi_01.jpg", caption: "Pengaturan diffuser softbox & key light interior" },
-              { src: "/assets/portfolio/akarmimpi_03.jpg", caption: "Mobilisasi stand & perlengkapan grip di lokasi" },
+              { src: "./assets/portfolio/akarmimpi_02.jpg", caption: "Pemasangan lampu overhead & grid softbox di plafon" },
+              { src: "./assets/portfolio/akarmimpi_01.jpg", caption: "Pengaturan diffuser softbox & key light interior" },
+              { src: "./assets/portfolio/akarmimpi_03.jpg", caption: "Mobilisasi stand & perlengkapan grip di lokasi" },
             ],
             synopsis:
               "Menangani pemasangan perlengkapan pencahayaan overhead, kontrol difusi softbox, serta dukungan rigging lapangan pada Lighting Department produksi 'Akar Mimpi'.",
@@ -3273,7 +3331,7 @@
               { label: "Format", value: "Film Pendek" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "commercial-showcase",
@@ -3285,16 +3343,16 @@
             award: "Commercial",
             client: "AQUA · MIND RENT · Pameran Seni",
             layout: "wide",
-            thumbnail: "/assets/portfolio/aqua_01.jpg",
+            thumbnail: "./assets/portfolio/aqua_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/aqua_01.jpg", caption: "AQUA Commercial Advert — monitoring frame '100% Murni'" },
-              { src: "/assets/portfolio/aqua_02.jpg", caption: "AQUA Commercial Advert — rig kamera Sony di studio" },
-              { src: "/assets/portfolio/mindrent_02.jpg", caption: "MIND RENT — shoulder rig cinema setup" },
-              { src: "/assets/portfolio/mindrent_01.jpg", caption: "MIND RENT — mobilisasi unit kamera & monitor" },
-              { src: "/assets/portfolio/mindrent_03.jpg", caption: "MIND RENT — pengoperasian monitoring wireless" },
-              { src: "/assets/portfolio/pameran_01.jpg", caption: "Trailer Pameran Seni — gimbal shot di pesisir" },
-              { src: "/assets/portfolio/pameran_02.jpg", caption: "Trailer Pameran Seni — briefing framing di lapangan" },
-              { src: "/assets/portfolio/pameran_03.jpg", caption: "Trailer Pameran Seni — mobilisasi tripod di gumuk pasir" },
+              { src: "./assets/portfolio/aqua_01.jpg", caption: "AQUA Commercial Advert — monitoring frame '100% Murni'" },
+              { src: "./assets/portfolio/aqua_02.jpg", caption: "AQUA Commercial Advert — rig kamera Sony di studio" },
+              { src: "./assets/portfolio/mindrent_02.jpg", caption: "MIND RENT — shoulder rig cinema setup" },
+              { src: "./assets/portfolio/mindrent_01.jpg", caption: "MIND RENT — mobilisasi unit kamera & monitor" },
+              { src: "./assets/portfolio/mindrent_03.jpg", caption: "MIND RENT — pengoperasian monitoring wireless" },
+              { src: "./assets/portfolio/pameran_01.jpg", caption: "Trailer Pameran Seni — gimbal shot di pesisir" },
+              { src: "./assets/portfolio/pameran_02.jpg", caption: "Trailer Pameran Seni — briefing framing di lapangan" },
+              { src: "./assets/portfolio/pameran_03.jpg", caption: "Trailer Pameran Seni — mobilisasi tripod di gumuk pasir" },
             ],
             synopsis:
               "Rangkaian produksi iklan komersial dan teaser pameran sepanjang 2026 bersama tim Camera Department — mencakup iklan komersial AQUA, MIND RENT, serta produksi Trailer Pameran Seni.",
@@ -3317,10 +3375,10 @@
             award: "Juara 2 Nasional",
             client: "Bank Indonesia Digital Content Competition",
             layout: "narrow",
-            thumbnail: "/assets/portfolio/artokilat_01.jpg",
+            thumbnail: "./assets/portfolio/artokilat_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/artokilat_01.jpg", caption: "Dokumentasi BTS 'Arto Kilat' di lokasi syuting" },
-              { src: "/assets/portfolio/cert_05.jpg", caption: "Sertifikat Juara 2 Short Movie — Bank Indonesia (30 Nov 2023)" },
+              { src: "./assets/portfolio/artokilat_01.jpg", caption: "Dokumentasi BTS 'Arto Kilat' di lokasi syuting" },
+              { src: "./assets/portfolio/cert_05.jpg", caption: "Sertifikat Juara 2 Short Movie — Bank Indonesia (30 Nov 2023)" },
             ],
             synopsis:
               "Film pendek kompetisi nasional yang meraih Juara 2 Kategori Short Movie pada Bank Indonesia Digital Content Competition 2023.",
@@ -3331,7 +3389,7 @@
               { label: "Tahun", value: "2023" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "fotografi-pertunjukan",
@@ -3342,21 +3400,21 @@
             role: "Stage Photographer",
             client: "Surakarta, Jawa Tengah",
             layout: "third",
-            thumbnail: "/assets/portfolio/foto_teater_01.jpg",
+            thumbnail: "./assets/portfolio/foto_teater_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/foto_teater_01.jpg", caption: "Pertunjukan Teater — slow shutter dramatic stage light" },
-              { src: "/assets/portfolio/foto_teater_02.jpg", caption: "Pertunjukan Teater — siluet monokrom" },
-              { src: "/assets/portfolio/foto_teater_03.jpg", caption: "Pertunjukan Teater — ekspresi gerak panggung" },
-              { src: "/assets/portfolio/foto_gamelan_01.jpg", caption: "Pertunjukan Gamelan — musisi karawitan (B&W)" },
-              { src: "/assets/portfolio/foto_gamelan_02.jpg", caption: "Pertunjukan Gamelan — sinden & pengrawit" },
-              { src: "/assets/portfolio/foto_tari_01.jpg", caption: "Pertunjukan Seni Tari — Surakarta" },
-              { src: "/assets/portfolio/foto_tari_02.jpg", caption: "Pertunjukan Seni Tari — detail gerak & kostum" },
-              { src: "/assets/portfolio/foto_semarak_01.jpg", caption: "Ujian Semarak Tari — backlight monokrom" },
-              { src: "/assets/portfolio/foto_semarak_02.jpg", caption: "Ujian Semarak Tari — ekspresi penari muda" },
-              { src: "/assets/portfolio/foto_semarak_03.jpg", caption: "Ujian Semarak Tari — dinamika panggung" },
-              { src: "/assets/portfolio/foto_semarak_04.jpg", caption: "Ujian Semarak Tari — formasi tari tradisi" },
-              { src: "/assets/portfolio/foto_semarak_05.jpg", caption: "Ujian Semarak Tari — rim light panggung" },
-              { src: "/assets/portfolio/foto_semarak_06.jpg", caption: "Ujian Semarak Tari — penutup ansambel" },
+              { src: "./assets/portfolio/foto_teater_01.jpg", caption: "Pertunjukan Teater — slow shutter dramatic stage light" },
+              { src: "./assets/portfolio/foto_teater_02.jpg", caption: "Pertunjukan Teater — siluet monokrom" },
+              { src: "./assets/portfolio/foto_teater_03.jpg", caption: "Pertunjukan Teater — ekspresi gerak panggung" },
+              { src: "./assets/portfolio/foto_gamelan_01.jpg", caption: "Pertunjukan Gamelan — musisi karawitan (B&W)" },
+              { src: "./assets/portfolio/foto_gamelan_02.jpg", caption: "Pertunjukan Gamelan — sinden & pengrawit" },
+              { src: "./assets/portfolio/foto_tari_01.jpg", caption: "Pertunjukan Seni Tari — Surakarta" },
+              { src: "./assets/portfolio/foto_tari_02.jpg", caption: "Pertunjukan Seni Tari — detail gerak & kostum" },
+              { src: "./assets/portfolio/foto_semarak_01.jpg", caption: "Ujian Semarak Tari — backlight monokrom" },
+              { src: "./assets/portfolio/foto_semarak_02.jpg", caption: "Ujian Semarak Tari — ekspresi penari muda" },
+              { src: "./assets/portfolio/foto_semarak_03.jpg", caption: "Ujian Semarak Tari — dinamika panggung" },
+              { src: "./assets/portfolio/foto_semarak_04.jpg", caption: "Ujian Semarak Tari — formasi tari tradisi" },
+              { src: "./assets/portfolio/foto_semarak_05.jpg", caption: "Ujian Semarak Tari — rim light panggung" },
+              { src: "./assets/portfolio/foto_semarak_06.jpg", caption: "Ujian Semarak Tari — penutup ansambel" },
             ],
             synopsis:
               "Kompilasi 13 foto dokumentasi pertunjukan asli dari PDF portofolio 2026: tari tradisi, teater eksperimental dengan efek slow-shutter, pertunjukan gamelan hitam-putih, dan Ujian Semarak Tari di Surakarta.",
@@ -3367,7 +3425,7 @@
               { label: "Kamera", value: "Sony a6400 / FX30" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "fotografi-wisuda",
@@ -3378,13 +3436,13 @@
             role: "Portrait & Event Photographer",
             client: "ISI Surakarta & Universitas Sebelas Maret",
             layout: "third",
-            thumbnail: "/assets/portfolio/foto_wisuda_isi_01.jpg",
+            thumbnail: "./assets/portfolio/foto_wisuda_isi_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/foto_wisuda_isi_01.jpg", caption: "Wisuda ISI Surakarta — potret monokrom candid" },
-              { src: "/assets/portfolio/foto_wisuda_isi_02.jpg", caption: "Wisuda ISI Surakarta — momen bersama keluarga" },
-              { src: "/assets/portfolio/foto_wisuda_uns_01.jpg", caption: "Wisuda UNS (FIB) — potret hitam-putih gedung fakultas" },
-              { src: "/assets/portfolio/foto_wisuda_uns_02.jpg", caption: "Wisuda UNS (FIB) — potret outdoor natural light" },
-              { src: "/assets/portfolio/foto_wisuda_uns_03.jpg", caption: "Wisuda UNS (FIB) — potret monokrom" },
+              { src: "./assets/portfolio/foto_wisuda_isi_01.jpg", caption: "Wisuda ISI Surakarta — potret monokrom candid" },
+              { src: "./assets/portfolio/foto_wisuda_isi_02.jpg", caption: "Wisuda ISI Surakarta — momen bersama keluarga" },
+              { src: "./assets/portfolio/foto_wisuda_uns_01.jpg", caption: "Wisuda UNS (FIB) — potret hitam-putih gedung fakultas" },
+              { src: "./assets/portfolio/foto_wisuda_uns_02.jpg", caption: "Wisuda UNS (FIB) — potret outdoor natural light" },
+              { src: "./assets/portfolio/foto_wisuda_uns_03.jpg", caption: "Wisuda UNS (FIB) — potret monokrom" },
             ],
             synopsis:
               "Dokumentasi wisuda mahasiswa ISI Surakarta dan wisudawati Fakultas Ilmu Budaya Universitas Sebelas Maret dengan pendekatan potret natural dan hitam-putih klasik.",
@@ -3406,17 +3464,17 @@
             role: "Camera Assistant & Bestboy",
             client: "Produksi Film Pendek",
             layout: "third",
-            thumbnail: "/assets/portfolio/gukguk_01.jpg",
+            thumbnail: "./assets/portfolio/gukguk_01.jpg",
             gallery: [
-              { src: "/assets/portfolio/gukguk_01.jpg", caption: "Guk-Guk (2024) — setup handheld low-light" },
-              { src: "/assets/portfolio/gukguk_02.jpg", caption: "Guk-Guk (2024) — cek monitor bersama DOP" },
-              { src: "/assets/portfolio/gukguk_03.jpg", caption: "Guk-Guk (2024) — adegan lighting merah interior" },
-              { src: "/assets/portfolio/kousik_01.jpg", caption: "Kousik Yang Risak (2024) — low angle camera setup" },
-              { src: "/assets/portfolio/kousik_02.jpg", caption: "Kousik Yang Risak (2024) — handheld exterior rig" },
-              { src: "/assets/portfolio/kousik_03.jpg", caption: "Kousik Yang Risak (2024) — framing bersama kru" },
-              { src: "/assets/portfolio/jokosongo_01.jpg", caption: "Joko Songo (2023) — foto tim kamera di lokasi" },
-              { src: "/assets/portfolio/sekutu_01.jpg", caption: "Sekutu (2023) — setup LED tube exterior malam" },
-              { src: "/assets/portfolio/sekutu_02.jpg", caption: "Sekutu (2023) — penyesuaian tungsten Fresnel" },
+              { src: "./assets/portfolio/gukguk_01.jpg", caption: "Guk-Guk (2024) — setup handheld low-light" },
+              { src: "./assets/portfolio/gukguk_02.jpg", caption: "Guk-Guk (2024) — cek monitor bersama DOP" },
+              { src: "./assets/portfolio/gukguk_03.jpg", caption: "Guk-Guk (2024) — adegan lighting merah interior" },
+              { src: "./assets/portfolio/kousik_01.jpg", caption: "Kousik Yang Risak (2024) — low angle camera setup" },
+              { src: "./assets/portfolio/kousik_02.jpg", caption: "Kousik Yang Risak (2024) — handheld exterior rig" },
+              { src: "./assets/portfolio/kousik_03.jpg", caption: "Kousik Yang Risak (2024) — framing bersama kru" },
+              { src: "./assets/portfolio/jokosongo_01.jpg", caption: "Joko Songo (2023) — foto tim kamera di lokasi" },
+              { src: "./assets/portfolio/sekutu_01.jpg", caption: "Sekutu (2023) — setup LED tube exterior malam" },
+              { src: "./assets/portfolio/sekutu_02.jpg", caption: "Sekutu (2023) — penyesuaian tungsten Fresnel" },
             ],
             synopsis:
               "Arsip dokumentasi produksi dari empat film pendek 2023–2024 yang melibatkan peran Camera Assistant maupun Bestboy / Lighting Department.",
@@ -3427,7 +3485,7 @@
               { label: "Tahun", value: "2023–2024" },
             ],
             linkLabel: "Buka Portofolio PDF",
-            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            linkUrl: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
           },
           {
             id: "edukarya-internship",
@@ -3439,57 +3497,57 @@
             award: "Magang 2025",
             client: "Edukarya Ecosystem · Talenta Karta · Sapanesia · Ruang Temu Guru",
             layout: "wide",
-            thumbnail: "/assets/edukarya/talentakarta_01.jpg",
+            thumbnail: "./assets/edukarya/talentakarta_01.jpg",
             // 10 still image asli Edukarya (2 reel vertikal sudah dipotong rapi)
             gallery: [
               {
-                src: "/assets/edukarya/talentakarta_01.jpg",
+                src: "./assets/edukarya/talentakarta_01.jpg",
                 group: "Video Profile",
-                caption: "Video Profile Talenta Karta — Lida Nasrul Amanah, S.Ag., M.Pd. (Manager Talentakarta)",
+                caption: "Video Profile Talenta Karta — Lida Nasrul Amanah, S.Ag., M.Pd. (Manager Talenta Karta)",
               },
               {
-                src: "/assets/edukarya/talentakarta_02.jpg",
+                src: "./assets/edukarya/talentakarta_02.jpg",
                 group: "Video Profile",
                 caption: "Video Profile Talenta Karta — Motion graphics statistik 'Lebih Dari 3.000'",
               },
               {
-                src: "/assets/edukarya/talentakarta_03.jpg",
+                src: "./assets/edukarya/talentakarta_03.jpg",
                 group: "Video Profile",
                 caption: "Video Profile Talenta Karta — Visualisasi pengembangan karir talenta muda",
               },
               {
-                src: "/assets/edukarya/talentakarta_04.jpg",
+                src: "./assets/edukarya/talentakarta_04.jpg",
                 group: "Video Profile",
                 caption: "Video Profile Talenta Karta — Motion sequence alur evaluasi & sharing session",
               },
               {
-                src: "/assets/edukarya/aftertalk_01.jpg",
+                src: "./assets/edukarya/aftertalk_01.jpg",
                 group: "After Talk",
                 caption: "Podcast After Talk Sapanesia — Jovita Ridhani (00:16:16:16)",
               },
               {
-                src: "/assets/edukarya/aftertalk_02.jpg",
+                src: "./assets/edukarya/aftertalk_02.jpg",
                 group: "After Talk",
                 caption: "Podcast After Talk Sapanesia — 'Di Zaman Serba AI, Proses Sangat Penting Sekali'",
               },
               {
-                src: "/assets/edukarya/aftertalk_03.jpg",
+                src: "./assets/edukarya/aftertalk_03.jpg",
                 group: "After Talk",
                 caption: "Podcast After Talk Sapanesia — 'Apakah Berpikir Kritis Sama Dengan Metakognisi?'",
               },
               {
-                src: "/assets/edukarya/aftertalk_04.jpg",
+                src: "./assets/edukarya/aftertalk_04.jpg",
                 group: "After Talk",
                 caption: "Podcast After Talk Sapanesia — 'Yang Viral Kita Ikuti' (Diskusi dua narasumber)",
               },
               {
-                src: "/assets/edukarya/ruangtemuguru_01.jpg",
+                src: "./assets/edukarya/ruangtemuguru_01.jpg",
                 group: "Ruang Temu Guru",
                 portrait: true,
                 caption: "Video Clip Ruang Temu Guru — Sigit Purnomo (Pasha Ungu), Anggota Komisi VIII DPR RI",
               },
               {
-                src: "/assets/edukarya/ruangtemuguru_02.jpg",
+                src: "./assets/edukarya/ruangtemuguru_02.jpg",
                 group: "Ruang Temu Guru",
                 portrait: true,
                 caption: "Video Clip Ruang Temu Guru — 'Kuliah Gratis Pakai Uang Hasil Sitaan Korupsi?'",
@@ -3552,9 +3610,9 @@
             role: "Street Photographer",
             client: "Proyek Pribadi · @shutterbastard",
             layout: "narrow",
-            thumbnail: "/src/assets/images/work_shutterbastard_1798619797144.jpg",
+            thumbnail: "./assets/images/shutterbastard.jpg",
             gallery: [
-              { src: "/src/assets/images/work_shutterbastard_1798619797144.jpg", caption: "Arsip street photography monokrom @shutterbastard" },
+              { src: "./assets/images/shutterbastard.jpg", caption: "Arsip street photography monokrom @shutterbastard" },
             ],
             synopsis:
               "Arsip fotografi jalanan monokrom yang merekam suasana malam, bayangan lampu kota, dan kehidupan candid di ruang urban Surakarta. Dikelola di akun Instagram @shutterbastard.",
@@ -3688,7 +3746,7 @@
               name: "Portofolio PDF",
               handle: "Dokumen 28 Halaman",
               note: "Buka / kelola versi terbaru",
-              url: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+              url: "./assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
             },
           ],
         },
@@ -3726,6 +3784,7 @@
           if (
             val.startsWith("#") ||
             val.startsWith("/") ||
+            val.startsWith("./") ||
             val.startsWith("mailto:") ||
             val.startsWith("tel:") ||
             val.startsWith("blob:")
@@ -4282,7 +4341,7 @@
                   escapeHtml(work.thumbnail) +
                   '" alt="' +
                   escapeHtml(work.title) +
-                  '" loading="lazy" referrerpolicy="no-referrer" data-fallback-title="' +
+                  '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-title="' +
                   escapeHtml(work.title) +
                   '" data-fallback-sub="' +
                   escapeHtml(work.categoryLabel + " · " + work.year) +
@@ -4533,7 +4592,7 @@
                   (idx + 1) +
                   '"><img src="' +
                   escapeHtml(it.src) +
-                  '" alt="" loading="lazy" /></button>'
+                  '" alt="" loading="lazy" decoding="async" /></button>'
               )
               .join("");
 
@@ -4707,7 +4766,7 @@
             key +
             ': { label: "' +
             info.label +
-            '", defaultUrl: "/assets/aistudio/' +
+            '", defaultUrl: "./assets/aistudio/' +
             snippetName +
             '", defaultName: "' +
             snippetName +
