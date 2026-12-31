@@ -1,0 +1,31 @@
+ROLE:
+Kamu adalah senior front-end web developer dan UI/UX designer yang ahli membuat website portofolio kreatif, sinematik, dan minimalis untuk pekerja industri film dan kreatif.
+
+CONTEXT:
+Saya adalah Sahasika Naya Sultan (Sultan), seorang mahasiswa Film dan Televisi di ISI Surakarta yang berdomisili di Surakarta, Indonesia. Saya berfokus sebagai Screenwriter, Film Director, Videographer, Video Editor, dan Motion Graphics Designer. Saya membutuhkan website portofolio profesional untuk menampilkan karya dokumenter, video komersial/company profile, fotografi (Instagram @shutterbastard), serta pengalaman kerja/magang saya (seperti di FILMROXX dan proyek MBKM) kepada klien, rumah produksi, atau rekruter.
+
+TASK:
+Buatkan website portofolio satu halaman (single-page landing page) yang modern, profesional, responsif, dan sangat mudah diedit secara manual tanpa perlu paham coding tingkat lanjut.
+
+REQUIREMENTS:
+1. Desain & Visual:
+   - Tema gelap monokrom (dark-mode monochrome: latar belakang hitam/abu-abu gelap, teks putih/abu-abu terang).
+   - Tipografi menggunakan Google Fonts "Plus Jakarta Sans" (terutama ExtraBold untuk heading agar tegas dan modern).
+   - Tata letak bersih, lega (whitespace cukup), dan animasi transisi yang halus (tidak berlebihan).
+   - Ramah perangkat seluler (mobile-responsive).
+
+2. Struktur Halaman Lengkap:
+   - Navigasi (Navbar): Sticky di atas, berisi logo/nama "SULTAN" (atau @sahasikasultan) dan tautan ke About, Works, Experience, Services, Contact.
+   - Hero Section: Nama besar, tagline profesional (misal: Director, Screenwriter & Visual Storyteller), ringkasan singkat, serta dua tombol CTA ("Lihat Karya" dan "Hubungi Saya").
+   - About & Skills: Biografi singkat, daftar keahlian teknis (Directing, Screenwriting, Handheld Cinematography, Video Editing, Motion Graphics), dan gear/software (Sony FX30, Sony a6400, CapCut Desktop).
+   - Selected Works (Portofolio Interaktif): Grid karya dengan fitur tombol filter kategori ("Semua", "Film & Dokumenter", "Komersial & Brand", "Fotografi"). Sertakan contoh kartu proyek awal seperti dokumenter "Canting", "Wayang Beber: Bercerita di Ujung Kain", company profile Edukarya Ecosystem (Talenta Karta, Guru Juara), dan galeri "shutterbastard".
+   - Modal/Popup Detail Karya: Saat kartu proyek diklik, muncul pop-up (modal) berisi sinopsis singkat, peran saya, tahun, detail teknis, dan tombol tautan untuk menonton video/melihat detail.
+   - Experience & Background: Timeline singkat berisi pendidikan di ISI Surakarta, pengalaman Creative Development & Directing di FILMROXX, serta proyek komunitas "SUPER YPAC" di SLB YPAC Surakarta.
+   - Contact Section: Ajakan kolaborasi, tombol salin alamat email (copy-to-clipboard), serta tautan ke Instagram, Letterboxd, dan media sosial lainnya.
+
+3. Kemudahan Edit (Paling Penting):
+   - Pisahkan seluruh data teks, daftar proyek, pengalaman, dan tautan sosial media ke dalam satu objek/array JavaScript khusus bernama `const PORTFOLIO_DATA = { ... }` di bagian paling atas tag `<script>`.
+   - Berikan komentar berbahasa Indonesia yang jelas di setiap baris data tersebut (misal: `// Ganti link gambar thumbnail di sini`), sehingga saya cukup mengganti teks dan tautan di satu tempat tanpa harus mengutak-atik kode HTML/CSS.
+
+OUTPUT:
+Berikan kode lengkap dalam satu file `index.html` saja (sudah mencakup HTML, CSS di dalam tag `<style>`, dan JavaScript di dalam tag `<script>`), sehingga bisa langsung saya simpan dan buka di browser MacBook saya tanpa perlu instalasi framework tambahan.

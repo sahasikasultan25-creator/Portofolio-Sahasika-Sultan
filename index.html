@@ -1,0 +1,5117 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SULTAN — Portofolio Film &amp; Visual</title>
+    <meta
+      name="description"
+      content="Portofolio resmi Sahasika Naya Sultan — Videographer, Photographer, dan Filmmaker berbasis di Surakarta, Indonesia. Sony FX6, Sony FX30, Film & Televisi ISI Surakarta."
+    />
+    <meta property="og:title" content="SULTAN — Portofolio Film &amp; Visual" />
+    <meta
+      property="og:description"
+      content="Karya Camera Department, Lighting, Directing, Commercial, Edukarya, Fotografi, serta sertifikat & festival Sahasika Naya Sultan."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050505" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (utama) & JetBrains Mono (khusus angka/spesifikasi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         DESIGN TOKENS — Hitam Pekat Monokrom + Aksen Merah Sinematik Tipis
+         ===================================================================== */
+      :root {
+        --bg: #050505;
+        --bg-elevated: #0c0c0c;
+        --bg-hover: #141414;
+        --line: rgba(255, 255, 255, 0.12);
+        --line-strong: rgba(255, 255, 255, 0.28);
+        --text: #f5f5f5;
+        --text-muted: #a8a8a8;
+        --text-subtle: #7c7c7c;
+        --accent: #f5f5f5;
+        --accent-ink: #050505;
+        --accent-red: #d62839;
+        --accent-red-soft: rgba(214, 40, 57, 0.14);
+        --accent-red-line: rgba(214, 40, 57, 0.52);
+
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --container-max: 1240px;
+        --header-h: 64px;
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--text);
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--text);
+        font-size: 15.5px;
+        line-height: 1.65;
+        letter-spacing: 0.01em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+      }
+
+      ::selection {
+        background: var(--accent-red);
+        color: #f5f5f5;
+      }
+
+      /* =====================================================================
+         SISTEM MOTION SINEMATIK HALUS (Compositor-Only + Reduced Motion)
+         ===================================================================== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 640ms var(--ease), transform 680ms var(--ease);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-delay-1 { transition-delay: 70ms; }
+      .reveal-delay-2 { transition-delay: 140ms; }
+
+      .reveal-line {
+        position: relative;
+      }
+
+      .reveal-line::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 1px;
+        background-color: var(--line);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 820ms var(--ease);
+      }
+
+      .reveal-line.is-visible::before {
+        transform: scaleX(1);
+      }
+
+      @keyframes heroIn {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .hero-stagger {
+        opacity: 0;
+        animation: heroIn 720ms var(--ease) forwards;
+      }
+
+      .hero-stagger-1 { animation-delay: 60ms; }
+      .hero-stagger-2 { animation-delay: 130ms; }
+      .hero-stagger-3 { animation-delay: 200ms; }
+      .hero-stagger-4 { animation-delay: 260ms; }
+      .hero-stagger-5 { animation-delay: 320ms; }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .container { padding-inline: 40px; }
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .section {
+        position: relative;
+        padding-block: 88px;
+      }
+
+      @media (min-width: 960px) {
+        .section { padding-block: 112px; }
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 48px;
+      }
+
+      @media (min-width: 900px) {
+        .section-header--row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 32px;
+        }
+      }
+
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .kicker-accent {
+        color: var(--accent-red);
+        font-weight: 500;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(2rem, 3.6vw, 3.05rem);
+        font-weight: 800;
+        line-height: 1.07;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+
+      .section-subtitle {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--text-muted);
+        font-size: 15.5px;
+      }
+
+      /* =====================================================================
+         NAVIGASI (Sticky 3-Zone Top Bar + Garis Progres Scroll Merah 2px)
+         ===================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: var(--header-h);
+        background-color: rgba(5, 5, 5, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .scroll-progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background-color: var(--accent-red);
+        transform: scaleX(0);
+        transform-origin: left center;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--text);
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+
+      @media (min-width: 820px) {
+        .nav-links { display: flex; }
+      }
+
+      .nav-link {
+        position: relative;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-block: 6px;
+        transition: color 180ms var(--ease);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--accent-red);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 220ms var(--ease);
+      }
+
+      .nav-link:hover,
+      .nav-link.is-active { color: var(--text); }
+
+      .nav-link:hover::after,
+      .nav-link.is-active::after { transform: scaleX(1); }
+
+      .header-action {
+        display: none;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 820px) {
+        .header-action { display: flex; }
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+        color: var(--text);
+        border-radius: var(--radius-sm);
+      }
+
+      @media (min-width: 820px) {
+        .menu-toggle { display: none; }
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: var(--header-h) 0 auto 0;
+        z-index: 39;
+        background-color: #070707;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 220ms var(--ease), opacity 180ms var(--ease);
+      }
+
+      .mobile-menu.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @media (min-width: 820px) {
+        .mobile-menu { display: none; }
+      }
+
+      .mobile-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 4px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .mobile-menu a:last-child { border-bottom: none; color: var(--text); }
+
+      /* Tombol Standar */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-radius: var(--radius-sm);
+        transition: background-color 180ms var(--ease), color 180ms var(--ease),
+          border-color 180ms var(--ease), transform 180ms var(--ease);
+      }
+
+      .btn--sm {
+        min-height: 36px;
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .btn--primary {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        border: 1px solid var(--accent);
+      }
+
+      .btn--primary:hover {
+        background-color: #dcdcdc;
+        border-color: #dcdcdc;
+      }
+
+      .btn--ghost {
+        background-color: transparent;
+        color: var(--text);
+        border: 1px solid var(--line-strong);
+      }
+
+      .btn--ghost:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--text);
+      }
+
+      .btn--accent {
+        background-color: transparent;
+        color: var(--text);
+        border: 1px solid var(--accent-red-line);
+      }
+
+      .btn--accent:hover {
+        background-color: var(--accent-red);
+        border-color: var(--accent-red);
+        color: #f5f5f5;
+      }
+
+      .btn:active { transform: translateY(1px); }
+      .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+      /* =====================================================================
+         HERO SECTION
+         ===================================================================== */
+      .hero {
+        padding-top: 44px;
+        padding-bottom: 0;
+      }
+
+      @media (min-width: 960px) {
+        .hero { padding-top: 68px; }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: stretch;
+        padding-bottom: 52px;
+      }
+
+      @media (min-width: 960px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+          gap: 56px;
+          padding-bottom: 68px;
+        }
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(2.65rem, 5.7vw, 4.85rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+
+      .hero-tagline {
+        margin: 0;
+        font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: -0.015em;
+      }
+
+      .hero-bio {
+        margin: 0;
+        max-width: 55ch;
+        color: var(--text-muted);
+        font-size: 15.5px;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 6px;
+      }
+
+      .hero-media {
+        position: relative;
+        width: 100%;
+        min-height: 320px;
+        aspect-ratio: 4 / 3;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      @media (min-width: 960px) {
+        .hero-media {
+          aspect-ratio: auto;
+          min-height: 440px;
+          height: 100%;
+        }
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 56% 22%;
+        filter: grayscale(100%) contrast(1.06);
+        transition: transform 700ms var(--ease);
+      }
+
+      .hero-media:hover img { transform: scale(1.028); }
+
+      .hero-media::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 38%;
+        background: linear-gradient(to top, rgba(5, 5, 5, 0.88), transparent);
+        pointer-events: none;
+      }
+
+      .hero-caption {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: rgba(245, 245, 245, 0.86);
+        font-family: var(--font-mono);
+      }
+
+      .img-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(214, 40, 57, 0.14), transparent 46%),
+          linear-gradient(145deg, #151515 0%, #070707 100%);
+        color: var(--text);
+        pointer-events: none;
+      }
+
+      .img-fallback-title {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      .img-fallback-sub {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+      }
+
+      .hero-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid var(--line);
+      }
+
+      @media (min-width: 768px) {
+        .hero-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+
+      .hero-stat {
+        padding: 22px 16px 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 768px) {
+        .hero-stat {
+          padding: 26px 24px;
+          border-bottom: none;
+          border-right: 1px solid var(--line);
+        }
+        .hero-stat:first-child { padding-left: 0; }
+        .hero-stat:last-child { padding-right: 0; border-right: none; }
+      }
+
+      .hero-stat-value {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-stat-label {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .ribbon {
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding-block: 15px;
+        user-select: none;
+      }
+
+      .ribbon-track {
+        display: flex;
+        width: max-content;
+        gap: 32px;
+        animation: marquee 36s linear infinite;
+      }
+
+      .ribbon:hover .ribbon-track { animation-play-state: paused; }
+
+      .ribbon-item {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--text-subtle);
+        white-space: nowrap;
+      }
+
+      .ribbon-sep { color: var(--accent-red); margin-left: 16px; }
+
+      @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* =====================================================================
+         ABOUT, MOTTO, DOKUMEN PDF, SKILLS & GEAR (4 Kolom termasuk FX6)
+         ===================================================================== */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+
+      @media (min-width: 960px) {
+        .about-grid {
+          grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+          gap: 72px;
+        }
+      }
+
+      .about-bio {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      #aboutParagraphs {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .about-bio p {
+        margin: 0;
+        color: var(--text-muted);
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+      }
+
+      #aboutParagraphs p:first-child {
+        font-size: 16.5px;
+        line-height: 1.78;
+        color: rgba(245, 245, 245, 0.9);
+      }
+
+      .about-bio p strong { color: var(--text); font-weight: 600; }
+
+      .motto-line {
+        margin: 4px 0;
+        padding-block: 16px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .motto-text {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: var(--text);
+      }
+
+      .motto-label {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--accent-red);
+      }
+
+      .doc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 4px;
+      }
+
+      .about-facts {
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+
+      .about-fact-row {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 16px;
+        padding-block: 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .about-fact-label {
+        color: var(--text-subtle);
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .about-fact-val { color: var(--text); }
+
+      .skills-list { border-top: 1px solid var(--line); }
+
+      .skill-row {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 16px;
+        padding-block: 22px;
+        border-bottom: 1px solid var(--line);
+        transition: background-color 180ms var(--ease);
+      }
+
+      .skill-row:hover { background-color: rgba(255, 255, 255, 0.02); }
+
+      .skill-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-red);
+        padding-top: 4px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .skill-name {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .skill-desc {
+        margin: 6px 0 0;
+        font-size: 14.5px;
+        color: var(--text-muted);
+      }
+
+      .gear-block {
+        margin-top: 68px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+
+      .gear-heading {
+        margin: 0 0 24px;
+        font-size: 13px;
+        font-family: var(--font-mono);
+        color: var(--text-muted);
+      }
+
+      .gear-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+      }
+
+      @media (min-width: 1024px) {
+        .gear-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+      }
+
+      .gear-item {
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .gear-type {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--text-subtle);
+      }
+
+      .gear-type--highlight { color: var(--accent-red); }
+
+      .gear-name {
+        margin: 6px 0 4px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .gear-note {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         BAB PEKERJAAN INTERAKTIF (Tab Kiri | Panel Daftar Karya & Galeri Mini)
+         ===================================================================== */
+      .chapters-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        border-top: 1px solid var(--line);
+        padding-top: 32px;
+      }
+
+      @media (min-width: 960px) {
+        .chapters-layout {
+          grid-template-columns: 320px minmax(0, 1fr);
+          gap: 56px;
+          padding-top: 40px;
+          align-items: start;
+        }
+      }
+
+      .chapter-tabs {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 4px;
+        padding-bottom: 8px;
+        scrollbar-width: thin;
+      }
+
+      @media (min-width: 960px) {
+        .chapter-tabs {
+          flex-direction: column;
+          overflow-x: visible;
+          padding-bottom: 0;
+          position: sticky;
+          top: calc(var(--header-h) + 28px);
+          border-top: 1px solid var(--line);
+          gap: 0;
+        }
+      }
+
+      .chapter-tab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 16px;
+        text-align: left;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-elevated);
+        color: var(--text-muted);
+        transition: background-color 200ms var(--ease), color 200ms var(--ease),
+          border-color 200ms var(--ease);
+      }
+
+      @media (min-width: 960px) {
+        .chapter-tab {
+          white-space: normal;
+          padding: 18px 16px;
+          border: none;
+          border-bottom: 1px solid var(--line);
+          border-radius: 0;
+          background-color: transparent;
+          position: relative;
+        }
+
+        .chapter-tab::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -1px;
+          height: 1px;
+          background-color: var(--accent-red);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 280ms var(--ease);
+        }
+
+        .chapter-tab[aria-selected="true"]::after { transform: scaleX(1); }
+      }
+
+      .chapter-tab:hover {
+        color: var(--text);
+        background-color: rgba(255, 255, 255, 0.025);
+      }
+
+      .chapter-tab[aria-selected="true"] {
+        color: var(--text);
+        background-color: var(--accent-red-soft);
+        border-color: var(--accent-red-line);
+      }
+
+      @media (min-width: 960px) {
+        .chapter-tab[aria-selected="true"] {
+          background-color: rgba(214, 40, 57, 0.06);
+        }
+      }
+
+      .chapter-tab-left {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .chapter-tab-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chapter-tab[aria-selected="true"] .chapter-tab-num { color: var(--accent-red); }
+
+      .chapter-tab-title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .chapter-tab-count {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--text-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chapter-panel {
+        min-width: 0;
+        animation: panelIn 280ms var(--ease) both;
+      }
+
+      @keyframes panelIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .chapter-panel-head {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chapter-panel-meta {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-red);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .chapter-panel-title {
+        margin: 0;
+        font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .chapter-panel-desc {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--text-muted);
+        font-size: 15px;
+      }
+
+      /* Strip Pratinjau Foto di Dalam Bab Pekerjaan */
+      .chapter-thumbs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-block: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 640px) {
+        .chapter-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+
+      .chapter-thumb-btn {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background-color: #090909;
+      }
+
+      .chapter-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        filter: grayscale(40%);
+        transition: transform 360ms var(--ease), filter 260ms var(--ease);
+      }
+
+      .chapter-thumb-btn:hover img {
+        transform: scale(1.06);
+        filter: grayscale(0%);
+      }
+
+      .chapter-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-block: 18px;
+        border-bottom: 1px solid var(--line);
+        transition: background-color 180ms var(--ease);
+      }
+
+      @media (min-width: 680px) {
+        .chapter-row {
+          grid-template-columns: 88px minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 20px;
+        }
+      }
+
+      .chapter-row:hover { background-color: rgba(255, 255, 255, 0.02); }
+
+      .chapter-row-year {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--text-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .chapter-row-main {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .chapter-row-mini {
+        display: none;
+        width: 56px;
+        height: 42px;
+        border-radius: 3px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        flex-shrink: 0;
+        background: #0a0a0a;
+      }
+
+      @media (min-width: 520px) {
+        .chapter-row-mini { display: block; }
+      }
+
+      .chapter-row-mini img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        filter: grayscale(65%);
+        transition: filter 220ms var(--ease);
+      }
+
+      .chapter-row:hover .chapter-row-mini img { filter: grayscale(0%); }
+
+      .chapter-row-text { min-width: 0; }
+
+      .chapter-row-title {
+        margin: 0;
+        font-size: 16.5px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        line-height: 1.25;
+      }
+
+      .chapter-row-sub {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+
+      .chapter-row-highlight {
+        color: var(--accent-red);
+        font-weight: 600;
+      }
+
+      .chapter-row-action {
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: var(--font-mono);
+        color: var(--text);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--line-strong);
+        justify-self: start;
+        transition: border-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .chapter-row-action:hover {
+        border-color: var(--accent-red);
+        color: var(--accent-red);
+      }
+
+      .chapter-row-static {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--text-subtle);
+        white-space: nowrap;
+        justify-self: start;
+      }
+
+      /* =====================================================================
+         SELECTED WORKS (Real PDF Photos + Filter + Bento Grid)
+         ===================================================================== */
+      .filter-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 4px;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+      }
+
+      .filter-btn {
+        min-height: 36px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-radius: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .filter-btn:hover { color: var(--text); }
+
+      .filter-btn[aria-pressed="true"] {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .works-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .works-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 24px;
+        }
+      }
+
+      .work-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        transition: border-color 220ms var(--ease), transform 260ms var(--ease);
+        animation: cardIn 300ms var(--ease) both;
+      }
+
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (min-width: 768px) {
+        .work-card { grid-column: span 6; }
+        .works-grid.is-all .work-card--wide { grid-column: span 7; }
+        .works-grid.is-all .work-card--narrow { grid-column: span 5; }
+        .works-grid.is-all .work-card--third { grid-column: span 4; }
+      }
+
+      .work-card:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+      }
+
+      .work-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background-color: #090909;
+        overflow: hidden;
+      }
+
+      @media (min-width: 768px) {
+        .works-grid.is-all .work-card--wide .work-media,
+        .works-grid.is-all .work-card--narrow .work-media {
+          aspect-ratio: auto;
+          height: 360px;
+        }
+      }
+
+      .work-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        filter: grayscale(62%) contrast(1.05);
+        transition: transform 560ms var(--ease), filter 340ms var(--ease);
+      }
+
+      .work-card:hover .work-media img {
+        transform: scale(1.04);
+        filter: grayscale(0%) contrast(1.04);
+      }
+
+      .work-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5, 5, 5, 0.52), transparent 52%);
+        pointer-events: none;
+      }
+
+      .work-photo-count {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        z-index: 2;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(245, 245, 245, 0.92);
+        letter-spacing: 0.03em;
+      }
+
+      .slate-poster {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          radial-gradient(circle at 86% 16%, rgba(214, 40, 57, 0.14), transparent 46%),
+          #0a0a0a;
+        background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+      }
+
+      .slate-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .slate-tag-accent { color: var(--accent-red); }
+
+      .slate-main {
+        font-size: clamp(1.45rem, 2.35vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.03;
+        color: var(--text);
+        text-wrap: balance;
+      }
+
+      .slate-foot {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-subtle);
+      }
+
+      .work-body {
+        padding: 22px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+        border-top: 1px solid var(--line);
+      }
+
+      .work-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .work-award { color: var(--accent-red); }
+
+      .work-title {
+        margin: 0;
+        font-size: clamp(1.18rem, 1.75vw, 1.42rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        color: var(--text);
+      }
+
+      .work-role {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .work-foot {
+        margin-top: auto;
+        padding-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .work-arrow {
+        display: inline-block;
+        transition: transform 200ms var(--ease), color 200ms var(--ease);
+      }
+
+      .work-card:hover .work-arrow {
+        transform: translate(3px, -3px);
+        color: var(--accent-red);
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 56px 24px;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         EXPERIENCE & SERVICES
+         ===================================================================== */
+      .timeline { border-top: 1px solid var(--line); }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-block: 32px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 820px) {
+        .timeline-item {
+          grid-template-columns: 240px minmax(0, 1fr);
+          gap: 48px;
+          padding-block: 36px;
+        }
+      }
+
+      .timeline-period {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .timeline-loc {
+        margin-top: 4px;
+        font-size: 13px;
+        color: var(--text-subtle);
+      }
+
+      .timeline-role {
+        margin: 0;
+        font-size: clamp(1.25rem, 2vw, 1.55rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+      }
+
+      .timeline-org {
+        margin: 6px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .timeline-desc {
+        margin: 12px 0 0;
+        max-width: 66ch;
+        color: var(--text-muted);
+        font-size: 15px;
+      }
+
+      .timeline-tags {
+        margin-top: 14px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-subtle);
+      }
+
+      .services-list { border-top: 1px solid var(--line); }
+
+      .service-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-block: 28px;
+        border-bottom: 1px solid var(--line);
+        transition: background-color 180ms var(--ease);
+      }
+
+      @media (min-width: 820px) {
+        .service-row {
+          grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr) auto;
+          align-items: baseline;
+          gap: 32px;
+          padding-block: 30px;
+        }
+      }
+
+      .service-row:hover { background-color: rgba(255, 255, 255, 0.02); }
+
+      .service-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-red);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .service-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .service-desc {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--text-muted);
+      }
+
+      .service-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--line-strong);
+        padding-bottom: 2px;
+        justify-self: start;
+        transition: border-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .service-link:hover {
+        border-color: var(--accent-red);
+        color: var(--accent-red);
+      }
+
+      /* =====================================================================
+         CONTACT, WHATSAPP, DIRECT MESSAGE FORM & FOOTER
+         ===================================================================== */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-bottom: 56px;
+      }
+
+      @media (min-width: 960px) {
+        .contact-layout {
+          grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+          gap: 64px;
+          align-items: start;
+        }
+      }
+
+      .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+      .contact-title {
+        margin: 0;
+        font-size: clamp(2.15rem, 4.3vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      .contact-copy {
+        margin: 18px 0 0;
+        max-width: 52ch;
+        color: var(--text-muted);
+      }
+
+      .direct-channel {
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .channel-label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-subtle);
+      }
+
+      .channel-value {
+        font-size: clamp(1.15rem, 1.85vw, 1.45rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        word-break: break-word;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .email-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      .copy-feedback {
+        min-height: 18px;
+        font-size: 12.5px;
+        color: var(--text);
+        font-family: var(--font-mono);
+      }
+
+      .message-form {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .form-heading {
+        margin: 0;
+        font-size: 12px;
+        font-family: var(--font-mono);
+        letter-spacing: 0.04em;
+        color: var(--text-subtle);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 600px) {
+        .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      }
+
+      .field { display: flex; flex-direction: column; gap: 8px; }
+      .field-label { font-size: 13px; font-weight: 600; color: var(--text); }
+
+      .field-input,
+      .field-select,
+      .field-textarea {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 14px;
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: var(--text);
+        background-color: #0a0a0a;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .field-select {
+        padding-right: 38px;
+        background-image: linear-gradient(45deg, transparent 50%, #a8a8a8 50%),
+          linear-gradient(135deg, #a8a8a8 50%, transparent 50%);
+        background-position: calc(100% - 18px) calc(50% - 2px),
+          calc(100% - 13px) calc(50% - 2px);
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+        cursor: pointer;
+      }
+
+      .field-select option { background-color: #0c0c0c; color: var(--text); }
+      .field-textarea { min-height: 136px; resize: vertical; }
+      .field-input::placeholder, .field-textarea::placeholder { color: #6b6b6b; }
+      .field-input:hover, .field-select:hover, .field-textarea:hover { border-color: var(--line-strong); }
+
+      .field-input:focus,
+      .field-select:focus,
+      .field-textarea:focus {
+        outline: none;
+        border-color: var(--accent-red);
+        background-color: #0f0f0f;
+      }
+
+      .field-input[aria-invalid="true"],
+      .field-textarea[aria-invalid="true"] { border-color: var(--accent-red); }
+
+      .field-error {
+        font-size: 12px;
+        color: var(--accent-red);
+        font-family: var(--font-mono);
+      }
+
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+      .form-note { margin: 0; font-size: 12.5px; color: var(--text-subtle); }
+      .form-feedback { min-height: 20px; font-size: 13px; font-family: var(--font-mono); color: var(--text); }
+
+      .socials-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (min-width: 640px) {
+        .socials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (min-width: 1024px) {
+        .socials-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+      }
+
+      .social-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 640px) {
+        .social-card { padding: 24px 20px 24px 0; }
+      }
+
+      .social-card:hover .social-arrow { transform: translate(3px, -3px); color: var(--accent-red); }
+
+      .social-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 16px;
+      }
+
+      .social-name { font-size: 16px; font-weight: 700; color: var(--text); }
+      .social-arrow { font-size: 14px; color: var(--text-muted); transition: transform 180ms var(--ease), color 180ms var(--ease); }
+      .social-handle { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+      .social-note { font-size: 13px; color: var(--text-subtle); }
+
+      .site-footer { border-top: 1px solid var(--line); padding-block: 28px; }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--text-subtle);
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      }
+
+      .back-top { color: var(--text-muted); transition: color 180ms var(--ease); }
+      .back-top:hover { color: var(--accent-red); }
+
+      /* =====================================================================
+         MODAL DETAIL KARYA & LIGHTBOX GALERI MULTI-FOTO
+         ===================================================================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background-color: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms var(--ease);
+      }
+
+      .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 920px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background-color: #0b0b0b;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-md);
+        transform: translateY(16px) scale(0.985);
+        transition: transform 260ms var(--ease);
+        position: relative;
+      }
+
+      .modal-backdrop.is-open .modal-dialog { transform: translateY(0) scale(1); }
+
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 8;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(5, 5, 5, 0.84);
+        border: 1px solid var(--line-strong);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+      }
+
+      .modal-close:hover {
+        background-color: var(--accent-red);
+        border-color: var(--accent-red);
+        color: #f5f5f5;
+      }
+
+      .modal-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background-color: #060606;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background-color: #050505;
+      }
+
+      .gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: rgba(5, 5, 5, 0.76);
+        border: 1px solid var(--line-strong);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+      }
+
+      .gallery-nav:hover {
+        background-color: var(--accent-red);
+        border-color: var(--accent-red);
+      }
+
+      .gallery-nav--prev { left: 14px; }
+      .gallery-nav--next { right: 14px; }
+
+      .gallery-caption-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 24px;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .gallery-group-tag {
+        color: var(--accent-red);
+        font-weight: 600;
+        margin-right: 8px;
+      }
+
+      .gallery-groups {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--line);
+        background-color: #070707;
+      }
+
+      .gallery-group-btn {
+        position: relative;
+        padding: 11px 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-subtle);
+        white-space: nowrap;
+        transition: color 180ms var(--ease);
+      }
+
+      .gallery-group-btn:hover { color: var(--text); }
+
+      .gallery-group-btn[aria-selected="true"] {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .gallery-group-btn[aria-selected="true"]::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background-color: var(--accent-red);
+      }
+
+      .gallery-thumb--portrait img {
+        object-fit: contain;
+        background-color: #050505;
+      }
+
+      .gallery-strip {
+        display: flex;
+        gap: 8px;
+        padding: 12px 24px;
+        overflow-x: auto;
+        border-bottom: 1px solid var(--line);
+        background-color: #080808;
+      }
+
+      .gallery-thumb {
+        width: 78px;
+        height: 54px;
+        flex-shrink: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        opacity: 0.6;
+        transition: opacity 180ms var(--ease), border-color 180ms var(--ease);
+      }
+
+      .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+      }
+
+      .gallery-thumb:hover,
+      .gallery-thumb[aria-current="true"] {
+        opacity: 1;
+        border-color: var(--accent-red);
+      }
+
+      .modal-body { padding: 28px 24px 32px; }
+
+      @media (min-width: 640px) {
+        .modal-body { padding: 32px 40px 38px; }
+      }
+
+      .modal-title {
+        margin: 10px 0 0;
+        font-size: clamp(1.6rem, 3vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+      }
+
+      .modal-synopsis {
+        margin: 16px 0 26px;
+        font-size: 15.5px;
+        color: var(--text-muted);
+        line-height: 1.72;
+        max-width: 68ch;
+      }
+
+      .modal-specs {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--line);
+        margin-bottom: 26px;
+      }
+
+      @media (min-width: 640px) {
+        .modal-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+      }
+
+      .modal-spec-row { padding-block: 14px; border-bottom: 1px solid var(--line); }
+      .modal-spec-label { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-subtle); }
+      .modal-spec-val { margin-top: 4px; font-size: 14.5px; font-weight: 500; color: var(--text); }
+      .modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .modal-note { font-size: 13px; color: var(--text-subtle); font-family: var(--font-mono); }
+
+      /* =====================================================================
+         PANEL PRATINJAU & UPLOAD / GANTI FILE PDF (IndexedDB Lokal)
+         ===================================================================== */
+      .doc-modal-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      @media (min-width: 640px) {
+        .doc-modal-body { padding: 28px 32px 32px; }
+      }
+
+      .doc-tabs {
+        display: inline-flex;
+        gap: 6px;
+        padding: 4px;
+        background-color: #080808;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        align-self: flex-start;
+      }
+
+      .doc-tab {
+        min-height: 36px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-radius: 5px;
+        white-space: nowrap;
+        transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .doc-tab[aria-selected="true"] {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .doc-status-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 680px) {
+        .doc-status-row {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .doc-meta-info {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .doc-meta-info strong { color: var(--text); }
+
+      .doc-preview-wrap {
+        width: 100%;
+        height: 430px;
+        background-color: #060606;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .doc-preview-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background-color: #141414;
+      }
+
+      .doc-dropzone {
+        padding: 24px;
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--radius-md);
+        background-color: #080808;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .doc-dropzone.is-dragover {
+        border-color: var(--accent-red);
+        background-color: var(--accent-red-soft);
+      }
+
+      .doc-dropzone-title { font-size: 15px; font-weight: 700; color: var(--text); }
+      .doc-dropzone-sub { font-size: 13px; color: var(--text-muted); max-width: 52ch; margin: 0; }
+
+      .doc-snippet {
+        padding: 14px 16px;
+        background-color: #060606;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .doc-snippet code {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+        word-break: break-all;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        z-index: 80;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        padding: 12px 20px;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: transform 200ms var(--ease), opacity 180ms var(--ease);
+      }
+
+      .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal, .hero-stagger { opacity: 1 !important; transform: none !important; }
+        .reveal-line::before { transform: scaleX(1) !important; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGASI UTAMA -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="navBrand">SULTAN</a>
+
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#about" class="nav-link" data-nav="about">About</a>
+          <a href="#chapters" class="nav-link" data-nav="chapters">Chapters</a>
+          <a href="#works" class="nav-link" data-nav="works">Works</a>
+          <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+          <a href="#services" class="nav-link" data-nav="services">Services</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="#contact" class="btn btn--primary btn--sm">Contact</a>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Buka menu navigasi"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            id="menuIcon"
+          >
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    </header>
+
+    <!-- Panel Menu Seluler -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#about">About <span>↗</span></a>
+      <a href="#chapters">Chapters <span>↗</span></a>
+      <a href="#works">Works <span>↗</span></a>
+      <a href="#experience">Experience <span>↗</span></a>
+      <a href="#services">Services <span>↗</span></a>
+      <a href="#contact">Contact <span>↗</span></a>
+    </div>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero" aria-label="Perkenalan">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="kicker hero-stagger hero-stagger-1" id="heroKicker"></div>
+              <h1 class="hero-title hero-stagger hero-stagger-2" id="heroName"></h1>
+              <p class="hero-tagline hero-stagger hero-stagger-3" id="heroTagline"></p>
+              <p class="hero-bio hero-stagger hero-stagger-4" id="heroBio"></p>
+              <div class="hero-cta hero-stagger hero-stagger-5">
+                <a href="#chapters" class="btn btn--primary" id="heroCtaPrimary">Lihat Bab Pekerjaan</a>
+                <a href="#contact" class="btn btn--ghost" id="heroCtaSecondary">Hubungi Saya</a>
+              </div>
+            </div>
+
+            <div class="hero-media hero-stagger hero-stagger-3" id="heroMedia"></div>
+          </div>
+
+          <div class="hero-strip hero-stagger hero-stagger-5" id="heroStrip"></div>
+        </div>
+
+        <div class="ribbon" aria-hidden="true">
+          <div class="ribbon-track" id="ribbonTrack"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT, MOTTO, DOKUMEN PDF, SKILLS & GEAR (Termasuk Sony FX6) -->
+      <section class="section" id="about" aria-labelledby="aboutTitle">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="kicker"><span class="kicker-accent">01</span><span>About &amp; Capabilities</span></div>
+            <h2 class="section-title" id="aboutTitle">Profil, Keahlian &amp; Perangkat</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-bio reveal">
+              <div id="aboutParagraphs"></div>
+              <div class="motto-line">
+                <span class="motto-text" id="aboutMotto"></span>
+                <span class="motto-label">Prinsip Berkarya</span>
+              </div>
+              <div class="doc-actions" id="docActions"></div>
+              <div class="about-facts" id="aboutFacts"></div>
+            </div>
+
+            <div class="skills-list reveal reveal-delay-1" id="skillsList"></div>
+          </div>
+
+          <div class="gear-block reveal reveal-delay-2">
+            <h3 class="gear-heading">Pengalaman Mengoperasikan</h3>
+            <div class="gear-grid" id="gearGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB PEKERJAAN INTERAKTIF (Tab Kiri | Panel Daftar Karya & Thumbnail Samping Kanan) -->
+      <section class="section reveal-line" id="chapters" aria-labelledby="chaptersTitle">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="kicker"><span class="kicker-accent">02</span><span>Work Chapters</span></div>
+            <h2 class="section-title" id="chaptersTitle">Bab Pekerjaan</h2>
+            <p class="section-subtitle" id="chaptersSubtitle"></p>
+          </div>
+
+          <div class="chapters-layout reveal reveal-delay-1">
+            <div
+              class="chapter-tabs"
+              role="tablist"
+              aria-label="Pilih bab bidang pekerjaan"
+              id="chapterTabs"
+            ></div>
+
+            <div class="chapter-panel" role="tabpanel" id="chapterPanel" tabindex="0"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED WORKS -->
+      <section class="section reveal-line" id="works" aria-labelledby="worksTitle">
+        <div class="container">
+          <div class="section-header section-header--row reveal">
+            <div>
+              <div class="kicker"><span class="kicker-accent">03</span><span>Selected Works</span></div>
+              <h2 class="section-title" id="worksTitle">Karya Pilihan &amp; Galeri Foto</h2>
+              <p class="section-subtitle" id="worksSubtitle"></p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter kategori karya" id="filterBar"></div>
+          </div>
+
+          <div class="works-grid is-all reveal reveal-delay-1" id="worksGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE & EDUCATION -->
+      <section class="section reveal-line" id="experience" aria-labelledby="expTitle">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="kicker"><span class="kicker-accent">04</span><span>Experience &amp; Education</span></div>
+            <h2 class="section-title" id="expTitle">Pendidikan &amp; Pengalaman</h2>
+            <p class="section-subtitle" id="expSubtitle"></p>
+          </div>
+
+          <div class="timeline reveal reveal-delay-1" id="timelineList"></div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="section reveal-line" id="services" aria-labelledby="servicesTitle">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="kicker"><span class="kicker-accent">05</span><span>Services</span></div>
+            <h2 class="section-title" id="servicesTitle">Layanan Produksi</h2>
+            <p class="section-subtitle" id="servicesSubtitle"></p>
+          </div>
+
+          <div class="services-list reveal reveal-delay-1" id="servicesList"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT & DIRECT MESSAGE -->
+      <section class="section reveal-line" id="contact" aria-labelledby="contactTitle">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-info reveal">
+              <div>
+                <div class="kicker"><span class="kicker-accent">06</span><span>Contact &amp; Collaboration</span></div>
+                <h2 class="contact-title" id="contactTitle"></h2>
+                <p class="contact-copy" id="contactCopy"></p>
+              </div>
+
+              <div class="direct-channel">
+                <div class="channel-label">Email langsung</div>
+                <div class="channel-value" id="contactEmail"></div>
+                <div class="email-actions">
+                  <button type="button" class="btn btn--primary btn--sm" id="copyEmailBtn">
+                    Salin Email
+                  </button>
+                  <a href="#" class="btn btn--ghost btn--sm" id="mailtoBtn">Buka Email ↗</a>
+                </div>
+                <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+              </div>
+
+              <div class="direct-channel" id="phoneChannel">
+                <div class="channel-label">Telepon / WhatsApp</div>
+                <div class="channel-value" id="contactPhone"></div>
+                <div class="email-actions">
+                  <a
+                    href="#"
+                    class="btn btn--accent btn--sm"
+                    id="directWaLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Chat WhatsApp ↗
+                  </a>
+                  <button type="button" class="btn btn--ghost btn--sm" id="copyPhoneBtn">
+                    Salin Nomor
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <form
+              class="message-form reveal reveal-delay-1"
+              id="directMessageForm"
+              novalidate
+              aria-label="Formulir kirim pesan langsung"
+            >
+              <h3 class="form-heading">Kirim Pesan Langsung</h3>
+
+              <div class="form-row">
+                <div class="field">
+                  <label class="field-label" for="msgName">Nama Lengkap</label>
+                  <input
+                    class="field-input"
+                    type="text"
+                    id="msgName"
+                    name="name"
+                    placeholder="Nama atau instansi Anda"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="errName" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="msgEmail">Email Anda</label>
+                  <input
+                    class="field-input"
+                    type="email"
+                    id="msgEmail"
+                    name="email"
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="errEmail" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="msgTopic">Kebutuhan / Bidang Pekerjaan</label>
+                <select class="field-select" id="msgTopic" name="topic"></select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="msgBody">Pesan</label>
+                <textarea
+                  class="field-textarea"
+                  id="msgBody"
+                  name="message"
+                  placeholder="Ceritakan singkat proyek, jadwal syuting, atau kolaborasi yang ingin dibahas..."
+                  required
+                ></textarea>
+                <span class="field-error" id="errBody" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary" id="submitMsgBtn">
+                  Kirim Pesan
+                </button>
+                <button type="button" class="btn btn--accent" id="sendWaBtn" hidden>
+                  Kirim via WhatsApp ↗
+                </button>
+                <button type="button" class="btn btn--ghost" id="copyMsgBtn">
+                  Salin Isi Pesan
+                </button>
+              </div>
+
+              <p class="form-note" id="formNote"></p>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="socials-grid reveal reveal-delay-2" id="socialsGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span id="footerCopy"></span>
+        <a href="#top" class="back-top">Kembali ke Atas ↑</a>
+      </div>
+    </footer>
+
+    <!-- MODAL DETAIL KARYA + LIGHTBOX GALERI MULTI-FOTO -->
+    <div
+      class="modal-backdrop"
+      id="workModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog" id="modalDialog">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail karya">
+          ✕
+        </button>
+        <div class="modal-media" id="modalMedia"></div>
+        <div class="gallery-caption-bar" id="galleryCaptionBar" hidden>
+          <span id="galleryCaption"></span>
+          <span id="galleryCounter" class="mono"></span>
+        </div>
+        <div class="gallery-groups" id="galleryGroups" role="tablist" aria-label="Filter sub-proyek galeri" hidden></div>
+        <div class="gallery-strip" id="galleryStrip" hidden></div>
+        <div class="modal-body">
+          <div class="kicker" id="modalMeta"></div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-synopsis" id="modalSynopsis"></p>
+          <div class="modal-specs" id="modalSpecs"></div>
+          <div class="modal-actions" id="modalActions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL KELOLA, PRATINJAU & UPLOAD / GANTI FILE PDF -->
+    <div
+      class="modal-backdrop"
+      id="docModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="docModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="docModalClose" aria-label="Tutup panel dokumen">
+          ✕
+        </button>
+        <div class="doc-modal-body">
+          <div>
+            <div class="kicker"><span class="kicker-accent">Document Hub</span><span>·</span><span>Pratinjau &amp; Upload Lokal</span></div>
+            <h3 class="modal-title" id="docModalTitle">Kelola File Portofolio &amp; CV PDF</h3>
+          </div>
+
+          <div class="doc-tabs" role="tablist" aria-label="Pilih jenis dokumen">
+            <button type="button" class="doc-tab" role="tab" id="docTabPortfolio" aria-selected="true" data-doc-key="portfolio">
+              Portofolio PDF
+            </button>
+            <button type="button" class="doc-tab" role="tab" id="docTabCv" aria-selected="false" data-doc-key="cv">
+              CV PDF
+            </button>
+          </div>
+
+          <div class="doc-status-row">
+            <div class="doc-meta-info" id="docStatusInfo"></div>
+            <div class="email-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" id="docOpenBtn">
+                Buka di Tab Baru ↗
+              </a>
+              <a href="#" download class="btn btn--ghost btn--sm" id="docDownloadBtn">
+                Unduh PDF
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" id="docDriveBtn" hidden>
+                Google Drive ↗
+              </a>
+              <button type="button" class="btn btn--accent btn--sm" id="docResetBtn" hidden>
+                Reset Bawaan
+              </button>
+            </div>
+          </div>
+
+          <div class="doc-preview-wrap">
+            <iframe id="docPreviewFrame" title="Pratinjau dokumen PDF"></iframe>
+          </div>
+
+          <div class="doc-dropzone" id="docDropzone">
+            <div class="doc-dropzone-title">Ganti / Upload File PDF Baru</div>
+            <p class="doc-dropzone-sub">
+              Tarik file <code>.pdf</code> ke sini atau klik tombol di bawah. File akan langsung tampil dan tersimpan di browser perangkat Anda (<em>IndexedDB</em>).
+            </p>
+            <input type="file" id="docFileInput" accept="application/pdf,.pdf" hidden />
+            <button type="button" class="btn btn--primary btn--sm" id="docChooseBtn">
+              Pilih File PDF
+            </button>
+          </div>
+
+          <div class="doc-snippet">
+            <div class="channel-label">Ingin pembaruan PDF terlihat oleh semua pengunjung? Ganti baris ini di <code>PORTFOLIO_DATA.profile.documents</code>:</div>
+            <code id="docCodeSnippet"></code>
+            <div class="email-actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="copySnippetBtn">
+                Salin Baris Kode
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /* =====================================================================
+         PANDUAN EDIT CEPAT:
+         Seluruh teks, foto (hasil ekstraksi PDF portofolio), daftar Bab
+         Pekerjaan, perangkat (termasuk Sony FX6), pengalaman Edukarya,
+         tautan PDF, serta nomor WA ada di `const PORTFOLIO_DATA` di bawah.
+         ===================================================================== */
+      const PORTFOLIO_DATA = {
+        // --- 1. PROFIL & HERO ---
+        profile: {
+          wordmark: "SULTAN",
+          fullName: "Sahasika Naya Sultan",
+          handle: "@sahasikasultan",
+          location: "Surakarta, Indonesia",
+          studyTag: "Film & Televisi · ISI Surakarta '23",
+          tagline: "Videographer, Photographer & Filmmaker",
+          summary:
+            "Mahasiswa Semester 7 Film dan Televisi ISI Surakarta (21 tahun) dengan ~6 tahun belajar visual creative dan creative development. Terbiasa mengoperasikan sistem kamera Sony FX6, Sony FX30, Sony a6400, hingga produksi iklan, film fiksi, dan fotografi pertunjukan.",
+          ctaPrimary: "Lihat Bab Pekerjaan",
+          ctaSecondary: "Hubungi Saya",
+          heroImage: "/assets/aistudio/igexport-CybXReWybeh_ddd8314f.webp",
+          heroImageAlt: "Sahasika Naya Sultan mengoperasikan rig kamera sinema di lokasi syuting",
+          motto: "BELAJAR ITU ABADI",
+          // Ganti link file PDF bawaan di sini bila ingin memperbarui permanen untuk semua pengunjung
+          documents: {
+            portfolio: {
+              label: "Portofolio PDF (2026)",
+              defaultUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+              defaultName: "Portofolio_Sahasika_N_Sultan_26.pdf",
+            },
+            cv: {
+              label: "CV PDF (2026)",
+              defaultUrl: "/assets/aistudio/Sahasika_Sultan_CV__26__963932b4.pdf",
+              defaultName: "Sahasika_Sultan_CV_26.pdf",
+            },
+            driveUrl: "https://drive.google.com/drive/folders/10rEBdEcIqsSMwROLY6qIX6CDavPOMA2X", // Tautan folder Google Drive resmi dari PDF portofolio 2026
+          },
+          ribbonText: [
+            "Sony FX6 & FX30",
+            "Camera Department",
+            "Lighting Department",
+            "Directing Department",
+            "Edukarya Intern",
+            "Stage & Street Photography",
+            "IMDb Credited",
+            "Belajar Itu Abadi",
+          ],
+          highlights: [
+            { value: "Surakarta, ID", label: "Domisili · Siap Bekerja di Mana Saja" },
+            { value: "6 Tahun", label: "Visual Creative & Development" },
+            { value: "16+ Produksi", label: "Film, Iklan, Magang & Fotografi" },
+            { value: "FX6 · FX30", label: "Cinema Line & IMDb Credited" },
+          ],
+        },
+
+        // --- 2. TENTANG SAYA, KEAHLIAN & PERANGKAT (Termasuk Sony FX6) ---
+        about: {
+          title: "Profil, Keahlian & Perangkat",
+          paragraphs: [
+            "Saya <strong>Sahasika Naya Sultan (21 tahun)</strong>, mahasiswa Semester 7 Program Studi <strong>Film dan Televisi di Institut Seni Indonesia (ISI) Surakarta</strong> angkatan 2023, sekaligus alumni <strong>SMK Negeri 8 Surakarta (Broadcasting)</strong>.",
+            "Selama kurang lebih <strong>6 tahun</strong> mendalami <em>visual creative</em> dan <em>creative development</em>, saya berpengalaman magang di <strong>Edukarya (Videographer, Editor &amp; Motion Graphics, 2025)</strong> serta bekerja di <strong>Camera &amp; Lighting Department</strong> (termasuk sistem <strong>Sony FX6</strong> &amp; <strong>ARRI Mini LF</strong>), <strong>Directing</strong>, dan <strong>Fotografi</strong> pertunjukan.",
+          ],
+          facts: [
+            { label: "Nama", value: "Sahasika Naya Sultan" },
+            { label: "Usia / Basis", value: "21 Tahun · Surakarta, Indonesia" },
+            { label: "Pendidikan", value: "ISI Surakarta (FTV '23) · SMKN 8 Surakarta" },
+            { label: "Magang Terbaru", value: "Edukarya · Videographer, Editor & Motion (2025)" },
+          ],
+          skills: [
+            {
+              title: "Cinematography & Camera (Sony FX6 / FX30)",
+              description:
+                "Pengoperasian kamera sinema Sony FX6, Sony FX30, Sony a6400, serta asisten kamera pada rig ARRI Mini LF untuk film layar lebar, film pendek, dan iklan komersial.",
+            },
+            {
+              title: "Lighting & Grip Support",
+              description:
+                "Penataan cahaya set fiksi maupun iklan sebagai Gaffer, Bestboy, dan Lightman — rigging overhead, softbox diffusion, dan kontrol kontras malam.",
+            },
+            {
+              title: "Directing & Continuity",
+              description:
+                "Pengembangan ide kreatif, penyutradaraan film pendek, Director Assistant, serta pencatatan Script Continuity di lokasi syuting.",
+            },
+            {
+              title: "Video Editing & Motion Graphics",
+              description:
+                "Pengalaman produksi company profile dan konten edukasi di Edukarya — penyuntingan alur cerita, pacing, audio sync, dan motion graphics.",
+            },
+            {
+              title: "Photography & Visual Archive",
+              description:
+                "Dokumentasi pertunjukan tari tradisi, teater, gamelan, wisuda kampus di Surakarta, serta fotografi jalanan monokrom @shutterbastard.",
+            },
+          ],
+          gear: [
+            {
+              type: "Cinema Line Utama",
+              name: "Sony FX6",
+              note: "Full-frame cinema camera untuk produksi film naratif, iklan komersial, dan slider/rig modular.",
+              highlight: true,
+            },
+            {
+              type: "Cinema Line Compact",
+              name: "Sony FX30",
+              note: "APS-C cinema line untuk dokumenter handheld, B-cam, dan company profile.",
+            },
+            {
+              type: "B-Cam & Fotografi",
+              name: "Sony a6400",
+              note: "Ringkas untuk dokumentasi pertunjukan, wisuda, dan fotografi @shutterbastard.",
+            },
+            {
+              type: "Post-Production",
+              name: "CapCut Desktop",
+              note: "Penyuntingan offline cepat, ritme pacing, sinkronisasi audio, dan motion graphics.",
+            },
+          ],
+        },
+
+        // --- 3. BAB PEKERJAAN INTERAKTIF (Tab Kiri | Panel Karya & Foto Kanan) ---
+        chaptersSubtitle:
+          "Pilih salah satu bab bidang pekerjaan untuk membuka daftar lengkap karya, foto dokumentasi asli dari PDF portofolio, peran, tahun produksi, serta sertifikat.",
+        chapters: [
+          {
+            id: "camera",
+            number: "01",
+            title: "Camera Department",
+            subtitle: "Sony FX6, FX30 & ARRI Mini LF",
+            summary:
+              "Rekam jejak kerja sebagai Intern Assistant Camera, Camera Assistant, dan Camera Person di film layar lebar, film pendek, iklan komersial, dan trailer pameran seni.",
+            thumbs: [
+              "/assets/portfolio/jejak_01.jpg",
+              "/assets/portfolio/kupeluk_01.jpg",
+              "/assets/portfolio/gukguk_01.jpg",
+              "/assets/portfolio/kousik_01.jpg",
+            ],
+            items: [
+              {
+                year: "2026",
+                title: "Kupeluk Kamu Selamanya",
+                role: "Intern Assistant Camera (IMDb Credited)",
+                note: "ARRI Mini LF & Ronin · Rating IMDb 8.8",
+                highlight: "IMDb Credited",
+                thumb: "/assets/portfolio/kupeluk_01.jpg",
+                workId: "kupeluk-kamu-selamanya",
+              },
+              {
+                year: "2026",
+                title: "Trailer Pameran Seni",
+                role: "Camera Assistant",
+                note: "Gimbal & produksi outdoor pesisir",
+                thumb: "/assets/portfolio/pameran_01.jpg",
+                workId: "commercial-showcase",
+              },
+              {
+                year: "2026",
+                title: "AQUA Commercial Advert",
+                role: "Camera Assistant",
+                note: "Kampanye iklan 100% Murni",
+                thumb: "/assets/portfolio/aqua_01.jpg",
+                workId: "commercial-showcase",
+              },
+              {
+                year: "2026",
+                title: "MIND RENT",
+                role: "Camera Department",
+                note: "Shoulder rig & produksi komersial",
+                thumb: "/assets/portfolio/mindrent_02.jpg",
+                workId: "commercial-showcase",
+              },
+              {
+                year: "2025",
+                title: "Jejak Dalam Surat",
+                role: "Camera Assistant",
+                note: "Sony FX6 rig · Film pendek naratif",
+                thumb: "/assets/portfolio/jejak_01.jpg",
+                workId: "jejak-dalam-surat",
+              },
+              {
+                year: "2024",
+                title: "Guk-Guk",
+                role: "Camera Assistant",
+                note: "Low-light interior setup",
+                thumb: "/assets/portfolio/gukguk_01.jpg",
+                workId: "short-films-archive",
+              },
+              {
+                year: "2024",
+                title: "Kousik Yang Risak",
+                role: "Camera Assistant",
+                note: "Handheld rig produksi outdoor",
+                thumb: "/assets/portfolio/kousik_01.jpg",
+                workId: "short-films-archive",
+              },
+              {
+                year: "2023",
+                title: "Arto Kilat — Bank Indonesia",
+                role: "Camera Assistant",
+                note: "Digital Content Competition · Juara 2 Short Movie",
+                highlight: "Juara 2 Nasional",
+                thumb: "/assets/portfolio/artokilat_01.jpg",
+                workId: "arto-kilat",
+              },
+              {
+                year: "2023",
+                title: "Joko Songo",
+                role: "Camera Assistant",
+                note: "Menuju Joko Songo | Balada Kampung Riwil",
+                thumb: "/assets/portfolio/jokosongo_01.jpg",
+                workId: "short-films-archive",
+              },
+              {
+                year: "2022",
+                title: "Bakar Production (PKL)",
+                role: "Camera Assistant, Camera Person & Support",
+                note: "4 Jul – 30 Sep 2022 · Predikat Sangat Baik",
+                thumb: "/assets/portfolio/cert_06.jpg",
+              },
+            ],
+          },
+          {
+            id: "lighting",
+            number: "02",
+            title: "Lighting Department",
+            subtitle: "Gaffer, Bestboy & Lightman",
+            summary:
+              "Penanganan tata cahaya set fiksi dan iklan komersial — rigging overhead, diffusion softbox, tube exterior malam, dan kontrol kontras visual.",
+            thumbs: [
+              "/assets/portfolio/akarmimpi_01.jpg",
+              "/assets/portfolio/akarmimpi_02.jpg",
+              "/assets/portfolio/sekutu_01.jpg",
+              "/assets/portfolio/sekutu_02.jpg",
+            ],
+            items: [
+              {
+                year: "2025",
+                title: "Akar Mimpi",
+                role: "Lighting Department",
+                note: "Overhead rigging & softbox diffusion",
+                thumb: "/assets/portfolio/akarmimpi_02.jpg",
+                workId: "akar-mimpi",
+              },
+              {
+                year: "2024",
+                title: "Likuara",
+                role: "Bestboy",
+                note: "Dukungan tata cahaya & kelistrikan set",
+              },
+              {
+                year: "2024",
+                title: "Commercial Advert of Ginastel",
+                role: "Bestboy",
+                note: "Produksi iklan komersial",
+              },
+              {
+                year: "2023",
+                title: "Sekutu",
+                role: "Bestboy / Lighting Department",
+                note: "Night exterior LED tube & tungsten setup",
+                thumb: "/assets/portfolio/sekutu_01.jpg",
+                workId: "short-films-archive",
+              },
+              {
+                year: "2023",
+                title: "Remake Scene 'Ziarah'",
+                role: "Gaffer",
+                note: "Perancangan & eksekusi pencahayaan adegan",
+              },
+              {
+                year: "2022",
+                title: "Bakar Production (PKL)",
+                role: "Bestboy, Lightman & Support",
+                note: "Produksi lapangan Departemen Kamera & Lighting",
+              },
+            ],
+          },
+          {
+            id: "directing",
+            number: "03",
+            title: "Directing Department",
+            subtitle: "Director, DA & Script Continuity",
+            summary:
+              "Pengarahan kreatif, penyusunan blocking pemain, koordinasi kru, hingga pengawalan kesinambungan naskah untuk film pendek dan iklan.",
+            thumbs: [
+              "/assets/portfolio/tutwuri_01.jpg",
+              "/assets/portfolio/tutwuri_02.jpg",
+              "/assets/portfolio/gemati_01.jpg",
+              "/assets/portfolio/gemati_02.jpg",
+            ],
+            items: [
+              {
+                year: "2024–2025",
+                title: "Tut Wuri Handayani",
+                role: "Director Assistant / Directing Dept",
+                note: "Film Terbaik PoliMedia 2025 · Nominator BFF & Lawang Sewu",
+                highlight: "Film Terbaik 2025",
+                thumb: "/assets/portfolio/tutwuri_01.jpg",
+                workId: "tut-wuri-handayani",
+              },
+              {
+                year: "2024",
+                title: "Gemati",
+                role: "Director (Sutradara)",
+                note: "Sekita Vol. 2 Lembang · Recce Playlist #2 · Sinema Akhir Tahun #10",
+                highlight: "3x Official Screening",
+                thumb: "/assets/portfolio/gemati_01.jpg",
+                workId: "gemati",
+              },
+              {
+                year: "2024",
+                title: "Setan Ora Doyan (LIDM 2024)",
+                role: "Director",
+                note: "Lomba Inovasi Digital Mahasiswa",
+              },
+              {
+                year: "2023",
+                title: "Paringan Seko Mbien Teko Saiki",
+                role: "Director",
+                note: "Film pendek",
+              },
+              {
+                year: "2023",
+                title: "HIK",
+                role: "Director",
+                note: "Film pendek",
+              },
+              {
+                year: "2023",
+                title: "Gatotkaca Film — Bank of Central Java",
+                role: "Script Continuity",
+                note: "Iklan komersial Bank Jateng",
+              },
+              {
+                year: "2022",
+                title: "Bakar Production (PKL)",
+                role: "Director Assistant",
+                note: "Pendampingan penyutradaraan produksi",
+              },
+            ],
+          },
+          {
+            id: "commercial",
+            number: "04",
+            title: "Commercial & Brand",
+            subtitle: "Edukarya, AQUA & Kampanye Brand",
+            summary:
+              "Pengalaman magang dan produksi komersial untuk brand nasional, lembaga edukasi, trailer pameran, serta kompetisi film pendek berprestasi.",
+            thumbs: [
+              "/assets/edukarya/talentakarta_01.jpg",
+              "/assets/edukarya/aftertalk_03.jpg",
+              "/assets/edukarya/ruangtemuguru_02.jpg",
+              "/assets/portfolio/aqua_01.jpg",
+            ],
+            items: [
+              {
+                year: "2025",
+                title: "Edukarya — Internship (10 Frame Asli)",
+                role: "Videographer, Editor & Motion Graphics",
+                note: "Video Profile Talenta Karta, Podcast After Talk Sapanesia & Reel Ruang Temu Guru",
+                highlight: "Magang 2025",
+                thumb: "/assets/edukarya/talentakarta_01.jpg",
+                workId: "edukarya-internship",
+              },
+              {
+                year: "2025",
+                title: "Video Hiburan — Edukarya",
+                role: "Videographer & Editor",
+                note: "Slot terpisah — segera dilengkapi foto & tautan video",
+                highlight: "Segera",
+                workId: "edukarya-hiburan",
+              },
+              {
+                year: "2026",
+                title: "AQUA Commercial Advert",
+                role: "Camera Assistant",
+                note: "Kampanye iklan 100% Murni",
+                thumb: "/assets/portfolio/aqua_01.jpg",
+                workId: "commercial-showcase",
+              },
+              {
+                year: "2026",
+                title: "MIND RENT",
+                role: "Camera Department",
+                note: "Produksi visual & aktivasi brand",
+                thumb: "/assets/portfolio/mindrent_02.jpg",
+                workId: "commercial-showcase",
+              },
+              {
+                year: "2026",
+                title: "Trailer Pameran Seni",
+                role: "Camera Assistant",
+                note: "Teaser visual lokasi pesisir",
+                thumb: "/assets/portfolio/pameran_01.jpg",
+                workId: "commercial-showcase",
+              },
+              {
+                year: "2024",
+                title: "Commercial Advert of Ginastel",
+                role: "Bestboy",
+                note: "Tata cahaya iklan komersial",
+              },
+              {
+                year: "2023",
+                title: "Gatotkaca Film — Bank of Central Java",
+                role: "Script Continuity",
+                note: "Iklan Bank Jateng",
+              },
+              {
+                year: "2023",
+                title: "Arto Kilat — Bank Indonesia",
+                role: "Camera Assistant",
+                note: "Juara 2 Digital Content Competition",
+                highlight: "Juara 2 Nasional",
+                thumb: "/assets/portfolio/artokilat_01.jpg",
+                workId: "arto-kilat",
+              },
+            ],
+          },
+          {
+            id: "photography",
+            number: "05",
+            title: "Photography",
+            subtitle: "Tari, Teater, Gamelan & Wisuda",
+            summary:
+              "Arsip foto asli dari PDF portofolio 2026 mencakup dokumentasi panggung seni tradisi, teater, gamelan, wisuda ISI Surakarta & UNS, serta @shutterbastard.",
+            thumbs: [
+              "/assets/portfolio/foto_teater_01.jpg",
+              "/assets/portfolio/foto_gamelan_01.jpg",
+              "/assets/portfolio/foto_tari_01.jpg",
+              "/assets/portfolio/foto_wisuda_isi_01.jpg",
+            ],
+            items: [
+              {
+                year: "Surakarta",
+                title: "01. Pertunjukan Seni Tari",
+                role: "Photographer",
+                note: "Dokumentasi panggung tari tradisi Jawa",
+                thumb: "/assets/portfolio/foto_tari_01.jpg",
+                workId: "fotografi-pertunjukan",
+              },
+              {
+                year: "Surakarta",
+                title: "02. Wisuda Mahasiswa — ISI Surakarta",
+                role: "Photographer",
+                note: "Potret candid & keluarga wisuda",
+                thumb: "/assets/portfolio/foto_wisuda_isi_01.jpg",
+                workId: "fotografi-wisuda",
+              },
+              {
+                year: "Surakarta",
+                title: "03. Wisuda Mahasiswi — UNS (FIB)",
+                role: "Photographer",
+                note: "Fakultas Ilmu Budaya, Universitas Sebelas Maret",
+                thumb: "/assets/portfolio/foto_wisuda_uns_01.jpg",
+                workId: "fotografi-wisuda",
+              },
+              {
+                year: "Surakarta",
+                title: "04. Pertunjukan Teater",
+                role: "Photographer",
+                note: "Dramatic stage lighting & slow-shutter motion",
+                thumb: "/assets/portfolio/foto_teater_01.jpg",
+                workId: "fotografi-pertunjukan",
+              },
+              {
+                year: "Surakarta",
+                title: "05. Pertunjukan Gamelan",
+                role: "Photographer",
+                note: "Seri hitam-putih musisi karawitan",
+                thumb: "/assets/portfolio/foto_gamelan_01.jpg",
+                workId: "fotografi-pertunjukan",
+              },
+              {
+                year: "Surakarta",
+                title: "06. Ujian Semarak Pertunjukan Tari",
+                role: "Photographer",
+                note: "6 foto dokumentasi penari & panggung",
+                thumb: "/assets/portfolio/foto_semarak_01.jpg",
+                workId: "fotografi-pertunjukan",
+              },
+              {
+                year: "2023–2026",
+                title: "@shutterbastard",
+                role: "Street Photographer",
+                note: "Arsip fotografi jalanan monokrom",
+                thumb: "/src/assets/images/work_shutterbastard_1798619797144.jpg",
+                workId: "shutterbastard",
+              },
+            ],
+          },
+          {
+            id: "awards",
+            number: "06",
+            title: "Awards & Certifications",
+            subtitle: "8 Sertifikat Asli dari Portofolio",
+            summary:
+              "Penghargaan festival film nasional, apresiasi pemutaran komunitas, sertifikat PKL Industri, dan sertifikasi kompetensi penyiaran.",
+            thumbs: [
+              "/assets/portfolio/cert_01.jpg",
+              "/assets/portfolio/cert_02.jpg",
+              "/assets/portfolio/cert_04.jpg",
+              "/assets/portfolio/cert_05.jpg",
+            ],
+            items: [
+              {
+                year: "19 Des 2025",
+                title: "Lawang Sewu Short Film Festival 2025",
+                role: "Tut Wuri Handayani · Nominator Mahasiswa",
+                note: "Quarterway x Mon Studio (ISI Surakarta)",
+                highlight: "Nominator",
+                thumb: "/assets/portfolio/cert_04.jpg",
+                workId: "tut-wuri-handayani",
+              },
+              {
+                year: "22 Nov 2025",
+                title: "Balikpapan Film Festival 2025",
+                role: "Tut Wuri Handayani · Sertifikat Penghargaan",
+                note: "Dewan Juri: Gina S. Noer",
+                highlight: "Official Selection",
+                thumb: "/assets/portfolio/cert_02.jpg",
+                workId: "tut-wuri-handayani",
+              },
+              {
+                year: "12 Nov 2025",
+                title: "Sinema Akhir Tahun #10 — ISI Surakarta",
+                role: "Gemati (Sutradara)",
+                note: "Program 'Layar'e Cah ISI Solo' · Teater Besar",
+                thumb: "/assets/portfolio/cert_07.jpg",
+                workId: "gemati",
+              },
+              {
+                year: "3 Agu 2025",
+                title: "PoliMedia Film Festival 2025",
+                role: "Tut Wuri Handayani · Film Terbaik",
+                note: "Kategori Film Fiksi Umum & Mahasiswa",
+                highlight: "Film Terbaik",
+                thumb: "/assets/portfolio/cert_01.jpg",
+                workId: "tut-wuri-handayani",
+              },
+              {
+                year: "3 Agu 2025",
+                title: "Certificate of Sekita Vol. 2 (Lembang)",
+                role: "Gemati (Sutradara)",
+                note: "Taman Santai Cafeteria, Lembang",
+                thumb: "/assets/portfolio/cert_08.jpg",
+                workId: "gemati",
+              },
+              {
+                year: "27 Feb 2025",
+                title: "Recce Playlist #2: Tales of The Heart",
+                role: "Gemati (Sutradara)",
+                note: "Program I 'Love or Lust? Or What?' · ISI Surakarta",
+                thumb: "/assets/portfolio/cert_03.jpg",
+                workId: "gemati",
+              },
+              {
+                year: "30 Nov 2023",
+                title: "Bank Indonesia Digital Content Competition",
+                role: "Arto Kilat · Juara 2 Short Movie",
+                note: "Kepala Departemen Komunikasi Bank Indonesia",
+                highlight: "Juara 2",
+                thumb: "/assets/portfolio/cert_05.jpg",
+                workId: "arto-kilat",
+              },
+              {
+                year: "Sep 2022",
+                title: "Sertifikat PKL — Bakar Production",
+                role: "Departemen Kamera",
+                note: "4 Juli – 30 September 2022 · Hasil: Sangat Baik",
+                thumb: "/assets/portfolio/cert_06.jpg",
+              },
+              {
+                year: "SMKN 8",
+                title: "Certification of Broadcasting Skills",
+                role: "SMK Negeri 8 Surakarta",
+                note: "Sertifikasi kompetensi penyiaran & produksi",
+              },
+            ],
+          },
+        ],
+
+        // --- 4. KATEGORI FILTER SELECTED WORKS ---
+        categories: [
+          { id: "all", label: "Semua" },
+          { id: "camera", label: "Camera & Lighting" },
+          { id: "directing", label: "Directing & Film" },
+          { id: "commercial", label: "Commercial & Magang" },
+          { id: "photography", label: "Fotografi" },
+        ],
+
+        // --- 5. KARYA PILIHAN DENGAN GALERI FOTO ASLI DARI PDF ---
+        worksSubtitle:
+          "Seluruh thumbnail dan galeri foto di bawah diekstrak langsung dari file PDF Portofolio 2026 Anda. Klik kartu untuk membuka galeri foto lengkap (navigasi ← / →).",
+        works: [
+          {
+            id: "jejak-dalam-surat",
+            title: "Jejak Dalam Surat",
+            category: "camera",
+            categoryLabel: "Camera Department",
+            year: "2025",
+            role: "Camera Assistant · Sony FX6 Rig",
+            award: "Sony FX6",
+            client: "Film Pendek Naratif",
+            layout: "wide",
+            thumbnail: "/assets/portfolio/jejak_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/jejak_01.jpg", caption: "Pengoperasian Sony FX6 di atas slider & matte box" },
+              { src: "/assets/portfolio/jejak_02.jpg", caption: "Set up kamera modular dengan wireless video transmitter" },
+              { src: "/assets/portfolio/jejak_03.jpg", caption: "Still frame BTS monokrom — Camera Dept" },
+              { src: "/assets/portfolio/jejak_04.jpg", caption: "Persiapan rig handheld di lokasi syuting" },
+            ],
+            synopsis:
+              "Produksi film pendek 'Jejak Dalam Surat' di mana saya bertugas pada Camera Department mengoperasikan dan membantu konfigurasi rig kamera sinema Sony FX6, slider, serta wireless monitoring di lapangan.",
+            techSpecs: [
+              { label: "Peran", value: "Camera Assistant" },
+              { label: "Kamera", value: "Sony FX6 Cinema Line" },
+              { label: "Aksesori", value: "Tilta Cage, Matte Box, Slider, Wireless Video" },
+              { label: "Tahun", value: "2025" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "kupeluk-kamu-selamanya",
+            title: "Kupeluk Kamu Selamanya",
+            category: "camera",
+            categoryLabel: "Camera Department",
+            year: "2026",
+            role: "Intern Assistant Camera (IMDb Credited)",
+            award: "IMDb 8.8",
+            client: "Camera & Electrical Dept",
+            layout: "narrow",
+            thumbnail: "/assets/portfolio/kupeluk_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/kupeluk_01.jpg", caption: "Rig ARRI Mini LF + Ronin gimbal di produksi" },
+              { src: "/assets/portfolio/kupeluk_02.jpg", caption: "Monitor SmallHD & wireless follow focus pada car rig" },
+              { src: "/assets/portfolio/kupeluk_03.jpg", caption: "Unit kamera ARRI Mini LF di OConnor tripod head" },
+              { src: "/assets/portfolio/kupeluk_imdb.jpg", caption: "Bukti kredit resmi IMDb — Sahasika Naya Sultan" },
+            ],
+            synopsis:
+              "Terlibat dalam produksi film fiksi 'Kupeluk Kamu Selamanya' sebagai Intern Assistant Camera di Camera and Electrical Department dengan sistem kamera ARRI Mini LF. Kredit resmi tercatat di IMDb.",
+            techSpecs: [
+              { label: "Peran", value: "Intern Assistant Camera" },
+              { label: "Kamera", value: "ARRI Mini LF · Ronin Gimbal" },
+              { label: "Kredit Resmi", value: "IMDb Credited · Rating 8.8" },
+              { label: "Tahun", value: "2026" },
+            ],
+            linkLabel: "Cari di IMDb",
+            linkUrl: "https://www.imdb.com/find/?q=Sahasika+Naya+Sultan",
+          },
+          {
+            id: "tut-wuri-handayani",
+            title: "Tut Wuri Handayani",
+            category: "directing",
+            categoryLabel: "Directing Department",
+            year: "2024–2025",
+            role: "Director Assistant · Directing Dept",
+            award: "Film Terbaik 2025",
+            client: "Quarterway x Mon Studio (ISI Surakarta)",
+            layout: "third",
+            thumbnail: "/assets/portfolio/tutwuri_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/tutwuri_01.jpg", caption: "Blocking & arahan lapangan bersama pemain" },
+              { src: "/assets/portfolio/tutwuri_02.jpg", caption: "Koordinasi adegan bersama tim kamera & kru" },
+              { src: "/assets/portfolio/tutwuri_03.jpg", caption: "Diskusi naskah & briefing pemain di lokasi" },
+              { src: "/assets/portfolio/tutwuri_04.jpg", caption: "Pendampingan rehearsal dialog pemeran" },
+              { src: "/assets/portfolio/tutwuri_05.jpg", caption: "Pengawasan adegan di sekitar monitor kamera" },
+              { src: "/assets/portfolio/tutwuri_06.jpg", caption: "Sesi pembacaan naskah bersama aktor" },
+              { src: "/assets/portfolio/cert_01.jpg", caption: "Sertifikat Film Terbaik — PoliMedia Film Festival 2025" },
+              { src: "/assets/portfolio/cert_02.jpg", caption: "Sertifikat Penghargaan — Balikpapan Film Festival 2025" },
+              { src: "/assets/portfolio/cert_04.jpg", caption: "Nominator — Lawang Sewu Short Film Festival 2025" },
+            ],
+            synopsis:
+              "Film fiksi pendek yang meraih Film Terbaik Kategori Film Fiksi Umum & Mahasiswa di PoliMedia Film Festival 2025, menjadi Nominator di Balikpapan Film Festival 2025, serta Lawang Sewu Short Film Festival 2025.",
+            techSpecs: [
+              { label: "Peran", value: "Director Assistant / Directing Dept" },
+              { label: "Penghargaan", value: "Film Terbaik — PoliMedia Film Festival 2025" },
+              { label: "Festival", value: "Balikpapan FF & Lawang Sewu SFF 2025" },
+              { label: "Produksi", value: "Quarterway x Mon Studio (ISI Surakarta)" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "gemati",
+            title: "Gemati",
+            category: "directing",
+            categoryLabel: "Directing Department",
+            year: "2024",
+            role: "Director (Sutradara)",
+            award: "3x Screening",
+            client: "Produksi Film Pendek · ISI Surakarta",
+            layout: "third",
+            thumbnail: "/assets/portfolio/gemati_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/gemati_01.jpg", caption: "Monitoring & diskusi tim di lokasi syuting 'Gemati'" },
+              { src: "/assets/portfolio/gemati_02.jpg", caption: "Directing melalui video village / monitor" },
+              { src: "/assets/portfolio/gemati_03.jpg", caption: "Koordinasi blocking kru & pemain" },
+              { src: "/assets/portfolio/gemati_04.jpg", caption: "Diskusi kru & aktor di monitor kamera saat produksi 'Gemati'" },
+              { src: "/assets/portfolio/cert_07.jpg", caption: "Sinema Akhir Tahun #10 — Teater Besar ISI Surakarta (12 Nov 2025)" },
+              { src: "/assets/portfolio/cert_08.jpg", caption: "Certificate of Sekita Vol. 2 — Lembang (3 Agu 2025)" },
+              { src: "/assets/portfolio/cert_03.jpg", caption: "Recce Playlist #2: Tales of The Heart (27 Feb 2025)" },
+            ],
+            synopsis:
+              "Film pendek karya penyutradaraan Sahasika Naya Sultan yang ditayangkan di tiga program resmi: Recce Playlist #2 ISI Surakarta, Sekita Vol. 2 Lembang, dan Sinema Akhir Tahun #10 di Teater Besar ISI Surakarta.",
+            techSpecs: [
+              { label: "Peran", value: "Director (Sutradara)" },
+              { label: "Screening 1", value: "Recce Playlist #2 (27 Feb 2025)" },
+              { label: "Screening 2", value: "Sekita Vol. 2, Lembang (3 Agu 2025)" },
+              { label: "Screening 3", value: "Sinema Akhir Tahun #10 (12 Nov 2025)" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "akar-mimpi",
+            title: "Akar Mimpi",
+            category: "camera",
+            categoryLabel: "Lighting Department",
+            year: "2025",
+            role: "Lighting Department",
+            client: "Produksi Film Pendek",
+            layout: "third",
+            thumbnail: "/assets/portfolio/akarmimpi_02.jpg",
+            gallery: [
+              { src: "/assets/portfolio/akarmimpi_02.jpg", caption: "Pemasangan lampu overhead & grid softbox di plafon" },
+              { src: "/assets/portfolio/akarmimpi_01.jpg", caption: "Pengaturan diffuser softbox & key light interior" },
+              { src: "/assets/portfolio/akarmimpi_03.jpg", caption: "Mobilisasi stand & perlengkapan grip di lokasi" },
+            ],
+            synopsis:
+              "Menangani pemasangan perlengkapan pencahayaan overhead, kontrol difusi softbox, serta dukungan rigging lapangan pada Lighting Department produksi 'Akar Mimpi'.",
+            techSpecs: [
+              { label: "Peran", value: "Lighting Department" },
+              { label: "Tugas", value: "Overhead Rigging, Softbox Diffusion, Grip" },
+              { label: "Tahun", value: "2025" },
+              { label: "Format", value: "Film Pendek" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "commercial-showcase",
+            title: "AQUA, MIND RENT & Trailer Pameran Seni",
+            category: "commercial",
+            categoryLabel: "Commercial & Brand",
+            year: "2026",
+            role: "Camera Assistant / Camera Dept",
+            award: "Commercial",
+            client: "AQUA · MIND RENT · Pameran Seni",
+            layout: "wide",
+            thumbnail: "/assets/portfolio/aqua_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/aqua_01.jpg", caption: "AQUA Commercial Advert — monitoring frame '100% Murni'" },
+              { src: "/assets/portfolio/aqua_02.jpg", caption: "AQUA Commercial Advert — rig kamera Sony di studio" },
+              { src: "/assets/portfolio/mindrent_02.jpg", caption: "MIND RENT — shoulder rig cinema setup" },
+              { src: "/assets/portfolio/mindrent_01.jpg", caption: "MIND RENT — mobilisasi unit kamera & monitor" },
+              { src: "/assets/portfolio/mindrent_03.jpg", caption: "MIND RENT — pengoperasian monitoring wireless" },
+              { src: "/assets/portfolio/pameran_01.jpg", caption: "Trailer Pameran Seni — gimbal shot di pesisir" },
+              { src: "/assets/portfolio/pameran_02.jpg", caption: "Trailer Pameran Seni — briefing framing di lapangan" },
+              { src: "/assets/portfolio/pameran_03.jpg", caption: "Trailer Pameran Seni — mobilisasi tripod di gumuk pasir" },
+            ],
+            synopsis:
+              "Rangkaian produksi iklan komersial dan teaser pameran sepanjang 2026 bersama tim Camera Department — mencakup iklan komersial AQUA, MIND RENT, serta produksi Trailer Pameran Seni.",
+            techSpecs: [
+              { label: "Peran", value: "Camera Assistant / Camera Dept" },
+              { label: "Proyek", value: "AQUA, MIND RENT, Trailer Pameran Seni" },
+              { label: "Tahun", value: "2026" },
+              { label: "Kategori", value: "Commercial & Art Exhibition" },
+            ],
+            linkLabel: "Hubungi untuk Kolaborasi",
+            linkUrl: "#contact",
+          },
+          {
+            id: "arto-kilat",
+            title: "Arto Kilat — Bank Indonesia",
+            category: "commercial",
+            categoryLabel: "Commercial & Competition",
+            year: "2023",
+            role: "Camera Assistant",
+            award: "Juara 2 Nasional",
+            client: "Bank Indonesia Digital Content Competition",
+            layout: "narrow",
+            thumbnail: "/assets/portfolio/artokilat_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/artokilat_01.jpg", caption: "Dokumentasi BTS 'Arto Kilat' di lokasi syuting" },
+              { src: "/assets/portfolio/cert_05.jpg", caption: "Sertifikat Juara 2 Short Movie — Bank Indonesia (30 Nov 2023)" },
+            ],
+            synopsis:
+              "Film pendek kompetisi nasional yang meraih Juara 2 Kategori Short Movie pada Bank Indonesia Digital Content Competition 2023.",
+            techSpecs: [
+              { label: "Peran", value: "Camera Assistant" },
+              { label: "Penyelenggara", value: "Bank Indonesia" },
+              { label: "Prestasi", value: "Juara 2 Kategori Short Movie" },
+              { label: "Tahun", value: "2023" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "fotografi-pertunjukan",
+            title: "Fotografi Pertunjukan: Tari, Teater & Gamelan",
+            category: "photography",
+            categoryLabel: "Fotografi",
+            year: "2023–2026",
+            role: "Stage Photographer",
+            client: "Surakarta, Jawa Tengah",
+            layout: "third",
+            thumbnail: "/assets/portfolio/foto_teater_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/foto_teater_01.jpg", caption: "Pertunjukan Teater — slow shutter dramatic stage light" },
+              { src: "/assets/portfolio/foto_teater_02.jpg", caption: "Pertunjukan Teater — siluet monokrom" },
+              { src: "/assets/portfolio/foto_teater_03.jpg", caption: "Pertunjukan Teater — ekspresi gerak panggung" },
+              { src: "/assets/portfolio/foto_gamelan_01.jpg", caption: "Pertunjukan Gamelan — musisi karawitan (B&W)" },
+              { src: "/assets/portfolio/foto_gamelan_02.jpg", caption: "Pertunjukan Gamelan — sinden & pengrawit" },
+              { src: "/assets/portfolio/foto_tari_01.jpg", caption: "Pertunjukan Seni Tari — Surakarta" },
+              { src: "/assets/portfolio/foto_tari_02.jpg", caption: "Pertunjukan Seni Tari — detail gerak & kostum" },
+              { src: "/assets/portfolio/foto_semarak_01.jpg", caption: "Ujian Semarak Tari — backlight monokrom" },
+              { src: "/assets/portfolio/foto_semarak_02.jpg", caption: "Ujian Semarak Tari — ekspresi penari muda" },
+              { src: "/assets/portfolio/foto_semarak_03.jpg", caption: "Ujian Semarak Tari — dinamika panggung" },
+              { src: "/assets/portfolio/foto_semarak_04.jpg", caption: "Ujian Semarak Tari — formasi tari tradisi" },
+              { src: "/assets/portfolio/foto_semarak_05.jpg", caption: "Ujian Semarak Tari — rim light panggung" },
+              { src: "/assets/portfolio/foto_semarak_06.jpg", caption: "Ujian Semarak Tari — penutup ansambel" },
+            ],
+            synopsis:
+              "Kompilasi 13 foto dokumentasi pertunjukan asli dari PDF portofolio 2026: tari tradisi, teater eksperimental dengan efek slow-shutter, pertunjukan gamelan hitam-putih, dan Ujian Semarak Tari di Surakarta.",
+            techSpecs: [
+              { label: "Peran", value: "Stage & Event Photographer" },
+              { label: "Jumlah Foto", value: "13 Foto Galeri Asli" },
+              { label: "Lokasi", value: "Surakarta, Jawa Tengah" },
+              { label: "Kamera", value: "Sony a6400 / FX30" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "fotografi-wisuda",
+            title: "Fotografi Wisuda — ISI Surakarta & UNS",
+            category: "photography",
+            categoryLabel: "Fotografi",
+            year: "2024–2026",
+            role: "Portrait & Event Photographer",
+            client: "ISI Surakarta & Universitas Sebelas Maret",
+            layout: "third",
+            thumbnail: "/assets/portfolio/foto_wisuda_isi_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/foto_wisuda_isi_01.jpg", caption: "Wisuda ISI Surakarta — potret monokrom candid" },
+              { src: "/assets/portfolio/foto_wisuda_isi_02.jpg", caption: "Wisuda ISI Surakarta — momen bersama keluarga" },
+              { src: "/assets/portfolio/foto_wisuda_uns_01.jpg", caption: "Wisuda UNS (FIB) — potret hitam-putih gedung fakultas" },
+              { src: "/assets/portfolio/foto_wisuda_uns_02.jpg", caption: "Wisuda UNS (FIB) — potret outdoor natural light" },
+              { src: "/assets/portfolio/foto_wisuda_uns_03.jpg", caption: "Wisuda UNS (FIB) — potret monokrom" },
+            ],
+            synopsis:
+              "Dokumentasi wisuda mahasiswa ISI Surakarta dan wisudawati Fakultas Ilmu Budaya Universitas Sebelas Maret dengan pendekatan potret natural dan hitam-putih klasik.",
+            techSpecs: [
+              { label: "Peran", value: "Portrait Photographer" },
+              { label: "Lokasi", value: "ISI Surakarta & FIB UNS" },
+              { label: "Jumlah Foto", value: "5 Foto Galeri Asli" },
+              { label: "Kamera", value: "Sony a6400" },
+            ],
+            linkLabel: "Booking Foto Wisuda",
+            linkUrl: "#contact",
+          },
+          {
+            id: "short-films-archive",
+            title: "Arsip Produksi: Guk-Guk, Kousik, Joko Songo & Sekutu",
+            category: "camera",
+            categoryLabel: "Camera & Lighting",
+            year: "2023–2024",
+            role: "Camera Assistant & Bestboy",
+            client: "Produksi Film Pendek",
+            layout: "third",
+            thumbnail: "/assets/portfolio/gukguk_01.jpg",
+            gallery: [
+              { src: "/assets/portfolio/gukguk_01.jpg", caption: "Guk-Guk (2024) — setup handheld low-light" },
+              { src: "/assets/portfolio/gukguk_02.jpg", caption: "Guk-Guk (2024) — cek monitor bersama DOP" },
+              { src: "/assets/portfolio/gukguk_03.jpg", caption: "Guk-Guk (2024) — adegan lighting merah interior" },
+              { src: "/assets/portfolio/kousik_01.jpg", caption: "Kousik Yang Risak (2024) — low angle camera setup" },
+              { src: "/assets/portfolio/kousik_02.jpg", caption: "Kousik Yang Risak (2024) — handheld exterior rig" },
+              { src: "/assets/portfolio/kousik_03.jpg", caption: "Kousik Yang Risak (2024) — framing bersama kru" },
+              { src: "/assets/portfolio/jokosongo_01.jpg", caption: "Joko Songo (2023) — foto tim kamera di lokasi" },
+              { src: "/assets/portfolio/sekutu_01.jpg", caption: "Sekutu (2023) — setup LED tube exterior malam" },
+              { src: "/assets/portfolio/sekutu_02.jpg", caption: "Sekutu (2023) — penyesuaian tungsten Fresnel" },
+            ],
+            synopsis:
+              "Arsip dokumentasi produksi dari empat film pendek 2023–2024 yang melibatkan peran Camera Assistant maupun Bestboy / Lighting Department.",
+            techSpecs: [
+              { label: "Peran", value: "Camera Assistant & Bestboy" },
+              { label: "Proyek", value: "Guk-Guk, Kousik Yang Risak, Joko Songo, Sekutu" },
+              { label: "Jumlah Foto", value: "9 Foto BTS Asli" },
+              { label: "Tahun", value: "2023–2024" },
+            ],
+            linkLabel: "Buka Portofolio PDF",
+            linkUrl: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+          },
+          {
+            id: "edukarya-internship",
+            title: "Edukarya — Magang Kreatif",
+            category: "commercial",
+            categoryLabel: "Internship · 2025",
+            year: "2025",
+            role: "Videographer, Editor & Motion Graphics",
+            award: "Magang 2025",
+            client: "Edukarya Ecosystem · Talenta Karta · Sapanesia · Ruang Temu Guru",
+            layout: "wide",
+            thumbnail: "/assets/edukarya/talentakarta_01.jpg",
+            // 10 still image asli Edukarya (2 reel vertikal sudah dipotong rapi)
+            gallery: [
+              {
+                src: "/assets/edukarya/talentakarta_01.jpg",
+                group: "Video Profile",
+                caption: "Video Profile Talenta Karta — Lida Nasrul Amanah, S.Ag., M.Pd. (Manager Talentakarta)",
+              },
+              {
+                src: "/assets/edukarya/talentakarta_02.jpg",
+                group: "Video Profile",
+                caption: "Video Profile Talenta Karta — Motion graphics statistik 'Lebih Dari 3.000'",
+              },
+              {
+                src: "/assets/edukarya/talentakarta_03.jpg",
+                group: "Video Profile",
+                caption: "Video Profile Talenta Karta — Visualisasi pengembangan karir talenta muda",
+              },
+              {
+                src: "/assets/edukarya/talentakarta_04.jpg",
+                group: "Video Profile",
+                caption: "Video Profile Talenta Karta — Motion sequence alur evaluasi & sharing session",
+              },
+              {
+                src: "/assets/edukarya/aftertalk_01.jpg",
+                group: "After Talk",
+                caption: "Podcast After Talk Sapanesia — Jovita Ridhani (00:16:16:16)",
+              },
+              {
+                src: "/assets/edukarya/aftertalk_02.jpg",
+                group: "After Talk",
+                caption: "Podcast After Talk Sapanesia — 'Di Zaman Serba AI, Proses Sangat Penting Sekali'",
+              },
+              {
+                src: "/assets/edukarya/aftertalk_03.jpg",
+                group: "After Talk",
+                caption: "Podcast After Talk Sapanesia — 'Apakah Berpikir Kritis Sama Dengan Metakognisi?'",
+              },
+              {
+                src: "/assets/edukarya/aftertalk_04.jpg",
+                group: "After Talk",
+                caption: "Podcast After Talk Sapanesia — 'Yang Viral Kita Ikuti' (Diskusi dua narasumber)",
+              },
+              {
+                src: "/assets/edukarya/ruangtemuguru_01.jpg",
+                group: "Ruang Temu Guru",
+                portrait: true,
+                caption: "Video Clip Ruang Temu Guru — Sigit Purnomo (Pasha Ungu), Anggota Komisi VIII DPR RI",
+              },
+              {
+                src: "/assets/edukarya/ruangtemuguru_02.jpg",
+                group: "Ruang Temu Guru",
+                portrait: true,
+                caption: "Video Clip Ruang Temu Guru — 'Kuliah Gratis Pakai Uang Hasil Sitaan Korupsi?'",
+              },
+            ],
+            synopsis:
+              "Pengalaman magang di Edukarya sebagai Videographer, Editor & Motion Graphics (2025). Mencakup produksi Video Profile Talenta Karta (hubungi langsung untuk melihat hasil lengkap), seri podcast After Talk di kanal YouTube @sapanesiaid, serta pemotongan & motion Video Clip vertikal untuk Instagram @ruangtemuguru.",
+            techSpecs: [
+              { label: "Peran", value: "Videographer, Editor & Motion Graphics" },
+              { label: "Sub-Proyek", value: "Video Profile · After Talk · Ruang Temu Guru" },
+              { label: "Arsip Galeri", value: "10 Still Image Asli (2 Reel Vertikal)" },
+              { label: "Periode", value: "2025 · CapCut Desktop · Sony FX30 / a6400" },
+            ],
+            // Daftar banyak tombol aksi langsung di dalam modal Edukarya
+            links: [
+              { label: "Hubungi untuk Video Profile", url: "#contact", variant: "primary" },
+              {
+                label: "After Talk di YouTube (@sapanesiaid)",
+                url: "https://youtube.com/@sapanesiaid?si=bh4aRI_B_fdMwlvz",
+                variant: "accent",
+              },
+              {
+                label: "Reel Ruang Temu Guru",
+                url: "https://www.instagram.com/reel/Dge81ADJY4B/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA&avpt=MzRlODBiNWFlZA",
+                variant: "ghost",
+              },
+            ],
+          },
+          {
+            id: "edukarya-hiburan",
+            title: "Video Hiburan — Edukarya",
+            category: "commercial",
+            categoryLabel: "Segera Dilengkapi · 2025",
+            year: "2025",
+            role: "Videographer & Editor",
+            award: "Segera Dilengkapi",
+            client: "Edukarya Ecosystem",
+            layout: "std",
+            // Ganti thumbnail & isi gallery di sini begitu foto Video Hiburan siap
+            thumbnail: "",
+            gallery: [],
+            synopsis:
+              "Slot proyek terpisah untuk rangkaian konten Video Hiburan selama masa magang di Edukarya (2025). Dokumentasi visual dan tautan video akan segera dilengkapi—silakan hubungi saya langsung bila ingin meminta cuplikan karya.",
+            techSpecs: [
+              { label: "Status", value: "Slot Disiapkan · Segera Dilengkapi" },
+              { label: "Peran", value: "Videographer & Editor" },
+              { label: "Klien / Program", value: "Edukarya Ecosystem (2025)" },
+              { label: "Cara Lengkapi", value: "Isi thumbnail, gallery & linkUrl di PORTFOLIO_DATA" },
+            ],
+            // Ganti linkUrl dengan tautan video saat sudah siap dipublikasikan
+            linkLabel: "Minta Cuplikan via Kontak",
+            linkUrl: "#contact",
+          },
+          {
+            id: "shutterbastard",
+            title: "shutterbastard",
+            category: "photography",
+            categoryLabel: "Fotografi",
+            year: "2023–2026",
+            role: "Street Photographer",
+            client: "Proyek Pribadi · @shutterbastard",
+            layout: "narrow",
+            thumbnail: "/src/assets/images/work_shutterbastard_1798619797144.jpg",
+            gallery: [
+              { src: "/src/assets/images/work_shutterbastard_1798619797144.jpg", caption: "Arsip street photography monokrom @shutterbastard" },
+            ],
+            synopsis:
+              "Arsip fotografi jalanan monokrom yang merekam suasana malam, bayangan lampu kota, dan kehidupan candid di ruang urban Surakarta. Dikelola di akun Instagram @shutterbastard.",
+            techSpecs: [
+              { label: "Peran", value: "Street Photographer" },
+              { label: "Kamera", value: "Sony a6400" },
+              { label: "Gaya", value: "High-Contrast B&W" },
+              { label: "Kanal", value: "Instagram @shutterbastard" },
+            ],
+            linkLabel: "Buka @shutterbastard",
+            linkUrl: "https://instagram.com/shutterbastard",
+          },
+        ],
+
+        // --- 6. PENDIDIKAN & PENGALAMAN (Termasuk Magang Edukarya 2025) ---
+        experienceSubtitle:
+          "Riwayat pendidikan formal, pengalaman magang industri di Edukarya, serta praktek kerja lapangan.",
+        experience: [
+          {
+            period: "2025",
+            location: "Indonesia",
+            role: "Magang — Videographer, Editor & Motion Graphics",
+            organization: "Edukarya",
+            description:
+              "Menangani pengambilan gambar, penyuntingan video, serta pembuatan motion graphics untuk kebutuhan company profile dan dokumentasi program ekosistem Edukarya.",
+            highlights: "Videography · Video Editing · Motion Graphics · Brand Content",
+          },
+          {
+            period: "2023 — Sekarang",
+            location: "Surakarta, Indonesia",
+            role: "Mahasiswa S1 Film dan Televisi (Angkatan '23)",
+            organization: "Institut Seni Indonesia (ISI) Surakarta",
+            description:
+              "Saat ini menempuh Semester 7 dengan fokus pada penyutradaraan, sinematografi (Sony FX6 / FX30), pencahayaan, produksi film fiksi dan dokumenter, serta aktif berpartisipasi dalam festival film nasional.",
+            highlights: "Semester 7 · Sony FX6 & FX30 · Directing · Festival Film",
+          },
+          {
+            period: "Jul — Sep 2022",
+            location: "Indonesia",
+            role: "Praktek Kerja Lapangan — Departemen Kamera & Penyutradaraan",
+            organization: "Bakar Production",
+            description:
+              "Bertugas sebagai Camera Assistant, Camera Person, Bestboy, Lightman, Director Assistant, serta dukungan produksi lapangan. Menyelesaikan sertifikat PKL dengan predikat Sangat Baik.",
+            highlights: "Camera Asst · Bestboy · Lightman · Director Asst · Sangat Baik",
+          },
+          {
+            period: "Lulusan",
+            location: "Surakarta, Indonesia",
+            role: "Jurusan Broadcasting",
+            organization: "SMK Negeri 8 Surakarta",
+            description:
+              "Fondasi awal dalam produksi penyiaran, pengoperasian kamera, tata cahaya, dan penyuntingan audio-visual. Meraih Certification of Broadcasting Skills.",
+            highlights: "Broadcasting · Sertifikasi Kompetensi · Dasar Produksi",
+          },
+        ],
+
+        // --- 7. LAYANAN PRODUKSI ---
+        servicesSubtitle:
+          "Siap bekerja bersama rumah produksi, brand, lembaga pendidikan, komunitas, maupun kreator independen.",
+        services: [
+          {
+            title: "Camera & Cinematography",
+            description:
+              "Pengoperasian Sony FX6, Sony FX30, dan layanan Camera Assistant / Camera Person untuk film pendek, dokumenter, iklan komersial, serta trailer pameran.",
+            cta: "Diskusikan",
+          },
+          {
+            title: "Lighting & Set Support",
+            description:
+              "Penataan cahaya set fiksi dan komersial sebagai Gaffer, Bestboy, atau Lightman untuk mendukung mood visual sutradara dan DOP.",
+            cta: "Diskusikan",
+          },
+          {
+            title: "Directing & Editing",
+            description:
+              "Pengembangan konsep kreatif, penyutradaraan, Director Assistant, Script Continuity, serta video editing dan motion graphics.",
+            cta: "Diskusikan",
+          },
+          {
+            title: "Photography & Documentation",
+            description:
+              "Dokumentasi pertunjukan tari, teater, gamelan, acara kampus, wisuda, serta editorial fotografi monokrom di Surakarta dan luar kota.",
+            cta: "Diskusikan",
+          },
+        ],
+
+        // --- 8. KONTAK, WHATSAPP, FORMULIR PESAN & MEDIA SOSIAL ---
+        contact: {
+          title: "Mari berdiskusi untuk produksi berikutnya.",
+          description:
+            "Terbuka untuk tawaran kru film, iklan komersial, video profil perusahaan, dokumentasi pertunjukan, wisuda, atau kolaborasi kreatif di mana pun Anda membutuhkan.",
+          email: "sahasika.sultan25@gmail.com",
+          phoneDisplay: "0812 2774 8746",
+          whatsappNumber: "6281227748746",
+          formEndpoint: "", // Opsional: tempel URL Formspree agar form mengirim silent POST
+          messageTopics: [
+            "Camera & Cinematography (Sony FX6 / FX30)",
+            "Lighting & Set Support",
+            "Directing & Creative Dev",
+            "Video Editing & Motion Graphics",
+            "Photography & Documentation",
+            "Kolaborasi Lainnya",
+          ],
+          footerText: "© 2026 Sahasika Naya Sultan · Surakarta, Indonesia · Belajar Itu Abadi",
+          socials: [
+            {
+              name: "Instagram",
+              handle: "@sahasikasultan",
+              note: "Profil utama & pembaruan produksi",
+              url: "https://www.instagram.com/sahasikasultan?igsh=MTU3bmNqNTZ4bnVlZg==",
+            },
+            {
+              name: "Photography",
+              handle: "@shutterbastard",
+              note: "Galeri fotografi jalanan monokrom",
+              url: "https://instagram.com/shutterbastard",
+            },
+            {
+              name: "Google Drive",
+              handle: "Folder Portofolio",
+              note: "Arsip video, film & materi lengkap",
+              url: "https://drive.google.com/drive/folders/10rEBdEcIqsSMwROLY6qIX6CDavPOMA2X",
+            },
+            {
+              name: "IMDb",
+              handle: "Sahasika Naya Sultan",
+              note: "Camera & Electrical Department",
+              url: "https://www.imdb.com/find/?q=Sahasika+Naya+Sultan",
+            },
+            {
+              name: "Portofolio PDF",
+              handle: "Dokumen 28 Halaman",
+              note: "Buka / kelola versi terbaru",
+              url: "/assets/aistudio/Portofolio_Sahasika_N_Sultan__26__5bed2a72.pdf",
+            },
+          ],
+        },
+      };
+
+      /* =====================================================================
+         LOGIKA RENDER, GALERI LIGHTBOX, INDEXEDDB PDF UPLOAD & MOTION
+         ===================================================================== */
+      (function () {
+        const state = {
+          activeFilter: "all",
+          activeChapter: PORTFOLIO_DATA.chapters[0]?.id || "camera",
+          lastFocusedEl: null,
+          gallery: [],
+          allGallery: [],
+          activeGalleryGroup: "all",
+          galleryIndex: 0,
+          activeDocKey: "portfolio",
+          docObjectUrls: { portfolio: null, cv: null },
+          customDocs: { portfolio: null, cv: null },
+        };
+
+        function escapeHtml(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function safeUrl(url) {
+          const val = String(url ?? "").trim();
+          if (!val) return "";
+          if (
+            val.startsWith("#") ||
+            val.startsWith("/") ||
+            val.startsWith("mailto:") ||
+            val.startsWith("tel:") ||
+            val.startsWith("blob:")
+          ) {
+            return val;
+          }
+          if (/^https?:\/\//i.test(val)) return val;
+          return "";
+        }
+
+        function byId(id) {
+          return document.getElementById(id);
+        }
+
+        function formatBytes(bytes) {
+          if (!bytes) return "";
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+          return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+        }
+
+        function showImgFallback(img) {
+          const wrapper = img.parentElement;
+          if (!wrapper || wrapper.querySelector(".img-fallback")) return;
+          img.style.display = "none";
+          const fallback = document.createElement("div");
+          fallback.className = "img-fallback";
+          const titleEl = document.createElement("div");
+          titleEl.className = "img-fallback-title";
+          titleEl.textContent = img.getAttribute("data-fallback-title") || "";
+          const subEl = document.createElement("div");
+          subEl.className = "img-fallback-sub";
+          subEl.textContent = img.getAttribute("data-fallback-sub") || "";
+          fallback.appendChild(titleEl);
+          fallback.appendChild(subEl);
+          wrapper.appendChild(fallback);
+        }
+
+        function bindImageFallbacks(root) {
+          root.querySelectorAll("img[data-fallback-title]").forEach((img) => {
+            img.addEventListener("error", () => showImgFallback(img), { once: true });
+            if (img.complete && img.naturalWidth === 0) showImgFallback(img);
+          });
+        }
+
+        function renderSlatePoster(work) {
+          return (
+            '<div class="slate-poster" aria-hidden="true">' +
+            '<div class="slate-top"><span class="slate-tag-accent">' +
+            escapeHtml(work.categoryLabel) +
+            '</span><span class="mono">' +
+            escapeHtml(work.year) +
+            '</span></div><div class="slate-main">' +
+            escapeHtml(work.title) +
+            '</div><div class="slate-foot"><span>' +
+            escapeHtml(work.client || "") +
+            "</span><span>↗</span></div></div>"
+          );
+        }
+
+        // --- INDEXEDDB UNTUK PENYIMPANAN UPLOAD PDF LOKAL ---
+        const DB_NAME = "sultan_portfolio_docs";
+        const STORE_NAME = "pdfs";
+
+        function openDocDb() {
+          return new Promise((resolve, reject) => {
+            if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function loadStoredDoc(key) {
+          try {
+            const db = await openDocDb();
+            return await new Promise((resolve) => {
+              const tx = db.transaction(STORE_NAME, "readonly");
+              const req = tx.objectStore(STORE_NAME).get(key);
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => resolve(null);
+            });
+          } catch {
+            return null;
+          }
+        }
+
+        async function saveStoredDoc(key, record) {
+          const db = await openDocDb();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).put(record, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+
+        async function deleteStoredDoc(key) {
+          try {
+            const db = await openDocDb();
+            return await new Promise((resolve) => {
+              const tx = db.transaction(STORE_NAME, "readwrite");
+              tx.objectStore(STORE_NAME).delete(key);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            });
+          } catch {
+            return false;
+          }
+        }
+
+        async function hydrateCustomDocs() {
+          for (const key of ["portfolio", "cv"]) {
+            const rec = await loadStoredDoc(key);
+            if (rec && rec.blob) {
+              if (state.docObjectUrls[key]) URL.revokeObjectURL(state.docObjectUrls[key]);
+              state.docObjectUrls[key] = URL.createObjectURL(rec.blob);
+              state.customDocs[key] = {
+                name: rec.name,
+                size: rec.size,
+                updatedAt: rec.updatedAt,
+                url: state.docObjectUrls[key],
+              };
+            }
+          }
+        }
+
+        function getActiveDocInfo(key) {
+          const def = PORTFOLIO_DATA.profile.documents[key];
+          const custom = state.customDocs[key];
+          if (custom) {
+            return {
+              isCustom: true,
+              name: custom.name,
+              size: custom.size,
+              updatedAt: custom.updatedAt,
+              url: custom.url,
+              label: def.label,
+            };
+          }
+          return {
+            isCustom: false,
+            name: def.defaultName,
+            size: null,
+            updatedAt: null,
+            url: def.defaultUrl,
+            label: def.label,
+          };
+        }
+
+        // 1. Render Hero
+        function renderHero() {
+          const p = PORTFOLIO_DATA.profile;
+          byId("navBrand").textContent = p.wordmark;
+          byId("heroKicker").innerHTML =
+            '<span class="kicker-accent">' +
+            escapeHtml(p.location) +
+            '</span><span aria-hidden="true">·</span><span>' +
+            escapeHtml(p.studyTag) +
+            "</span>";
+          byId("heroName").textContent = p.fullName;
+          byId("heroTagline").textContent = p.tagline;
+          byId("heroBio").textContent = p.summary;
+          byId("heroCtaPrimary").textContent = p.ctaPrimary;
+          byId("heroCtaSecondary").textContent = p.ctaSecondary;
+
+          const heroMedia = byId("heroMedia");
+          if (p.heroImage) {
+            heroMedia.innerHTML =
+              '<img src="' +
+              escapeHtml(p.heroImage) +
+              '" alt="' +
+              escapeHtml(p.heroImageAlt || p.fullName) +
+              '" referrerpolicy="no-referrer" data-fallback-title="' +
+              escapeHtml(p.fullName) +
+              '" data-fallback-sub="' +
+              escapeHtml(p.handle) +
+              '" />' +
+              '<div class="hero-caption"><span>' +
+              escapeHtml(p.fullName) +
+              "</span><span>" +
+              escapeHtml(p.handle) +
+              "</span></div>";
+            bindImageFallbacks(heroMedia);
+          }
+
+          byId("heroStrip").innerHTML = p.highlights
+            .map(
+              (item) =>
+                '<div class="hero-stat"><div class="hero-stat-value">' +
+                escapeHtml(item.value) +
+                '</div><div class="hero-stat-label">' +
+                escapeHtml(item.label) +
+                "</div></div>"
+            )
+            .join("");
+
+          const ribbonItems = p.ribbonText
+            .map(
+              (word) =>
+                '<span class="ribbon-item">' +
+                escapeHtml(word) +
+                '<span class="ribbon-sep">·</span></span>'
+            )
+            .join("");
+          byId("ribbonTrack").innerHTML = ribbonItems + ribbonItems;
+        }
+
+        // 2. Render About, Motto, Tombol Kelola PDF, Skills & Gear (FX6!)
+        function renderAbout() {
+          const a = PORTFOLIO_DATA.about;
+          const p = PORTFOLIO_DATA.profile;
+          byId("aboutTitle").textContent = a.title;
+          byId("aboutParagraphs").innerHTML = a.paragraphs.map((t) => "<p>" + t + "</p>").join("");
+          byId("aboutMotto").textContent = p.motto || "";
+
+          const driveBtn = safeUrl(p.documents.driveUrl)
+            ? '<a href="' +
+              escapeHtml(safeUrl(p.documents.driveUrl)) +
+              '" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer">Google Drive ↗</a>'
+            : "";
+
+          byId("docActions").innerHTML =
+            '<button type="button" class="btn btn--primary btn--sm" id="openPortfolioDocBtn">Lihat Portofolio PDF</button>' +
+            '<button type="button" class="btn btn--ghost btn--sm" id="openCvDocBtn">Lihat CV PDF</button>' +
+            '<button type="button" class="btn btn--accent btn--sm" id="openUploadDocBtn">Upload / Ganti PDF</button>' +
+            driveBtn;
+
+          byId("openPortfolioDocBtn").addEventListener("click", (e) => openDocModal("portfolio", e.currentTarget));
+          byId("openCvDocBtn").addEventListener("click", (e) => openDocModal("cv", e.currentTarget));
+          byId("openUploadDocBtn").addEventListener("click", (e) => openDocModal("portfolio", e.currentTarget));
+
+          byId("aboutFacts").innerHTML = a.facts
+            .map(
+              (row) =>
+                '<div class="about-fact-row"><span class="about-fact-label">' +
+                escapeHtml(row.label) +
+                '</span><span class="about-fact-val">' +
+                escapeHtml(row.value) +
+                "</span></div>"
+            )
+            .join("");
+
+          byId("skillsList").innerHTML = a.skills
+            .map(
+              (skill, idx) =>
+                '<div class="skill-row"><span class="skill-num">' +
+                String(idx + 1).padStart(2, "0") +
+                '.</span><div><h3 class="skill-name">' +
+                escapeHtml(skill.title) +
+                '</h3><p class="skill-desc">' +
+                escapeHtml(skill.description) +
+                "</p></div></div>"
+            )
+            .join("");
+
+          byId("gearGrid").innerHTML = a.gear
+            .map(
+              (item) =>
+                '<div class="gear-item"><div class="gear-type' +
+                (item.highlight ? " gear-type--highlight" : "") +
+                '">' +
+                escapeHtml(item.type) +
+                '</div><div class="gear-name">' +
+                escapeHtml(item.name) +
+                '</div><p class="gear-note">' +
+                escapeHtml(item.note) +
+                "</p></div>"
+            )
+            .join("");
+        }
+
+        // 3. Render BAB PEKERJAAN (Tab Kiri + Panel Samping + Thumbnail Galeri)
+        function renderChapters() {
+          byId("chaptersSubtitle").textContent = PORTFOLIO_DATA.chaptersSubtitle;
+          const tabsEl = byId("chapterTabs");
+          const chapters = PORTFOLIO_DATA.chapters || [];
+
+          tabsEl.innerHTML = chapters
+            .map((ch) => {
+              const selected = ch.id === state.activeChapter;
+              return (
+                '<button type="button" class="chapter-tab" role="tab"' +
+                ' id="tab-' +
+                escapeHtml(ch.id) +
+                '" aria-controls="chapterPanel" aria-selected="' +
+                String(selected) +
+                '" tabindex="' +
+                (selected ? "0" : "-1") +
+                '" data-chapter-id="' +
+                escapeHtml(ch.id) +
+                '"><span class="chapter-tab-left"><span class="chapter-tab-num">' +
+                escapeHtml(ch.number) +
+                '</span><span class="chapter-tab-title">' +
+                escapeHtml(ch.title) +
+                '</span></span><span class="chapter-tab-count">' +
+                String((ch.items || []).length).padStart(2, "0") +
+                "</span></button>"
+              );
+            })
+            .join("");
+
+          const tabButtons = Array.from(tabsEl.querySelectorAll(".chapter-tab"));
+
+          function activateChapter(id, focusTab) {
+            state.activeChapter = id;
+            tabButtons.forEach((btn) => {
+              const active = btn.getAttribute("data-chapter-id") === id;
+              btn.setAttribute("aria-selected", String(active));
+              btn.setAttribute("tabindex", active ? "0" : "-1");
+              if (active && focusTab) btn.focus();
+            });
+            renderChapterPanel();
+          }
+
+          tabButtons.forEach((btn, idx) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-chapter-id");
+              if (id) activateChapter(id, false);
+            });
+            btn.addEventListener("keydown", (e) => {
+              let nextIdx = idx;
+              if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+              else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+              else if (e.key === "Home") nextIdx = 0;
+              else if (e.key === "End") nextIdx = tabButtons.length - 1;
+              else return;
+              e.preventDefault();
+              const nextId = tabButtons[nextIdx].getAttribute("data-chapter-id");
+              if (nextId) activateChapter(nextId, true);
+            });
+          });
+
+          renderChapterPanel();
+        }
+
+        function renderChapterPanel() {
+          const panel = byId("chapterPanel");
+          const ch =
+            PORTFOLIO_DATA.chapters.find((c) => c.id === state.activeChapter) ||
+            PORTFOLIO_DATA.chapters[0];
+          if (!ch) return;
+
+          panel.setAttribute("aria-labelledby", "tab-" + ch.id);
+          panel.style.animation = "none";
+          void panel.offsetWidth;
+          panel.style.animation = "";
+
+          const thumbsHtml =
+            Array.isArray(ch.thumbs) && ch.thumbs.length
+              ? '<div class="chapter-thumbs">' +
+                ch.thumbs
+                  .map(
+                    (src, idx) =>
+                      '<button type="button" class="chapter-thumb-btn" data-ch-thumb-idx="' +
+                      idx +
+                      '" aria-label="Lihat foto ' +
+                      escapeHtml(ch.title) +
+                      " " +
+                      (idx + 1) +
+                      '"><img src="' +
+                      escapeHtml(src) +
+                      '" alt="Dokumentasi ' +
+                      escapeHtml(ch.title) +
+                      '" loading="lazy" /></button>'
+                  )
+                  .join("") +
+                "</div>"
+              : "";
+
+          const itemsHtml = (ch.items || [])
+            .map((item) => {
+              const hasWork = item.workId && PORTFOLIO_DATA.works.some((w) => w.id === item.workId);
+              const subParts = [escapeHtml(item.role)];
+              if (item.note) subParts.push(escapeHtml(item.note));
+
+              return (
+                '<div class="chapter-row"><div class="chapter-row-year">' +
+                escapeHtml(item.year) +
+                '</div><div class="chapter-row-main">' +
+                (item.thumb
+                  ? '<div class="chapter-row-mini"><img src="' +
+                    escapeHtml(item.thumb) +
+                    '" alt="" loading="lazy" /></div>'
+                  : "") +
+                '<div class="chapter-row-text"><h4 class="chapter-row-title">' +
+                escapeHtml(item.title) +
+                (item.highlight
+                  ? ' <span class="chapter-row-highlight">· ' + escapeHtml(item.highlight) + "</span>"
+                  : "") +
+                '</h4><p class="chapter-row-sub">' +
+                subParts.join(" · ") +
+                "</p></div></div>" +
+                (hasWork
+                  ? '<button type="button" class="chapter-row-action" data-open-work="' +
+                    escapeHtml(item.workId) +
+                    '">Detail ↗</button>'
+                  : item.thumb
+                    ? '<button type="button" class="chapter-row-action" data-preview-img="' +
+                      escapeHtml(item.thumb) +
+                      '" data-preview-title="' +
+                      escapeHtml(item.title) +
+                      '" data-preview-sub="' +
+                      escapeHtml(item.role + " · " + item.year) +
+                      '">Lihat Foto ↗</button>'
+                    : '<span class="chapter-row-static">Arsip CV</span>') +
+                "</div>"
+              );
+            })
+            .join("");
+
+          panel.innerHTML =
+            '<div class="chapter-panel-head"><div class="chapter-panel-meta"><span>Bab ' +
+            escapeHtml(ch.number) +
+            '</span><span aria-hidden="true">·</span><span>' +
+            escapeHtml(ch.subtitle) +
+            '</span><span aria-hidden="true">·</span><span>' +
+            escapeHtml((ch.items || []).length + " Karya / Catatan") +
+            '</span></div><h3 class="chapter-panel-title">' +
+            escapeHtml(ch.title) +
+            '</h3><p class="chapter-panel-desc">' +
+            escapeHtml(ch.summary) +
+            "</p></div>" +
+            thumbsHtml +
+            '<div class="chapter-items">' +
+            itemsHtml +
+            "</div>";
+
+          panel.querySelectorAll("[data-open-work]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const found = PORTFOLIO_DATA.works.find((w) => w.id === btn.getAttribute("data-open-work"));
+              if (found) openModal(found, btn);
+            });
+          });
+
+          panel.querySelectorAll("[data-preview-img]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              openModal(
+                {
+                  title: btn.getAttribute("data-preview-title") || ch.title,
+                  categoryLabel: ch.title,
+                  year: "",
+                  client: ch.subtitle,
+                  synopsis: btn.getAttribute("data-preview-sub") || ch.summary,
+                  gallery: [
+                    {
+                      src: btn.getAttribute("data-preview-img"),
+                      caption: btn.getAttribute("data-preview-title") || ch.title,
+                    },
+                  ],
+                  techSpecs: [
+                    { label: "Departemen", value: ch.title },
+                    { label: "Keterangan", value: btn.getAttribute("data-preview-sub") || "-" },
+                  ],
+                  linkLabel: "Buka Portofolio PDF",
+                  linkUrl: PORTFOLIO_DATA.profile.documents.portfolio.defaultUrl,
+                },
+                btn
+              );
+            });
+          });
+
+          panel.querySelectorAll("[data-ch-thumb-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const startIdx = Number(btn.getAttribute("data-ch-thumb-idx") || 0);
+              const chGallery = (ch.thumbs || []).map((src, i) => ({
+                src,
+                caption: ch.title + " — Foto " + (i + 1),
+              }));
+              openModal(
+                {
+                  title: "Galeri " + ch.title,
+                  categoryLabel: "Bab " + ch.number,
+                  year: ch.subtitle,
+                  client: "Portofolio PDF 2026",
+                  synopsis: ch.summary,
+                  gallery: chGallery,
+                  startIndex: startIdx,
+                  techSpecs: [
+                    { label: "Bidang", value: ch.title },
+                    { label: "Sumber", value: "Ekstraksi Foto Asli PDF Portofolio" },
+                  ],
+                  linkLabel: "Buka Portofolio PDF",
+                  linkUrl: PORTFOLIO_DATA.profile.documents.portfolio.defaultUrl,
+                },
+                btn
+              );
+            });
+          });
+        }
+
+        // 4. Render Filter & Grid Karya Pilihan
+        function renderFilters() {
+          const bar = byId("filterBar");
+          bar.innerHTML = PORTFOLIO_DATA.categories
+            .map(
+              (cat) =>
+                '<button type="button" class="filter-btn" data-filter="' +
+                escapeHtml(cat.id) +
+                '" aria-pressed="' +
+                String(state.activeFilter === cat.id) +
+                '">' +
+                escapeHtml(cat.label) +
+                "</button>"
+            )
+            .join("");
+
+          bar.querySelectorAll(".filter-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const next = btn.getAttribute("data-filter") || "all";
+              if (next === state.activeFilter) return;
+              state.activeFilter = next;
+              bar.querySelectorAll(".filter-btn").forEach((other) => {
+                other.setAttribute("aria-pressed", String(other.getAttribute("data-filter") === state.activeFilter));
+              });
+              renderWorks();
+            });
+          });
+        }
+
+        function renderWorks() {
+          byId("worksSubtitle").textContent = PORTFOLIO_DATA.worksSubtitle;
+          const grid = byId("worksGrid");
+          const isAll = state.activeFilter === "all";
+          grid.classList.toggle("is-all", isAll);
+
+          const filtered = isAll
+            ? PORTFOLIO_DATA.works
+            : PORTFOLIO_DATA.works.filter((w) => w.category === state.activeFilter);
+
+          if (!filtered.length) {
+            grid.innerHTML =
+              '<div class="empty-state">Belum ada karya pada kategori ini. Tambahkan item di <code>PORTFOLIO_DATA.works</code>.</div>';
+            return;
+          }
+
+          grid.innerHTML = filtered
+            .map((work, idx) => {
+              const layoutClass = isAll
+                ? work.layout === "wide"
+                  ? "work-card--wide"
+                  : work.layout === "narrow"
+                    ? "work-card--narrow"
+                    : "work-card--third"
+                : "";
+              const photoCount = Array.isArray(work.gallery) ? work.gallery.length : work.thumbnail ? 1 : 0;
+              const mediaHtml = work.thumbnail
+                ? '<img src="' +
+                  escapeHtml(work.thumbnail) +
+                  '" alt="' +
+                  escapeHtml(work.title) +
+                  '" loading="lazy" referrerpolicy="no-referrer" data-fallback-title="' +
+                  escapeHtml(work.title) +
+                  '" data-fallback-sub="' +
+                  escapeHtml(work.categoryLabel + " · " + work.year) +
+                  '" />' +
+                  (photoCount > 1 ? '<span class="work-photo-count">' + photoCount + " Foto</span>" : "")
+                : renderSlatePoster(work);
+
+              return (
+                '<button type="button" class="work-card ' +
+                layoutClass +
+                '" data-work-id="' +
+                escapeHtml(work.id) +
+                '" style="animation-delay:' +
+                Math.min(idx * 40, 240) +
+                'ms"><div class="work-media">' +
+                mediaHtml +
+                '</div><div class="work-body"><div class="work-meta"><span>' +
+                escapeHtml(work.categoryLabel) +
+                '</span><span aria-hidden="true">·</span><span class="mono">' +
+                escapeHtml(work.year) +
+                "</span>" +
+                (work.award
+                  ? '<span aria-hidden="true">·</span><span class="work-award">' + escapeHtml(work.award) + "</span>"
+                  : "") +
+                '</div><h3 class="work-title">' +
+                escapeHtml(work.title) +
+                '</h3><p class="work-role">' +
+                escapeHtml(work.role) +
+                '</p><div class="work-foot"><span>' +
+                (photoCount > 1 ? "Buka Galeri &amp; Detail" : "Lihat Detail") +
+                '</span><span class="work-arrow" aria-hidden="true">↗</span></div></div></button>'
+              );
+            })
+            .join("");
+
+          bindImageFallbacks(grid);
+
+          grid.querySelectorAll(".work-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const found = PORTFOLIO_DATA.works.find((w) => w.id === card.getAttribute("data-work-id"));
+              if (found) openModal(found, card);
+            });
+          });
+        }
+
+        // 5. Render Experience & Services
+        function renderExperience() {
+          byId("expSubtitle").textContent = PORTFOLIO_DATA.experienceSubtitle;
+          byId("timelineList").innerHTML = PORTFOLIO_DATA.experience
+            .map(
+              (exp) =>
+                '<article class="timeline-item"><div><div class="timeline-period">' +
+                escapeHtml(exp.period) +
+                '</div><div class="timeline-loc">' +
+                escapeHtml(exp.location) +
+                '</div></div><div><h3 class="timeline-role">' +
+                escapeHtml(exp.role) +
+                '</h3><div class="timeline-org">' +
+                escapeHtml(exp.organization) +
+                '</div><p class="timeline-desc">' +
+                escapeHtml(exp.description) +
+                "</p>" +
+                (exp.highlights ? '<div class="timeline-tags">' + escapeHtml(exp.highlights) + "</div>" : "") +
+                "</div></article>"
+            )
+            .join("");
+        }
+
+        function renderServices() {
+          byId("servicesSubtitle").textContent = PORTFOLIO_DATA.servicesSubtitle;
+          byId("servicesList").innerHTML = PORTFOLIO_DATA.services
+            .map(
+              (srv, idx) =>
+                '<div class="service-row"><span class="service-num">' +
+                String(idx + 1).padStart(2, "0") +
+                '.</span><h3 class="service-title">' +
+                escapeHtml(srv.title) +
+                '</h3><p class="service-desc">' +
+                escapeHtml(srv.description) +
+                '</p><a href="#contact" class="service-link" data-topic="' +
+                escapeHtml(srv.title) +
+                '">' +
+                escapeHtml(srv.cta || "Diskusikan") +
+                " ↗</a></div>"
+            )
+            .join("");
+
+          byId("servicesList").querySelectorAll(".service-link[data-topic]").forEach((link) => {
+            link.addEventListener("click", () => {
+              const topic = link.getAttribute("data-topic") || "";
+              const select = byId("msgTopic");
+              if (select && topic) {
+                const keyword = topic.split(" ")[0].toLowerCase();
+                const match = Array.from(select.options).find((opt) =>
+                  opt.value.toLowerCase().includes(keyword)
+                );
+                if (match) select.value = match.value;
+              }
+              setTimeout(() => byId("msgName")?.focus({ preventScroll: true }), 380);
+            });
+          });
+        }
+
+        // 6. Render Contact
+        function renderContact() {
+          const c = PORTFOLIO_DATA.contact;
+          byId("contactTitle").textContent = c.title;
+          byId("contactCopy").textContent = c.description;
+          byId("contactEmail").textContent = c.email;
+          byId("mailtoBtn").setAttribute("href", "mailto:" + encodeURIComponent(c.email));
+          byId("footerCopy").textContent = c.footerText;
+
+          const cleanWa = String(c.whatsappNumber || "").replace(/\D/g, "");
+          const phoneChannel = byId("phoneChannel");
+          if (cleanWa && c.phoneDisplay) {
+            phoneChannel.hidden = false;
+            byId("contactPhone").textContent = c.phoneDisplay;
+            byId("directWaLink").setAttribute(
+              "href",
+              "https://wa.me/" +
+                cleanWa +
+                "?text=" +
+                encodeURIComponent("Halo Sultan, saya tertarik berdiskusi tentang proyek/kolaborasi.")
+            );
+          } else {
+            phoneChannel.hidden = true;
+          }
+
+          byId("socialsGrid").innerHTML = c.socials
+            .filter((soc) => safeUrl(soc.url))
+            .map((soc) => {
+              const href = safeUrl(soc.url);
+              const isExternal = /^https?:\/\//i.test(href) || /\.pdf$/i.test(href);
+              return (
+                '<a class="social-card" href="' +
+                escapeHtml(href) +
+                '"' +
+                (isExternal ? ' target="_blank" rel="noopener noreferrer"' : "") +
+                '><div class="social-top"><span class="social-name">' +
+                escapeHtml(soc.name) +
+                '</span><span class="social-arrow" aria-hidden="true">↗</span></div><span class="social-handle">' +
+                escapeHtml(soc.handle) +
+                '</span><span class="social-note">' +
+                escapeHtml(soc.note || "") +
+                "</span></a>"
+              );
+            })
+            .join("");
+
+          const topicSelect = byId("msgTopic");
+          const topics = Array.isArray(c.messageTopics) && c.messageTopics.length ? c.messageTopics : ["Kolaborasi"];
+          topicSelect.innerHTML = topics
+            .map((t) => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + "</option>")
+            .join("");
+
+          byId("sendWaBtn").hidden = !cleanWa;
+          byId("formNote").textContent =
+            c.formEndpoint && /^https?:\/\//i.test(String(c.formEndpoint).trim())
+              ? "Pesan akan dikirim langsung ke inbox melalui formulir web ini."
+              : "Kirim lewat aplikasi email, WhatsApp (0812 2774 8746), atau Salin Isi Pesan.";
+        }
+
+        // 7. Modal Detail Karya + Galeri Lightbox Multi-Foto
+        const workModal = byId("workModal");
+        const modalClose = byId("modalClose");
+
+        function renderGalleryView() {
+          const mediaEl = byId("modalMedia");
+          const captionBar = byId("galleryCaptionBar");
+          const strip = byId("galleryStrip");
+          const items = state.gallery;
+          if (!items.length) return;
+
+          const active = items[state.galleryIndex] || items[0];
+          const hasMulti = items.length > 1;
+          const allItems = state.allGallery;
+          const groups = [...new Set(allItems.map((it) => it.group).filter(Boolean))];
+          const groupsEl = byId("galleryGroups");
+
+          mediaEl.innerHTML =
+            '<img src="' +
+            escapeHtml(active.src) +
+            '" alt="' +
+            escapeHtml(active.caption || "") +
+            '" referrerpolicy="no-referrer" data-fallback-title="' +
+            escapeHtml(active.caption || "Foto Proyek") +
+            '" data-fallback-sub="Arsip Portofolio" />' +
+            (hasMulti
+              ? '<button type="button" class="gallery-nav gallery-nav--prev" id="galPrev" aria-label="Foto sebelumnya">‹</button>' +
+                '<button type="button" class="gallery-nav gallery-nav--next" id="galNext" aria-label="Foto berikutnya">›</button>'
+              : "");
+          bindImageFallbacks(mediaEl);
+
+          captionBar.hidden = false;
+          byId("galleryCaption").innerHTML =
+            (active.group
+              ? '<span class="gallery-group-tag">' + escapeHtml(active.group) + "</span>"
+              : "") + escapeHtml(active.caption || "");
+          byId("galleryCounter").textContent = (state.galleryIndex + 1) + " / " + items.length;
+
+          if (groups.length > 1) {
+            groupsEl.hidden = false;
+            const tabDefs = [{ id: "all", label: "Semua (" + allItems.length + ")" }].concat(
+              groups.map((g) => ({
+                id: g,
+                label: g + " (" + allItems.filter((it) => it.group === g).length + ")",
+              }))
+            );
+            groupsEl.innerHTML = tabDefs
+              .map(
+                (g) =>
+                  '<button type="button" role="tab" class="gallery-group-btn" data-gal-group="' +
+                  escapeHtml(g.id) +
+                  '" aria-selected="' +
+                  String(state.activeGalleryGroup === g.id) +
+                  '">' +
+                  escapeHtml(g.label) +
+                  "</button>"
+              )
+              .join("");
+            groupsEl.querySelectorAll("[data-gal-group]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const chosen = btn.getAttribute("data-gal-group") || "all";
+                state.activeGalleryGroup = chosen;
+                state.gallery =
+                  chosen === "all" ? allItems.slice() : allItems.filter((it) => it.group === chosen);
+                state.galleryIndex = 0;
+                renderGalleryView();
+              });
+            });
+          } else {
+            groupsEl.hidden = true;
+            groupsEl.innerHTML = "";
+          }
+
+          if (hasMulti) {
+            strip.hidden = false;
+            strip.innerHTML = items
+              .map(
+                (it, idx) =>
+                  '<button type="button" class="gallery-thumb' +
+                  (it.portrait ? " gallery-thumb--portrait" : "") +
+                  '" data-gal-idx="' +
+                  idx +
+                  '" aria-current="' +
+                  String(idx === state.galleryIndex) +
+                  '" aria-label="Tampilkan foto ' +
+                  (idx + 1) +
+                  '"><img src="' +
+                  escapeHtml(it.src) +
+                  '" alt="" loading="lazy" /></button>'
+              )
+              .join("");
+
+            byId("galPrev")?.addEventListener("click", () => {
+              state.galleryIndex = (state.galleryIndex - 1 + items.length) % items.length;
+              renderGalleryView();
+            });
+            byId("galNext")?.addEventListener("click", () => {
+              state.galleryIndex = (state.galleryIndex + 1) % items.length;
+              renderGalleryView();
+            });
+            strip.querySelectorAll("[data-gal-idx]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                state.galleryIndex = Number(btn.getAttribute("data-gal-idx") || 0);
+                renderGalleryView();
+              });
+            });
+          } else {
+            strip.hidden = true;
+            strip.innerHTML = "";
+          }
+        }
+
+        function openModal(work, triggerEl) {
+          state.lastFocusedEl = triggerEl || document.activeElement;
+          const items =
+            Array.isArray(work.gallery) && work.gallery.length
+              ? work.gallery
+              : work.thumbnail
+                ? [{ src: work.thumbnail, caption: work.title }]
+                : [];
+          state.allGallery = items.slice();
+          state.activeGalleryGroup = "all";
+          state.gallery = items.slice();
+          state.galleryIndex = Math.min(Math.max(Number(work.startIndex || 0), 0), Math.max(items.length - 1, 0));
+
+          if (items.length) {
+            renderGalleryView();
+          } else {
+            byId("modalMedia").innerHTML = renderSlatePoster(work);
+            byId("galleryCaptionBar").hidden = true;
+            byId("galleryGroups").hidden = true;
+            byId("galleryGroups").innerHTML = "";
+            byId("galleryStrip").hidden = true;
+          }
+
+          byId("modalMeta").innerHTML =
+            escapeHtml(work.categoryLabel || "") +
+            (work.year ? ' <span aria-hidden="true">·</span> ' + escapeHtml(work.year) : "") +
+            (work.award ? ' <span aria-hidden="true">·</span> <span class="kicker-accent">' + escapeHtml(work.award) + "</span>" : "") +
+            (work.client ? ' <span aria-hidden="true">·</span> ' + escapeHtml(work.client) : "");
+
+          byId("modalTitle").textContent = work.title || "";
+          byId("modalSynopsis").textContent = work.synopsis || "";
+
+          byId("modalSpecs").innerHTML = (work.techSpecs || [])
+            .map(
+              (spec) =>
+                '<div class="modal-spec-row"><div class="modal-spec-label">' +
+                escapeHtml(spec.label) +
+                '</div><div class="modal-spec-val">' +
+                escapeHtml(spec.value) +
+                "</div></div>"
+            )
+            .join("");
+
+          const actionsEl = byId("modalActions");
+          const actionLinks = Array.isArray(work.links) && work.links.length
+            ? work.links
+            : safeUrl(work.linkUrl)
+              ? [{ label: work.linkLabel || "Lihat Detail", url: work.linkUrl, variant: "primary" }]
+              : [];
+
+          if (actionLinks.length) {
+            const buttonsHtml = actionLinks
+              .map((lnk) => {
+                const href = safeUrl(lnk.url);
+                if (!href) return "";
+                const isExternal = /^https?:\/\//i.test(href) || /\.pdf$/i.test(href);
+                const variantClass =
+                  lnk.variant === "accent"
+                    ? "btn btn--accent btn--sm"
+                    : lnk.variant === "ghost"
+                      ? "btn btn--ghost btn--sm"
+                      : "btn btn--primary btn--sm";
+                return (
+                  '<a class="' +
+                  variantClass +
+                  '" href="' +
+                  escapeHtml(href) +
+                  '"' +
+                  (isExternal ? ' target="_blank" rel="noopener noreferrer"' : ' data-close-modal="true"') +
+                  ">" +
+                  escapeHtml(lnk.label || "Lihat Detail") +
+                  (isExternal ? " ↗" : "") +
+                  "</a>"
+                );
+              })
+              .join("");
+            actionsEl.innerHTML =
+              buttonsHtml +
+              '<button type="button" class="btn btn--ghost btn--sm" data-close-modal="true">Tutup</button>';
+          } else {
+            actionsEl.innerHTML =
+              '<button type="button" class="btn btn--ghost btn--sm" data-close-modal="true">Tutup</button>';
+          }
+          actionsEl.querySelectorAll("[data-close-modal]").forEach((el) => {
+            el.addEventListener("click", closeWorkModal);
+          });
+
+          workModal.classList.add("is-open");
+          workModal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+          modalClose.focus({ preventScroll: true });
+        }
+
+        function closeWorkModal() {
+          if (!workModal.classList.contains("is-open")) return;
+          workModal.classList.remove("is-open");
+          workModal.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
+          state.lastFocusedEl?.focus?.({ preventScroll: true });
+        }
+
+        modalClose.addEventListener("click", closeWorkModal);
+        workModal.addEventListener("click", (e) => { if (e.target === workModal) closeWorkModal(); });
+
+        // 8. Panel Pratinjau & Upload / Ganti File PDF (IndexedDB Lokal)
+        const docModal = byId("docModal");
+        const docModalClose = byId("docModalClose");
+        const docDropzone = byId("docDropzone");
+        const docFileInput = byId("docFileInput");
+
+        function renderDocModal() {
+          const key = state.activeDocKey;
+          const info = getActiveDocInfo(key);
+          const url = safeUrl(info.url);
+
+          byId("docTabPortfolio").setAttribute("aria-selected", String(key === "portfolio"));
+          byId("docTabCv").setAttribute("aria-selected", String(key === "cv"));
+
+          byId("docStatusInfo").innerHTML =
+            "<strong>" +
+            escapeHtml(info.name) +
+            "</strong> · " +
+            (info.isCustom
+              ? '<span class="kicker-accent">File lokal Anda</span>' +
+                (info.size ? " · " + escapeHtml(formatBytes(info.size)) : "")
+              : "Dokumen bawaan portofolio");
+
+          byId("docOpenBtn").setAttribute("href", url || "#");
+          byId("docDownloadBtn").setAttribute("href", url || "#");
+          byId("docDownloadBtn").setAttribute("download", info.name);
+          const driveHref = safeUrl(PORTFOLIO_DATA.profile.documents.driveUrl);
+          const docDriveBtn = byId("docDriveBtn");
+          if (driveHref) {
+            docDriveBtn.setAttribute("href", driveHref);
+            docDriveBtn.hidden = false;
+          } else {
+            docDriveBtn.hidden = true;
+          }
+          byId("docResetBtn").hidden = !info.isCustom;
+
+          const frame = byId("docPreviewFrame");
+          if (frame.getAttribute("src") !== url) {
+            frame.setAttribute("src", url);
+          }
+
+          const snippetName = info.isCustom ? info.name : info.name;
+          byId("docCodeSnippet").textContent =
+            key +
+            ': { label: "' +
+            info.label +
+            '", defaultUrl: "/assets/aistudio/' +
+            snippetName +
+            '", defaultName: "' +
+            snippetName +
+            '" }';
+        }
+
+        function openDocModal(key, triggerEl) {
+          state.lastFocusedEl = triggerEl || document.activeElement;
+          state.activeDocKey = key || "portfolio";
+          renderDocModal();
+          docModal.classList.add("is-open");
+          docModal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+          docModalClose.focus({ preventScroll: true });
+        }
+
+        function closeDocModal() {
+          if (!docModal.classList.contains("is-open")) return;
+          docModal.classList.remove("is-open");
+          docModal.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
+          state.lastFocusedEl?.focus?.({ preventScroll: true });
+        }
+
+        docModalClose.addEventListener("click", closeDocModal);
+        docModal.addEventListener("click", (e) => { if (e.target === docModal) closeDocModal(); });
+
+        document.querySelectorAll(".doc-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            state.activeDocKey = tab.getAttribute("data-doc-key") || "portfolio";
+            renderDocModal();
+          });
+        });
+
+        async function handlePdfUpload(file) {
+          if (!file) return;
+          const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+          if (!isPdf) {
+            showToast("Mohon pilih file berformat PDF (.pdf).");
+            return;
+          }
+          if (file.size > 60 * 1024 * 1024) {
+            showToast("Ukuran PDF maksimal 60 MB agar lancar di browser.");
+            return;
+          }
+
+          const key = state.activeDocKey;
+          try {
+            await saveStoredDoc(key, {
+              blob: file,
+              name: file.name,
+              size: file.size,
+              updatedAt: new Date().toISOString(),
+            });
+            if (state.docObjectUrls[key]) URL.revokeObjectURL(state.docObjectUrls[key]);
+            const newUrl = URL.createObjectURL(file);
+            state.docObjectUrls[key] = newUrl;
+            state.customDocs[key] = {
+              name: file.name,
+              size: file.size,
+              updatedAt: new Date().toISOString(),
+              url: newUrl,
+            };
+            renderDocModal();
+            showToast("PDF diperbarui & tersimpan di browser: " + file.name);
+          } catch {
+            showToast("Gagal menyimpan di IndexedDB browser.");
+          }
+        }
+
+        byId("docChooseBtn").addEventListener("click", () => docFileInput.click());
+        docFileInput.addEventListener("change", () => {
+          handlePdfUpload(docFileInput.files?.[0]);
+          docFileInput.value = "";
+        });
+
+        ["dragenter", "dragover"].forEach((evt) => {
+          docDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            docDropzone.classList.add("is-dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+          docDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            docDropzone.classList.remove("is-dragover");
+          });
+        });
+        docDropzone.addEventListener("drop", (e) => {
+          handlePdfUpload(e.dataTransfer?.files?.[0]);
+        });
+
+        byId("docResetBtn").addEventListener("click", async () => {
+          const key = state.activeDocKey;
+          await deleteStoredDoc(key);
+          if (state.docObjectUrls[key]) {
+            URL.revokeObjectURL(state.docObjectUrls[key]);
+            state.docObjectUrls[key] = null;
+          }
+          state.customDocs[key] = null;
+          renderDocModal();
+          showToast("Dokumen dikembalikan ke PDF bawaan.");
+        });
+
+        byId("copySnippetBtn").addEventListener("click", async () => {
+          const txt = byId("docCodeSnippet").textContent || "";
+          const ok = await copyText(txt);
+          showToast(ok ? "Baris konfigurasi PORTFOLIO_DATA tersalin." : "Gagal menyalin otomatis.");
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeWorkModal();
+            closeDocModal();
+            setMobileMenu(false);
+          }
+          if (workModal.classList.contains("is-open") && state.gallery.length > 1) {
+            if (e.key === "ArrowRight") {
+              state.galleryIndex = (state.galleryIndex + 1) % state.gallery.length;
+              renderGalleryView();
+            } else if (e.key === "ArrowLeft") {
+              state.galleryIndex = (state.galleryIndex - 1 + state.gallery.length) % state.gallery.length;
+              renderGalleryView();
+            }
+          }
+        });
+
+        // 9. Clipboard Helper, Salin Email/Nomor & Direct Message Form
+        let toastTimer = null;
+        function showToast(message) {
+          const toast = byId("toast");
+          toast.textContent = message;
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+        }
+
+        function fallbackCopyText(text) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            return true;
+          } catch {
+            return false;
+          } finally {
+            document.body.removeChild(ta);
+          }
+        }
+
+        async function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              return fallbackCopyText(text);
+            }
+          }
+          return fallbackCopyText(text);
+        }
+
+        byId("copyEmailBtn").addEventListener("click", async () => {
+          const email = PORTFOLIO_DATA.contact.email;
+          const copied = await copyText(email);
+          byId("copyFeedback").textContent = copied ? "Email tersalin ke papan klip." : "Salin manual: " + email;
+          showToast(copied ? "Email tersalin: " + email : "Silakan salin email secara manual.");
+          setTimeout(() => { byId("copyFeedback").textContent = ""; }, 3200);
+        });
+
+        byId("copyPhoneBtn").addEventListener("click", async () => {
+          const phone = PORTFOLIO_DATA.contact.phoneDisplay;
+          const copied = await copyText(phone);
+          showToast(copied ? "Nomor tersalin: " + phone : "Silakan salin nomor: " + phone);
+        });
+
+        const msgForm = byId("directMessageForm");
+        const msgName = byId("msgName");
+        const msgEmail = byId("msgEmail");
+        const msgTopic = byId("msgTopic");
+        const msgBody = byId("msgBody");
+        const errName = byId("errName");
+        const errEmail = byId("errEmail");
+        const errBody = byId("errBody");
+        const submitMsgBtn = byId("submitMsgBtn");
+        const formFeedback = byId("formFeedback");
+
+        function clearFieldErrors() {
+          errName.textContent = "";
+          errEmail.textContent = "";
+          errBody.textContent = "";
+          msgName.removeAttribute("aria-invalid");
+          msgEmail.removeAttribute("aria-invalid");
+          msgBody.removeAttribute("aria-invalid");
+        }
+
+        function validateMessageForm() {
+          clearFieldErrors();
+          const name = msgName.value.trim();
+          const email = msgEmail.value.trim();
+          const topic = msgTopic.value.trim() || "Kolaborasi";
+          const body = msgBody.value.trim();
+          let valid = true;
+
+          if (!name) {
+            errName.textContent = "Nama wajib diisi.";
+            msgName.setAttribute("aria-invalid", "true");
+            valid = false;
+          }
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEmail.textContent = "Masukkan alamat email yang valid.";
+            msgEmail.setAttribute("aria-invalid", "true");
+            valid = false;
+          }
+          if (body.length < 10) {
+            errBody.textContent = "Tulis pesan minimal 10 karakter.";
+            msgBody.setAttribute("aria-invalid", "true");
+            valid = false;
+          }
+          return valid ? { name, email, topic, body } : null;
+        }
+
+        function formatMessageDraft(data) {
+          return (
+            "Halo Sultan,\n\n" +
+            data.body +
+            "\n\n---\nNama: " +
+            data.name +
+            "\nEmail: " +
+            data.email +
+            "\nBidang: " +
+            data.topic
+          );
+        }
+
+        [msgName, msgEmail, msgBody].forEach((input) => {
+          input.addEventListener("input", () => {
+            if (input.getAttribute("aria-invalid") === "true") {
+              input.removeAttribute("aria-invalid");
+              if (input === msgName) errName.textContent = "";
+              if (input === msgEmail) errEmail.textContent = "";
+              if (input === msgBody) errBody.textContent = "";
+            }
+          });
+        });
+
+        msgForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          formFeedback.textContent = "";
+          const data = validateMessageForm();
+          if (!data) {
+            msgForm.querySelector('[aria-invalid="true"]')?.focus();
+            return;
+          }
+          const c = PORTFOLIO_DATA.contact;
+          const endpoint = String(c.formEndpoint || "").trim();
+          const subject = "[" + data.topic + "] Pesan dari " + data.name;
+          const draft = formatMessageDraft(data);
+
+          if (endpoint && /^https?:\/\//i.test(endpoint)) {
+            submitMsgBtn.disabled = true;
+            submitMsgBtn.textContent = "Mengirim...";
+            try {
+              const res = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ name: data.name, email: data.email, topic: data.topic, message: data.body, _subject: subject }),
+              });
+              if (!res.ok) throw new Error("Gagal");
+              formFeedback.textContent = "Pesan berhasil dikirim. Terima kasih!";
+              showToast("Pesan terkirim ke " + c.email);
+              msgForm.reset();
+            } catch {
+              formFeedback.textContent = "Gagal mengirim via server. Gunakan Kirim via WhatsApp atau Salin Isi Pesan.";
+            } finally {
+              submitMsgBtn.disabled = false;
+              submitMsgBtn.textContent = "Kirim Pesan";
+            }
+            return;
+          }
+
+          window.location.href =
+            "mailto:" + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(draft);
+          formFeedback.textContent = "Membuka aplikasi email dengan draf terisi. Anda juga bisa klik Kirim via WhatsApp.";
+        });
+
+        byId("sendWaBtn").addEventListener("click", () => {
+          formFeedback.textContent = "";
+          const data = validateMessageForm();
+          if (!data) {
+            msgForm.querySelector('[aria-invalid="true"]')?.focus();
+            return;
+          }
+          const cleanWa = String(PORTFOLIO_DATA.contact.whatsappNumber || "").replace(/\D/g, "");
+          if (!cleanWa) return;
+          const link = document.createElement("a");
+          link.href = "https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(formatMessageDraft(data));
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          formFeedback.textContent = "Membuka WhatsApp dengan draf pesan Anda.";
+        });
+
+        byId("copyMsgBtn").addEventListener("click", async () => {
+          formFeedback.textContent = "";
+          const data = validateMessageForm();
+          if (!data) {
+            msgForm.querySelector('[aria-invalid="true"]')?.focus();
+            return;
+          }
+          const copied = await copyText(formatMessageDraft(data));
+          formFeedback.textContent = copied ? "Isi pesan tersalin. Silakan tempel di email atau DM." : "Gagal menyalin otomatis.";
+          if (copied) showToast("Isi pesan tersalin ke papan klip.");
+        });
+
+        // 10. Menu Mobile
+        const menuToggle = byId("menuToggle");
+        const mobileMenu = byId("mobileMenu");
+        const menuIcon = byId("menuIcon");
+
+        function setMobileMenu(open) {
+          mobileMenu.classList.toggle("is-open", open);
+          mobileMenu.setAttribute("aria-hidden", String(!open));
+          menuToggle.setAttribute("aria-expanded", String(open));
+          menuToggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+          menuIcon.innerHTML = open
+            ? '<line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line>'
+            : '<line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="17" x2="21" y2="17"></line>';
+        }
+
+        menuToggle.addEventListener("click", () => setMobileMenu(!mobileMenu.classList.contains("is-open")));
+        mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMobileMenu(false)));
+
+        // 11. Motion Engine: Scroll Progress Rail + Scroll Reveal + Line Draw + Scroll Spy
+        function initScrollProgress() {
+          const bar = byId("scrollProgress");
+          if (!bar) return;
+          let ticking = false;
+          function update() {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+            bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+            ticking = false;
+          }
+          window.addEventListener("scroll", () => {
+            if (!ticking) {
+              window.requestAnimationFrame(update);
+              ticking = true;
+            }
+          }, { passive: true });
+          update();
+        }
+
+        function initScrollReveals() {
+          const targets = document.querySelectorAll(".reveal, .reveal-line");
+          if (!targets.length) return;
+          if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            targets.forEach((el) => el.classList.add("is-visible"));
+            return;
+          }
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            });
+          }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+          targets.forEach((el) => observer.observe(el));
+        }
+
+        function initScrollSpy() {
+          const navLinks = Array.from(document.querySelectorAll(".nav-link[data-nav]"));
+          const sections = navLinks.map((a) => byId(a.getAttribute("data-nav"))).filter(Boolean);
+          if (!("IntersectionObserver" in window) || !sections.length) return;
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("data-nav") === entry.target.id));
+            });
+          }, { rootMargin: "-35% 0px -55% 0px" });
+          sections.forEach((sec) => observer.observe(sec));
+        }
+
+        // Inisialisasi
+        renderHero();
+        renderAbout();
+        renderChapters();
+        renderFilters();
+        renderWorks();
+        renderExperience();
+        renderServices();
+        renderContact();
+        initScrollProgress();
+        initScrollReveals();
+        initScrollSpy();
+        hydrateCustomDocs();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "SULTAN — Portofolio Film & Visual",
+  "description": "Website portofolio sinematik monokrom gelap milik Sahasika Naya Sultan — Director, Screenwriter, dan Visual Storyteller berbasis di Surakarta, Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
